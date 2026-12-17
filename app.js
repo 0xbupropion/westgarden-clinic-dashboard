@@ -19,7 +19,8 @@ var state = {
   onlyFav: false,
   rankMetric: 'avg',       // avg | median
   countdown: REFRESH_SECONDS,
-  loading: false
+  loading: false,
+  scheduleFallback: null   // data/schedule.json 初始種子（latest.schedule 優先）
 };
 
 var favs = loadFavs();
@@ -97,7 +98,12 @@ function loadData() {
   renderCountdown();
   var latestPath = state.sampleMode ? 'data/sample-latest.json' : 'data/latest.json';
   var analyticsPath = state.sampleMode ? 'data/sample-analytics.json' : 'data/analytics.json';
-  return Promise.allSettled([fetchJson(latestPath), fetchJson(analyticsPath)]).then(function (results) {
+  var schedulePath = state.sampleMode ? null : 'data/schedule.json';
+  return Promise.allSettled([
+    fetchJson(latestPath), fetchJson(analyticsPath),
+    schedulePath ? fetchJson(schedulePath) : Promise.reject(new Error('sample'))
+  ]).then(function (results) {
+    if (results[2].status === 'fulfilled') state.scheduleFallback = results[2].value || null;
     state.loading = false;
     if (results[0].status === 'fulfilled') {
       state.latest = results[0].value || {};
@@ -225,6 +231,83 @@ function applyFilters(records) {
   return out;
 }
 
+/* ---------------- 應開診對照表 ----------------
+   schedule 來源：latest.schedule（排程併入）優先，data/schedule.json 種子 fallback。
+   應開 = 當日星期該時段排班扣停診公告；顯示中 = 應開診裡已出現在進度名單者。 */
+function scheduleData() {
+  if (state.sampleMode) return null;
+  var s = (state.latest && state.latest.schedule) || state.scheduleFallback;
+  return (s && Array.isArray(s.entries) && s.entries.length) ? s : null;
+}
+function coverageOf(view) {
+  var s = scheduleData();
+  if (!s || !view.date) return null;
+  var d = new Date(view.date + 'T00:00:00');
+  if (isNaN(d.getTime())) return null;
+  var weekday = d.getDay() === 0 ? 7 : d.getDay();
+  var closures = Array.isArray(s.closures) ? s.closures : [];
+  var closedKeys = {};
+  closures.forEach(function (c) {
+    if (c && c.date === view.date && c.session === view.session) {
+      closedKeys[favKey(c.department, c.doctor)] = c;
+    }
+  });
+  var shownKeys = {};
+  view.records.forEach(function (r) { shownKeys[favKey(r.department, r.doctor)] = r; });
+  var expected = [], closed = [], missing = [], shownCount = 0;
+  s.entries.forEach(function (e) {
+    if (!e || e.weekday !== weekday || e.session !== view.session) return;
+    var key = favKey(e.department, e.doctor);
+    if (closedKeys[key]) { closed.push(e); return; }
+    expected.push(e);
+    if (shownKeys[key]) shownCount += 1; else missing.push(e);
+  });
+  if (!expected.length && !closed.length) return null;
+  var expectedKeys = {};
+  expected.forEach(function (e) { expectedKeys[favKey(e.department, e.doctor)] = true; });
+  var extra = view.records.filter(function (r) {
+    return !expectedKeys[favKey(r.department, r.doctor)] && !closedKeys[favKey(r.department, r.doctor)];
+  });
+  return {
+    schedule: s, expected: expected, closed: closed, missing: missing,
+    shown: shownCount, total: expected.length, extra: extra
+  };
+}
+function renderCoverage(view) {
+  var wrap = $('coverageWrap');
+  var cov = coverageOf(view);
+  if (!cov) { wrap.innerHTML = ''; return; }
+  var full = cov.shown >= cov.total;
+  function chip(e, cls, label) {
+    return '<span class="cov-chip ' + cls + '">' + esc(e.department || '') + ' ' + esc(e.doctor || '') +
+      (e.self_booked ? '（自約診）' : '') + '<span class="cov-chip-label">' + label + '</span></span>';
+  }
+  var html = '<section class="card coverage" aria-label="應開診對照表">' +
+    '<h2>應開診對照表</h2>' +
+    '<p class="coverage-line">顯示中 <b>' + cov.shown + '</b>／應開 <b>' + cov.total + '</b> 診' +
+    (full ? ' <span class="badge green">涵蓋完整</span>' : ' <span class="badge yellow">尚有未顯示</span>') +
+    (cov.closed.length ? ' · 停診 ' + cov.closed.length + ' 診' : '') + '</p>';
+  if (cov.missing.length) {
+    html += '<div class="cov-group"><span class="cov-group-label">未顯示（疑似已看完／尚未開始）</span>' +
+      cov.missing.map(function (e) { return chip(e, 'missing', '未顯示'); }).join('') + '</div>';
+  }
+  if (cov.closed.length) {
+    html += '<div class="cov-group"><span class="cov-group-label">停診公告</span>' +
+      cov.closed.map(function (e) { return chip(e, 'closed', '停診'); }).join('') + '</div>';
+  }
+  if (cov.extra.length) {
+    html += '<div class="cov-group"><span class="cov-group-label">班表外顯示中（臨時加診等）</span>' +
+      cov.extra.map(function (r) {
+        return chip({ department: r.department, doctor: r.doctor }, 'extra', '顯示中');
+      }).join('') + '</div>';
+  }
+  var s = cov.schedule;
+  html += '<p class="hint">班表更新 ' + esc(fmtTime(s.timetable_fetched_at)) +
+    ' · 停診公告更新 ' + esc(fmtTime(s.closures_fetched_at)) +
+    '；應開 = 官網班表扣停診公告，實際開診以現場為準。</p></section>';
+  wrap.innerHTML = html;
+}
+
 function renderKpis(view) {
   var recs = view.records;
   var active = recs.filter(function (r) { return !isStopped(r); });
@@ -236,7 +319,10 @@ function renderKpis(view) {
   $('kpiGrid').innerHTML =
     kpi('看診中診數', active.length, scope + (stopped ? ' · 已停診 ' + stopped + ' 診另計' : ''), '') +
     kpi('全部未看診總人數', waitingSum, view.isLive ? '所有診間加總' : '該次彙總末次未看診加總', waitingSum >= 100 ? 'hot' : '') +
-    kpi('顯示中診間估計量總和', estSum, '目前顯示診間的目前號＋未看診加總（估計）', 'accent') +
+    kpi('顯示中診間估計量總和', estSum,
+        '目前顯示診間的目前號＋未看診加總（估計）' +
+        (function () { var c = coverageOf(view); return c ? ' · 涵蓋 ' + c.shown + '／' + c.total + ' 診' : ''; })(),
+        'accent') +
     kpi('最塞診間', busiest ? esc(busiest.doctor || '—') : '—',
         busiest ? esc(busiest.department || '') + ' · 未看診 ' + fmtNum(busiest.waiting) + ' 人' : '目前無資料',
         busiest && (num(busiest.waiting) || 0) >= 15 ? 'hot' : '');
@@ -662,6 +748,7 @@ function renderAll() {
   var view = currentView();
   renderSessionSwitch(view);
   renderKpis(view);
+  renderCoverage(view);
   renderCards(view);
   renderAnalytics();
 }

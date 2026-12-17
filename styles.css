@@ -187,3 +187,18 @@ table.mini tbody tr:nth-child(even){background:var(--blue-pale)}
 .install-steps{padding-left:1.3em;color:var(--muted)}
 .install-steps li{margin:8px 0}
 .install-steps strong{color:var(--text)}
+
+/* 應開診對照表 */
+.coverage{margin-bottom:14px}
+.coverage-line{margin:0 0 8px;font-size:1.05rem;color:var(--text)}
+.coverage-line b{color:var(--blue-dark);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.cov-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.cov-group-label{color:var(--muted);font-size:.88rem;font-weight:700;margin-right:2px}
+.cov-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:3px 6px 3px 11px;font-size:.92rem;background:#fff;color:var(--text)}
+.cov-chip-label{border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:700}
+.cov-chip.missing{background:var(--amber-bg);border-color:var(--amber-border)}
+.cov-chip.missing .cov-chip-label{background:#fff;color:var(--amber)}
+.cov-chip.closed{background:var(--gray-bg);border-color:var(--gray-border);color:var(--gray)}
+.cov-chip.closed .cov-chip-label{background:#fff;color:var(--gray)}
+.cov-chip.extra{background:var(--blue-light);border-color:var(--border)}
+.cov-chip.extra .cov-chip-label{background:#fff;color:var(--blue-dark)}

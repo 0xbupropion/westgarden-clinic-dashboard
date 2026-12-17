@@ -24,6 +24,7 @@ from clinic import (  # noqa: E402
     build_analytics, build_latest, detect_session, fetch_session,
     load_snapshots, prune_snapshots,
 )
+from schedule import refresh_schedule  # noqa: E402
 
 
 def resolve_departments(spec: str | None) -> list[str]:
@@ -67,6 +68,10 @@ def main(argv=None) -> int:
     ap.add_argument("--retention-days", type=int, default=365,
                     help="snapshot 保留天數（預設365）")
     ap.add_argument("--no-prune", action="store_true", help="不執行保留政策清理")
+    ap.add_argument("--no-schedule", action="store_true",
+                    help="不更新應開診對照表（班表/停診公告）")
+    ap.add_argument("--force-schedule", action="store_true",
+                    help="強制重抓班表與停診公告（忽略過期判斷）")
     ap.add_argument("--skip-analytics", action="store_true",
                     help="不重建 analytics.json（供高頻抓取時降低 commit 體積，"
                          "另以 --analytics-only 每日重建）")
@@ -125,7 +130,6 @@ def main(argv=None) -> int:
     if args.dry_run:
         return 0
 
-    # 無資料且與上一份同日同時段同為空：不重寫，避免週末/無診時段每輪空 commit
     prev = None
     prev_path = data_dir / "latest.json"
     if prev_path.is_file():
@@ -133,8 +137,47 @@ def main(argv=None) -> int:
             prev = json.loads(prev_path.read_text(encoding="utf-8"))
         except Exception:
             prev = None
+
+    # 應開診對照表：併入 latest.json 的 schedule 欄位持久化（workflow 的
+    # commit 清單含 latest.json，不含 data/schedule.json）。班表每週、
+    # 停診公告換日才重抓；失敗只記 errors，絕不拖垮進度抓取。
+    prev_schedule = (prev or {}).get("schedule")
+    if not isinstance(prev_schedule, dict):
+        # 初始種子：repo 內的 data/schedule.json（首次上線時隨程式推上）
+        seed_path = data_dir / "schedule.json"
+        if seed_path.is_file():
+            try:
+                prev_schedule = json.loads(seed_path.read_text(encoding="utf-8"))
+            except Exception:
+                prev_schedule = None
+    schedule = prev_schedule
+    if not args.no_schedule:
+        try:
+            schedule = refresh_schedule(prev_schedule, generated_at,
+                                        delay=max(args.delay, 1.0),
+                                        timeout=args.timeout,
+                                        force=args.force_schedule)
+            print("schedule:", json.dumps({
+                "entries": len(schedule.get("entries", [])),
+                "closures": len(schedule.get("closures", [])),
+                "timetable_fetched_at": schedule.get("timetable_fetched_at"),
+                "closures_fetched_at": schedule.get("closures_fetched_at"),
+                "errors": schedule.get("errors", []),
+            }, ensure_ascii=False))
+        except Exception as e:  # 理論上 refresh_schedule 不拋例外，雙重保險
+            print(f"schedule 更新失敗（沿用舊資料）: {type(e).__name__}: {e}",
+                  file=sys.stderr)
+            schedule = prev_schedule
+    if isinstance(schedule, dict) and schedule.get("entries"):
+        latest["schedule"] = schedule
+    schedule_changed = json.dumps(schedule, ensure_ascii=False, sort_keys=True) != \
+        json.dumps(prev_schedule, ensure_ascii=False, sort_keys=True)
+
+    # 無資料且與上一份同日同時段同為空：不重寫，避免週末/無診時段每輪空 commit
+    # （但班表剛更新時要寫入，讓 schedule 欄位落地）
     if (not result["records"] and prev and prev.get("date") == latest["date"]
-            and prev.get("session") == session and not prev.get("records")):
+            and prev.get("session") == session and not prev.get("records")
+            and not schedule_changed):
         print("skipped_no_change: 本時段仍無資料且與上一份相同，未重寫")
         return 0
     # today_series 累積於 latest.json：同日沿用上一份的點 + 本輪，讓醫師曲線即時更新，
