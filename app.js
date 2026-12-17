@@ -236,7 +236,7 @@ function renderKpis(view) {
   $('kpiGrid').innerHTML =
     kpi('看診中診數', active.length, scope + (stopped ? ' · 已停診 ' + stopped + ' 診另計' : ''), '') +
     kpi('全部未看診總人數', waitingSum, view.isLive ? '所有診間加總' : '該次彙總末次未看診加總', waitingSum >= 100 ? 'hot' : '') +
-    kpi('估計總量指標總和', estSum, '目前號＋未看診（估計，非總掛號）', 'accent') +
+    kpi('顯示中診間估計量總和', estSum, '目前顯示診間的目前號＋未看診加總（估計）', 'accent') +
     kpi('最塞診間', busiest ? esc(busiest.doctor || '—') : '—',
         busiest ? esc(busiest.department || '') + ' · 未看診 ' + fmtNum(busiest.waiting) + ' 人' : '目前無資料',
         busiest && (num(busiest.waiting) || 0) >= 15 ? 'hot' : '');
