@@ -200,5 +200,7 @@ table.mini tbody tr:nth-child(even){background:var(--blue-pale)}
 .cov-chip.missing .cov-chip-label{background:#fff;color:var(--amber)}
 .cov-chip.closed{background:var(--gray-bg);border-color:var(--gray-border);color:var(--gray)}
 .cov-chip.closed .cov-chip-label{background:#fff;color:var(--gray)}
+.cov-chip.stalled{background:var(--green-bg);border-color:var(--green-border);color:var(--gray)}
+.cov-chip.stalled .cov-chip-label{background:#fff;color:var(--green)}
 .cov-chip.extra{background:var(--blue-light);border-color:var(--border)}
 .cov-chip.extra .cov-chip-label{background:#fff;color:var(--blue-dark)}

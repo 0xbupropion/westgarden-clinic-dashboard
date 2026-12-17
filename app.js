@@ -82,6 +82,74 @@ function estTotal(rec) {
   return c + w;
 }
 
+/* 疑似已看完（布布臨床經驗規則）：目前號超過 30 分鐘未推進。
+   保守判斷：需要至少兩個時間點、同目前號的連續觀測跨度 >30 分鐘才標；
+   單點、證據不足、剛好 30 分鐘都不標。醫師已消失（未顯示）時，
+   必須消失前已觀測到同號 >30 分鐘才標，不用消失後的時間灌水。 */
+var STALL_MINUTES = 30;
+function stallInfo(points, refMs, stillShown) {
+  var pts = (points || []).filter(function (p) {
+    return p && isFinite(p.t) && num(p.current) !== null;
+  }).slice().sort(function (a, b) { return a.t - b.t; });
+  if (pts.length < 2 || !isFinite(refMs)) return null;
+  var last = pts[pts.length - 1];
+  var runStart = pts.length - 1;
+  while (runStart > 0 && pts[runStart - 1].current === last.current) runStart -= 1;
+  var runCount = pts.length - runStart;
+  if (runCount < 2) return null;
+  var sinceMs = pts[runStart].t;               // 同目前號首次觀測（最後推進不晚於此）
+  var evidenceEndMs = stillShown ? refMs : last.t;
+  if (evidenceEndMs - sinceMs <= STALL_MINUTES * 60000) return null;
+  return {
+    stalled: true,
+    current: last.current,
+    sinceMs: sinceMs,
+    lastAdvanceMs: sinceMs,
+    advanceKnown: runStart > 0,                // false = 序列一開始就同號，推進時間只知不晚於 sinceMs
+    minutes: Math.floor((evidenceEndMs - sinceMs) / 60000)
+  };
+}
+function seriesPoints() {
+  var rows = (state.latest && Array.isArray(state.latest.today_series) && state.latest.today_series.length)
+    ? state.latest.today_series
+    : (state.analytics && Array.isArray(state.analytics.today_series) ? state.analytics.today_series : []);
+  return rows;
+}
+/* 回傳 { key: stallInfo }，只對即時時段判斷；ref = latest.generated_at */
+function stallMapOf(view) {
+  var map = {};
+  if (!view || !view.isLive || !state.latest) return map;
+  var refMs = new Date(state.latest.generated_at).getTime();
+  if (!isFinite(refMs)) return map;
+  var byKey = {};
+  seriesPoints().forEach(function (p) {
+    if (!p || p.session !== view.session) return;
+    if (view.date && String(p.captured_at || '').slice(0, 10) !== view.date) return;
+    if (isStopped(p)) return;
+    var t = new Date(p.captured_at).getTime();
+    if (!isFinite(t)) return;
+    var key = favKey(p.department, p.doctor);
+    (byKey[key] = byKey[key] || []).push({ t: t, current: num(p.current_number) });
+  });
+  var shownKeys = {};
+  view.records.forEach(function (r) {
+    var key = favKey(r.department, r.doctor);
+    shownKeys[key] = true;
+    if (isStopped(r)) return;
+    var pts = (byKey[key] || []).slice();
+    var rt = new Date(r.captured_at || r.source_time || state.latest.generated_at).getTime();
+    if (isFinite(rt)) pts.push({ t: rt, current: num(r.current_number) });
+    var info = stallInfo(pts, refMs, true);
+    if (info) map[key] = info;
+  });
+  Object.keys(byKey).forEach(function (key) {
+    if (shownKeys[key] || map[key]) return;
+    var info = stallInfo(byKey[key], refMs, false);   // 已消失：消失前證據需 >30 分鐘
+    if (info) map[key] = info;
+  });
+  return map;
+}
+
 /* ---------------- 資料載入 ---------------- */
 function fetchJson(path) {
   var url = path + '?t=' + Date.now();
@@ -203,7 +271,8 @@ function currentView() {
   return { isLive: false, session: tab, records: s.records, date: s.date };
 }
 
-function applyFilters(records) {
+function applyFilters(records, view) {
+  var stalls = view ? stallMapOf(view) : {};
   var q = state.search.trim().toLowerCase();
   var out = records.filter(function (r) {
     if (state.onlyFav && !favs.has(favKey(r.department, r.doctor))) return false;
@@ -223,8 +292,9 @@ function applyFilters(records) {
     if (state.sort === 'current') {
       return (num(b.current_number) || -1) - (num(a.current_number) || -1);
     }
-    // waiting 預設：已停診沉底
-    var sa = isStopped(a) ? 1 : 0, sb = isStopped(b) ? 1 : 0;
+    // waiting 預設：已停診／疑似已看完沉底
+    var sa = (isStopped(a) || stalls[favKey(a.department, a.doctor)]) ? 1 : 0;
+    var sb = (isStopped(b) || stalls[favKey(b.department, b.doctor)]) ? 1 : 0;
     if (sa !== sb) return sa - sb;
     return (num(b.waiting) || -1) - (num(a.waiting) || -1);
   });
@@ -254,13 +324,18 @@ function coverageOf(view) {
   });
   var shownKeys = {};
   view.records.forEach(function (r) { shownKeys[favKey(r.department, r.doctor)] = r; });
-  var expected = [], closed = [], missing = [], shownCount = 0;
+  var stalls = stallMapOf(view);
+  var expected = [], closed = [], missing = [], missingStalled = [], shownCount = 0, shownStalled = 0;
   s.entries.forEach(function (e) {
     if (!e || e.weekday !== weekday || e.session !== view.session) return;
     var key = favKey(e.department, e.doctor);
     if (closedKeys[key]) { closed.push(e); return; }
     expected.push(e);
-    if (shownKeys[key]) shownCount += 1; else missing.push(e);
+    if (shownKeys[key]) {
+      shownCount += 1;
+      if (stalls[key]) shownStalled += 1;
+    } else if (stalls[key]) missingStalled.push(e);
+    else missing.push(e);
   });
   if (!expected.length && !closed.length) return null;
   var expectedKeys = {};
@@ -270,6 +345,7 @@ function coverageOf(view) {
   });
   return {
     schedule: s, expected: expected, closed: closed, missing: missing,
+    missingStalled: missingStalled, shownStalled: shownStalled,
     shown: shownCount, total: expected.length, extra: extra
   };
 }
@@ -285,8 +361,13 @@ function renderCoverage(view) {
   var html = '<section class="card coverage" aria-label="應開診對照表">' +
     '<h2>應開診對照表</h2>' +
     '<p class="coverage-line">顯示中 <b>' + cov.shown + '</b>／應開 <b>' + cov.total + '</b> 診' +
+    (cov.shownStalled ? '，其中 <b>' + cov.shownStalled + '</b> 診疑似已看完' : '') +
     (full ? ' <span class="badge green">涵蓋完整</span>' : ' <span class="badge yellow">尚有未顯示</span>') +
     (cov.closed.length ? ' · 停診 ' + cov.closed.length + ' 診' : '') + '</p>';
+  if (cov.missingStalled && cov.missingStalled.length) {
+    html += '<div class="cov-group"><span class="cov-group-label">已消失且消失前超過30分鐘未推進</span>' +
+      cov.missingStalled.map(function (e) { return chip(e, 'stalled', '疑似已看完'); }).join('') + '</div>';
+  }
   if (cov.missing.length) {
     html += '<div class="cov-group"><span class="cov-group-label">未顯示（疑似已看完／尚未開始）</span>' +
       cov.missing.map(function (e) { return chip(e, 'missing', '未顯示'); }).join('') + '</div>';
@@ -310,15 +391,25 @@ function renderCoverage(view) {
 
 function renderKpis(view) {
   var recs = view.records;
-  var active = recs.filter(function (r) { return !isStopped(r); });
-  var stopped = recs.length - active.length;
+  var stalls = stallMapOf(view);
+  var shown = recs.filter(function (r) { return !isStopped(r); });
+  var stalledRecs = shown.filter(function (r) { return stalls[favKey(r.department, r.doctor)]; });
+  var active = shown.filter(function (r) { return !stalls[favKey(r.department, r.doctor)]; });
+  var stopped = recs.length - shown.length;
   var waitingSum = active.reduce(function (s, r) { return s + (num(r.waiting) || 0); }, 0);
-  var estSum = active.reduce(function (s, r) { var e = estTotal(r); return s + (e || 0); }, 0);
+  var stalledWaiting = stalledRecs.reduce(function (s, r) { return s + (num(r.waiting) || 0); }, 0);
+  var estSum = shown.reduce(function (s, r) { var e = estTotal(r); return s + (e || 0); }, 0);
   var busiest = active.slice().sort(function (a, b) { return (num(b.waiting) || -1) - (num(a.waiting) || -1); })[0];
   var scope = view.isLive ? '目前時段' : ('最近彙總 ' + (view.date || ''));
   $('kpiGrid').innerHTML =
-    kpi('看診中診數', active.length, scope + (stopped ? ' · 已停診 ' + stopped + ' 診另計' : ''), '') +
-    kpi('全部未看診總人數', waitingSum, view.isLive ? '所有診間加總' : '該次彙總末次未看診加總', waitingSum >= 100 ? 'hot' : '') +
+    kpi('看診中診數', active.length,
+        scope + (stalledRecs.length ? ' · 疑似已看完 ' + stalledRecs.length + ' 診另計' : '') +
+        (stopped ? ' · 已停診 ' + stopped + ' 診另計' : ''), '') +
+    kpi(view.isLive ? '未看診總人數（看診中）' : '全部未看診總人數', waitingSum,
+        view.isLive
+          ? '看診中診間加總' + (stalledWaiting ? ' · 疑似已看完殘留 ' + stalledWaiting + ' 人未計入' : '')
+          : '該次彙總末次未看診加總',
+        waitingSum >= 100 ? 'hot' : '') +
     kpi('顯示中診間估計量總和', estSum,
         '目前顯示診間的目前號＋未看診加總（估計）' +
         (function () { var c = coverageOf(view); return c ? ' · 涵蓋 ' + c.shown + '／' + c.total + ' 診' : ''; })(),
@@ -350,9 +441,11 @@ function renderSessionSwitch(view) {
   }
 }
 
-function cardHtml(rec, isLive) {
-  var heat = heatOf(rec);
+function cardHtml(rec, isLive, stall) {
   var stopped = isStopped(rec);
+  var heat = (!stopped && stall)
+    ? { cls: 'gray', label: '疑似已看完（30分鐘未推進）' }
+    : heatOf(rec);
   var c = num(rec.current_number), w = num(rec.waiting), est = estTotal(rec);
   var pct = (est && c !== null && est > 0) ? Math.min(100, Math.round(c / est * 100)) : null;
   var isFav = favs.has(favKey(rec.department, rec.doctor));
@@ -366,6 +459,11 @@ function cardHtml(rec, isLive) {
   } else if (rec.source_time || rec.captured_at) {
     foot = '來源時間 ' + fmtClock(rec.source_time || rec.captured_at);
   }
+  if (!stopped && stall) {
+    foot = (foot ? foot + ' · ' : '') +
+      (stall.advanceKnown ? '最後推進 ' : '至少自 ') + fmtClock(new Date(stall.lastAdvanceMs).toISOString()) +
+      (stall.advanceKnown ? '' : ' 起') + '未推進（約 ' + stall.minutes + ' 分鐘）';
+  }
   return '<button type="button" class="clinic heat-' + heat.cls + '" data-dept="' + esc(rec.department || '') +
     '" data-doctor="' + esc(rec.doctor || '') + '" aria-label="查看 ' + esc(rec.department || '') + ' ' +
     esc(rec.doctor || '') + ' 醫師詳情，目前狀態 ' + esc(heat.label) + '">' +
@@ -373,7 +471,7 @@ function cardHtml(rec, isLive) {
     '<span class="doctor">' + esc(rec.doctor || '醫師未知') + '</span></span>' +
     '<span class="star" role="button" tabindex="0" data-star="1" aria-pressed="' + (isFav ? 'true' : 'false') +
     '" aria-label="' + (isFav ? '取消自選 ' : '加入自選 ') + esc(rec.doctor || '') + '">' + (isFav ? '★' : '☆') + '</span></span>' +
-    '<span class="badge ' + heat.cls + '">' + esc(heat.label) + (statusTxt && !stopped ? ' · ' + esc(statusTxt) : '') + '</span>' +
+    '<span class="badge ' + heat.cls + '">' + esc(heat.label) + (statusTxt && !stopped && !stall ? ' · ' + esc(statusTxt) : '') + '</span>' +
     (stopped
       ? '<div class="numbers"><div><div class="num-label">目前看診號</div><div class="current-num">—</div></div>' +
         '<div class="est-total">本診已停診</div></div>'
@@ -398,7 +496,7 @@ function renderCards(view) {
       '也可以先打開下方「範例資料模式」看介面長相（合成數字）。</p></div>';
     return;
   }
-  var filtered = applyFilters(view.records);
+  var filtered = applyFilters(view.records, view);
   if (!view.records.length) {
     wrap.innerHTML = '<div class="empty"><span class="big" aria-hidden="true">🕐</span>' +
       '<h2>這個時段目前沒有資料</h2><p>' + (view.isLive
@@ -411,7 +509,10 @@ function renderCards(view) {
       '<h2>找不到符合的診間</h2><p>' + (state.onlyFav ? '自選清單裡沒有符合的醫師，先點卡片右上角星號加入自選。' : '換個關鍵字試試，或清除搜尋。') + '</p></div>';
     return;
   }
-  wrap.innerHTML = '<div class="cards-grid">' + filtered.map(function (r) { return cardHtml(r, view.isLive); }).join('') + '</div>';
+  var stalls = stallMapOf(view);
+  wrap.innerHTML = '<div class="cards-grid">' + filtered.map(function (r) {
+    return cardHtml(r, view.isLive, stalls[favKey(r.department, r.doctor)]);
+  }).join('') + '</div>';
 }
 
 /* ---------------- 醫師詳情 ---------------- */
@@ -718,7 +819,7 @@ function wireModal(id, closeIds, onClose) {
 
 /* ---------------- 加入主畫面提示 ---------------- */
 var deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', function (e) {
+if (typeof window !== 'undefined') window.addEventListener('beforeinstallprompt', function (e) {
   e.preventDefault();
   deferredInstallPrompt = e;
   $('installNativeBtn').hidden = false;
@@ -735,7 +836,7 @@ function maybeShowInstallHint() {
 
 /* ---------------- 倒數與事件 ---------------- */
 function renderCountdown() { $('countdown').textContent = String(state.countdown); }
-setInterval(function () {
+if (typeof document !== 'undefined') setInterval(function () {
   if (document.hidden) return;
   state.countdown -= 1;
   if (state.countdown <= 0) { loadData(); }
@@ -841,4 +942,7 @@ function init() {
   loadData().then(function () { setTimeout(maybeShowInstallHint, 600); });
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { stallInfo: stallInfo, STALL_MINUTES: STALL_MINUTES };
+}
