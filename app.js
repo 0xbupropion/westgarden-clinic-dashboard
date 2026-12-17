@@ -365,12 +365,12 @@ function lineChartSvg(points, seriesDefs, opts) {
   var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opts.aria || '曲線圖') + '">';
   for (var i = 0; i <= 4; i++) {
     var gv = maxV * i / 4, gy = Y(gv);
-    svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#24365e" stroke-width="1"/>' +
-      '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" fill="#9db1d6" font-size="11" text-anchor="end">' + Math.round(gv) + '</text>';
+    svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#d7e5f2" stroke-width="1"/>' +
+      '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" fill="#5a718c" font-size="11" text-anchor="end">' + Math.round(gv) + '</text>';
   }
   [0, 0.5, 1].forEach(function (f) {
     var t = new Date(minT + (maxT - minT) * f);
-    svg += '<text x="' + X(t.getTime()) + '" y="' + (H - 10) + '" fill="#9db1d6" font-size="11" text-anchor="middle">' +
+    svg += '<text x="' + X(t.getTime()) + '" y="' + (H - 10) + '" fill="#5a718c" font-size="11" text-anchor="middle">' +
       esc(t.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false })) + '</text>';
   });
   seriesDefs.forEach(function (def, si) {
@@ -408,10 +408,10 @@ function openDoctor(department, doctor) {
   html += '<h3 style="margin-top:16px">今日進度曲線</h3>';
   if (series.length >= 2) {
     html += '<div class="chart-wrap">' + lineChartSvg(series,
-      [{ label: '目前號', color: '#38bdf8' }, { label: '未看診', color: '#f87171' }],
+      [{ label: '目前號', color: '#0a51a1' }, { label: '未看診', color: '#d64545' }],
       { aria: doctor + ' 今日目前號與未看診曲線' }) + '</div>' +
-      '<div class="legend"><span><span class="sw" style="background:#38bdf8"></span>目前號</span>' +
-      '<span><span class="sw" style="background:#f87171"></span>未看診人數</span></div>';
+      '<div class="legend"><span><span class="sw" style="background:#0a51a1"></span>目前號</span>' +
+      '<span><span class="sw" style="background:#d64545"></span>未看診人數</span></div>';
   } else {
     html += '<p class="hint">今日曲線資料累積中（需要抓取端提供 today_series 且至少兩個時間點，目前 ' + series.length + ' 點）。累積一陣子後這裡會畫出目前號與未看診的雙線走勢。</p>';
   }
@@ -452,11 +452,10 @@ function openDoctor(department, doctor) {
 
 /* ---------------- 排班分析 ---------------- */
 function heatColor(v, max) {
-  if (v === null || !max) return 'background:#0b1220;color:#6f84ad';
+  if (v === null || !max) return 'background:#f2f7fc;color:#7d97b5';
   var f = Math.max(0, Math.min(1, v / max));
-  // 綠 -> 黃 -> 紅
-  var hue = 150 - 150 * f;
-  return 'background:hsla(' + hue + ',75%,42%,' + (0.35 + 0.55 * f).toFixed(2) + ');color:#fff';
+  // 淺藍 -> 品牌藍（人越多越深），深底用白字、淺底用深藍字
+  return 'background:rgba(10,81,161,' + (0.08 + 0.85 * f).toFixed(2) + ');color:' + (f > 0.45 ? '#fff' : '#073a75');
 }
 
 function renderAnalytics() {
@@ -535,8 +534,8 @@ function renderAnalytics() {
     .sort(function (a, b) { return a.hour - b.hour; });
   html += '<section class="card span2"><h2>每小時未看診與推進速度</h2>' +
     (hourly.length ? hourlyChartSvg(hourly) +
-      '<div class="legend"><span><span class="sw" style="background:#f87171"></span>平均未看診總人數（柱）</span>' +
-      '<span><span class="sw" style="background:#38bdf8"></span>每位醫師平均推進速度 號/小時（線）</span></div>'
+      '<div class="legend"><span><span class="sw" style="background:#d64545"></span>平均未看診總人數（柱）</span>' +
+      '<span><span class="sw" style="background:#0a51a1"></span>每位醫師平均推進速度 號/小時（線）</span></div>'
       : '<p class="hint">尚無每小時彙總，資料累積中。</p>') +
     '<p class="hint">用來看一天裡哪幾個小時最塞、推進最快，協助安排發藥人力尖峰。</p></section>';
 
@@ -588,22 +587,22 @@ function hourlyChartSvg(hourly) {
   var svg = '<div class="chart-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="每小時平均未看診總人數與每位醫師平均推進速度圖">';
   for (var i = 0; i <= 4; i++) {
     var gy = padT + plotH * i / 4;
-    svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#24365e"/>' +
-      '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" fill="#f87171" font-size="11" text-anchor="end">' + Math.round(maxWait * (1 - i / 4)) + '</text>' +
-      '<text x="' + (W - padR + 6) + '" y="' + (gy + 4) + '" fill="#38bdf8" font-size="11">' + Math.round(maxSpeed * (1 - i / 4)) + '</text>';
+    svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#d7e5f2"/>' +
+      '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" fill="#d64545" font-size="11" text-anchor="end">' + Math.round(maxWait * (1 - i / 4)) + '</text>' +
+      '<text x="' + (W - padR + 6) + '" y="' + (gy + 4) + '" fill="#0a51a1" font-size="11">' + Math.round(maxSpeed * (1 - i / 4)) + '</text>';
   }
   var speedPts = [];
   hourly.forEach(function (h, idx) {
     var cx = padL + step * idx + step / 2;
     var w = num(h.avg_waiting_total) || 0;
     svg += '<rect x="' + (cx - barW / 2) + '" y="' + Yw(w) + '" width="' + barW + '" height="' + (padT + plotH - Yw(w)) +
-      '" rx="4" fill="rgba(248,113,113,.75)"><title>' + h.hour + ' 時 平均未看診 ' + fmtNum(w, 1) +
+      '" rx="4" fill="rgba(214,69,69,.72)"><title>' + h.hour + ' 時 平均未看診 ' + fmtNum(w, 1) +
       ' 人（樣本 ' + fmtNum(h.sample_count) + '）</title></rect>' +
-      '<text x="' + cx + '" y="' + (H - 12) + '" fill="#9db1d6" font-size="11" text-anchor="middle">' + h.hour + '時</text>';
+      '<text x="' + cx + '" y="' + (H - 12) + '" fill="#5a718c" font-size="11" text-anchor="middle">' + h.hour + '時</text>';
     if (num(h.avg_speed_per_hour) !== null) speedPts.push(cx.toFixed(1) + ',' + Ys(h.avg_speed_per_hour).toFixed(1));
   });
   if (speedPts.length > 1) {
-    svg += '<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="' + speedPts.join(' ') + '"/>';
+    svg += '<polyline fill="none" stroke="#0a51a1" stroke-width="2.5" points="' + speedPts.join(' ') + '"/>';
   }
   return svg + '</svg></div>';
 }
