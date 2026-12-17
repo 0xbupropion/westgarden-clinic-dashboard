@@ -39,24 +39,31 @@ DEPARTMENTS = [
 DEPT_CODE = dict(DEPARTMENTS)
 
 SESSIONS = {
-    "morning":   {"schAp": "1", "label": "上午", "start": dtime(9, 0),  "end": dtime(12, 0)},
-    "afternoon": {"schAp": "2", "label": "下午", "start": dtime(14, 0), "end": dtime(17, 0)},
-    "evening":   {"schAp": "3", "label": "夜診", "start": dtime(18, 0), "end": dtime(20, 30)},
+    # fetch_until：抓取窗口結束（布布經驗：夜診除皮膚科外通常看到 22 點多，
+    # 皮膚科可能更晚；窗口延長到真正結束，latest 才不會停在半途被誤認還在看）
+    "morning":   {"schAp": "1", "label": "上午", "start": dtime(9, 0),  "end": dtime(12, 0),
+                  "fetch_until": dtime(13, 30)},
+    "afternoon": {"schAp": "2", "label": "下午", "start": dtime(14, 0), "end": dtime(17, 0),
+                  "fetch_until": dtime(18, 30)},
+    "evening":   {"schAp": "3", "label": "夜診", "start": dtime(18, 0), "end": dtime(20, 30),
+                  "fetch_until": dtime(23, 0)},
 }
 SESSION_ORDER = ["morning", "afternoon", "evening"]
 
 
 def detect_session(now: datetime) -> str | None:
-    """依台北時間判斷時段：開始前15分鐘至結束後45分鐘（補抓窗口）內算該時段。"""
+    """依台北時間判斷時段：開始前15分鐘至 fetch_until（延長窗口）內算該時段。
+
+    窗口：上午 08:45–13:30、下午 13:45–18:30、夜診 17:45–23:00。
+    下午與夜診窗口在 17:45–18:30 重疊，該段夜診優先（下午診多已結束，
+    且夜診即時進度對藥局較重要）。
+    """
     t = now.timetz().replace(tzinfo=None)
-    for name in SESSION_ORDER:
+    order = ["evening", "afternoon", "morning"] if t >= dtime(17, 45) else SESSION_ORDER
+    for name in order:
         s = SESSIONS[name]
         start = (datetime.combine(date.today(), s["start"]) - timedelta(minutes=15)).time()
-        end = (datetime.combine(date.today(), s["end"]) + timedelta(minutes=45)).time()
-        # 夜診補抓至 21:15；下午補抓至 17:45 與夜診開始前窗口相接，夜診優先由順序外處理
-        if name == "afternoon" and t >= dtime(17, 45):
-            continue
-        if start <= t <= end:
+        if start <= t <= s["fetch_until"]:
             return name
     return None
 

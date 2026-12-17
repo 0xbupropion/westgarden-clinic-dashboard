@@ -22,7 +22,8 @@ var state = {
   loading: false,
   monthOffset: 1,          // 應開診月曆：1=下個月（預設），0=本月
   selectedCalDate: null,   // 月曆選取日期 YYYY-MM-DD
-  scheduleFallback: null   // data/schedule.json 初始種子（latest.schedule 優先）
+  scheduleFallback: null,  // data/schedule.json
+  nowOverrideMs: null      // 測試模擬現在時間（null=裝置時間） 初始種子（latest.schedule 優先）
 };
 
 var favs = loadFavs();
@@ -55,13 +56,13 @@ function fmtTime(iso) {
   if (!iso) return '—';
   var d = new Date(iso);
   if (isNaN(d.getTime())) return String(iso);
-  return d.toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 function fmtClock(iso) {
   if (!iso) return '—';
   var d = new Date(iso);
   if (isNaN(d.getTime())) return String(iso);
-  return d.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+  return d.toLocaleTimeString('zh-TW', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 function isStopped(rec) {
   if (!rec) return false;
@@ -149,7 +150,108 @@ function stallMapOf(view) {
     var info = stallInfo(byKey[key], refMs, false);   // 已消失：消失前證據需 >30 分鐘
     if (info) map[key] = info;
   });
+  // 時段結束推估（夜診22點後非皮膚科、隔天舊資料等）：補標顯示中診間；
+  // 已有停滯證據者保留停滯標籤（較具體）。資料逾時（stale）不補標。
+  var fresh = currentFreshness();
+  if (fresh.state === 'ended' || fresh.state === 'evening-late') {
+    view.records.forEach(function (r) {
+      var key = favKey(r.department, r.doctor);
+      if (map[key]) return;
+      var mark = sessionEndMark(r, fresh);
+      if (mark) map[key] = mark;
+    });
+  }
   return map;
+}
+
+
+/* ---------------- 資料新鮮度／時段結束推估 ----------------
+   布布 2026-12-18 02:06 發現：夜診抓取窗口只到 21:15，latest 停在前晚
+   20:56，前端把舊快照當即時顯示，郭志豪看起來凌晨還在看。
+   判斷（Asia/Taipei 現在時間 vs latest.generated_at 與時段）：
+   - 資料日期不是今天、或已超過該時段合理結束時間 → 時段已結束，
+     明確標最後資料時間，不讓人誤以為還在看。
+   - 夜診 22:00 後非皮膚科標疑似已看完（布布經驗：夜診除皮膚科外
+     通常看到晚上十點多結束）；皮膚科 23:00 後才標。
+   - 上午 13:30／下午 18:30 後標時段結束，醫師卡疑似已看完。
+   - 時段內資料逾 30 分鐘未更新 → 資料逾時未更新警告（抓取可能失敗），
+     不誤標醫師看完。30 分鐘停滯規則維持 generated_at 基準，不灌水。 */
+var SESSION_END_MIN = { morning: 13 * 60 + 30, afternoon: 18 * 60 + 30, evening: 23 * 60 };
+var SESSION_START_MIN = { morning: 9 * 60, afternoon: 14 * 60, evening: 18 * 60 };
+var STALE_MINUTES = 30;
+function taipeiParts(ms) {
+  var d = new Date(ms);
+  try {
+    var parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(d);
+    var map = {};
+    parts.forEach(function (x) { map[x.type] = x.value; });
+    if (map.year) {
+      return {
+        date: map.year + '-' + map.month + '-' + map.day,
+        minutes: parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10)
+      };
+    }
+  } catch (e) { /* fallback below */ }
+  return {
+    date: d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()),
+    minutes: d.getHours() * 60 + d.getMinutes()
+  };
+}
+function nowMs() { return state.nowOverrideMs || Date.now(); }
+function freshnessOf(latest, atMs, sampleMode) {
+  if (!latest || sampleMode) return { state: 'live' };
+  var genMs = new Date(latest.generated_at).getTime();
+  var now = taipeiParts(atMs);
+  var dataDate = /^\d{4}-\d{2}-\d{2}$/.test(latest.date || '')
+    ? latest.date
+    : (isFinite(genMs) ? taipeiParts(genMs).date : null);
+  var session = latest.session;
+  var ageMinutes = isFinite(genMs) ? Math.floor((atMs - genMs) / 60000) : null;
+  var base = { ageMinutes: ageMinutes, dataDate: dataDate, session: session, generatedAt: latest.generated_at };
+  if (dataDate && dataDate < now.date) {
+    base.state = 'ended'; base.reason = 'past-date'; return base;
+  }
+  if (dataDate && dataDate === now.date && SESSION_END_MIN[session] != null) {
+    if (now.minutes > SESSION_END_MIN[session]) {
+      base.state = 'ended'; base.reason = 'past-end'; return base;
+    }
+    if (session === 'evening' && now.minutes > 22 * 60) {
+      base.state = 'evening-late'; return base;   // 非皮膚科疑似已看完，皮膚科可能還在看
+    }
+  }
+  if (ageMinutes !== null && ageMinutes > STALE_MINUTES &&
+      SESSION_START_MIN[session] != null && now.minutes >= SESSION_START_MIN[session] - 15) {
+    base.state = 'stale'; return base;
+  }
+  base.state = 'live'; return base;
+}
+function currentFreshness() { return freshnessOf(state.latest, nowMs(), state.sampleMode); }
+/* 時段結束推估標記；回傳 null 表示不標（皮膚科夜診 23:00 前、資料逾時等） */
+function sessionEndMark(rec, fresh) {
+  if (!rec || isStopped(rec) || !fresh) return null;
+  var isDerm = String(rec.department || '').indexOf('皮膚科') >= 0;
+  if (fresh.state === 'evening-late') {
+    if (isDerm) return null;
+    return { stalled: true, sessionEnded: true, label: '疑似已看完（夜診通常22點多結束）',
+             note: '時段結束推估 · 最後資料 ' + fmtTime(fresh.generatedAt) };
+  }
+  if (fresh.state !== 'ended') return null;
+  var label = (fresh.session === 'evening' && !isDerm)
+    ? '疑似已看完（夜診通常22點多結束）'
+    : '疑似已看完（時段已結束・推估）';
+  return { stalled: true, sessionEnded: true, label: label,
+           note: '時段已結束推估 · 最後資料 ' + fmtTime(fresh.generatedAt) };
+}
+function freshnessBanner(fresh) {
+  if (!fresh || fresh.state === 'live') return '';
+  var last = '最後資料 ' + fmtTime(fresh.generatedAt);
+  if (fresh.state === 'ended') return '🕐 時段已結束 · ' + last + '（以下為最後快照，不是即時看診中）';
+  if (fresh.state === 'evening-late') return '🌙 夜診多數診間疑似已看完（皮膚科除外）· ' + last;
+  if (fresh.state === 'stale') return '⚠️ 資料逾時未更新（已 ' + fresh.ageMinutes + ' 分鐘，抓取可能失敗）· ' + last + '，數字僅供參考';
+  return '';
 }
 
 /* ---------------- 資料載入 ---------------- */
@@ -229,6 +331,8 @@ function renderAlert() {
   if (state.analyticsError && !state.analytics) {
     msgs.push('分析資料（data/analytics.json）尚不存在，排班分析分頁會在累積後顯示。');
   }
+  var freshBanner = freshnessBanner(currentFreshness());
+  if (freshBanner) msgs.unshift(freshBanner);
   // 科別抓取狀態異常提示
   var ds = state.latest && Array.isArray(state.latest.department_status) ? state.latest.department_status : [];
   var bad = ds.filter(function (d) { return d && d.ok === false; });
@@ -566,22 +670,28 @@ function renderKpis(view) {
   var stalledWaiting = stalledRecs.reduce(function (s, r) { return s + (num(r.waiting) || 0); }, 0);
   var estSum = shown.reduce(function (s, r) { var e = estTotal(r); return s + (e || 0); }, 0);
   var busiest = active.slice().sort(function (a, b) { return (num(b.waiting) || -1) - (num(a.waiting) || -1); })[0];
-  var scope = view.isLive ? '目前時段' : ('最近彙總 ' + (view.date || ''));
+  var fresh = view.isLive ? currentFreshness() : { state: 'live' };
+  var ended = fresh.state === 'ended';
+  var scope = ended ? '時段已結束 · 最後快照 ' + fmtTime(fresh.generatedAt)
+    : fresh.state === 'stale' ? '資料逾時未更新 · 最後資料 ' + fmtTime(fresh.generatedAt)
+    : view.isLive ? '目前時段' : ('最近彙總 ' + (view.date || ''));
   $('kpiGrid').innerHTML =
-    kpi('看診中診數', active.length,
+    kpi(ended ? '看診中診數（時段已結束）' : '看診中診數', active.length,
         scope + (stalledRecs.length ? ' · 疑似已看完 ' + stalledRecs.length + ' 診另計' : '') +
         (stopped ? ' · 已停診 ' + stopped + ' 診另計' : ''), '') +
-    kpi(view.isLive ? '未看診總人數（看診中）' : '全部未看診總人數', waitingSum,
+    kpi(ended ? '未看診總人數（已結束）' : view.isLive ? '未看診總人數（看診中）' : '全部未看診總人數', waitingSum,
         view.isLive
-          ? '看診中診間加總' + (stalledWaiting ? ' · 疑似已看完殘留 ' + stalledWaiting + ' 人未計入' : '')
+          ? (ended ? '時段已結束，最後快照殘留 ' + stalledWaiting + ' 人未計入'
+                   : '看診中診間加總' + (stalledWaiting ? ' · 疑似已看完殘留 ' + stalledWaiting + ' 人未計入' : ''))
           : '該次彙總末次未看診加總',
         waitingSum >= 100 ? 'hot' : '') +
-    kpi('顯示中診間估計量總和', estSum,
-        '目前顯示診間的目前號＋未看診加總（估計）' +
+    kpi(ended ? '最後快照估計量總和' : '顯示中診間估計量總和', estSum,
+        (ended ? '最後快照' : '目前顯示') + '診間的目前號＋未看診加總（估計）' +
         (function () { var c = coverageOf(view); return c ? ' · 涵蓋 ' + c.shown + '／' + c.total + ' 診' : ''; })(),
         'accent') +
     kpi('最塞診間', busiest ? esc(busiest.doctor || '—') : '—',
-        busiest ? esc(busiest.department || '') + ' · 未看診 ' + fmtNum(busiest.waiting) + ' 人' : '目前無資料',
+        busiest ? esc(busiest.department || '') + ' · 未看診 ' + fmtNum(busiest.waiting) + ' 人'
+                : ended ? '時段已結束' : '目前無資料',
         busiest && (num(busiest.waiting) || 0) >= 15 ? 'hot' : '');
   function kpi(label, value, sub, cls) {
     return '<div class="kpi ' + cls + '"><div class="kpi-label">' + esc(label) + '</div>' +
@@ -595,11 +705,19 @@ function renderSessionSwitch(view) {
     var s = btn.getAttribute('data-session');
     var selected = s === view.session;
     btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
-    btn.innerHTML = esc(SESSIONS[s]) + (s === liveSession ? '<span class="live-dot">● 即時</span>' : '');
+    var fresh = currentFreshness();
+    var dot = '';
+    if (s === liveSession) {
+      dot = fresh.state === 'ended' ? '<span class="live-dot">● 已結束</span>'
+        : fresh.state === 'stale' ? '<span class="live-dot">● 資料逾時</span>'
+        : '<span class="live-dot">● 即時</span>';
+    }
+    btn.innerHTML = esc(SESSIONS[s]) + dot;
   });
   var note = $('sessionNote');
   if (view.isLive) {
-    note.textContent = state.sampleMode ? '範例模式：以下為合成示範數字。' : '';
+    var banner = freshnessBanner(currentFreshness());
+    note.textContent = state.sampleMode ? '範例模式：以下為合成示範數字。' : banner;
   } else if (view.records.length) {
     note.textContent = '⚠️ 「' + SESSIONS[view.session] + '」不是目前時段，沒有即時資料；以下顯示最近一次彙總（' + (view.date || '日期未知') + '）的末次數字，僅供參考。';
   } else {
@@ -610,7 +728,7 @@ function renderSessionSwitch(view) {
 function cardHtml(rec, isLive, stall) {
   var stopped = isStopped(rec);
   var heat = (!stopped && stall)
-    ? { cls: 'gray', label: '疑似已看完（30分鐘未推進）' }
+    ? { cls: 'gray', label: stall.label || '疑似已看完（30分鐘未推進）' }
     : heatOf(rec);
   var c = num(rec.current_number), w = num(rec.waiting), est = estTotal(rec);
   var pct = (est && c !== null && est > 0) ? Math.min(100, Math.round(c / est * 100)) : null;
@@ -625,7 +743,9 @@ function cardHtml(rec, isLive, stall) {
   } else if (rec.source_time || rec.captured_at) {
     foot = '來源時間 ' + fmtClock(rec.source_time || rec.captured_at);
   }
-  if (!stopped && stall) {
+  if (!stopped && stall && stall.sessionEnded) {
+    foot = (foot ? foot + ' · ' : '') + (stall.note || '時段已結束推估');
+  } else if (!stopped && stall) {
     foot = (foot ? foot + ' · ' : '') +
       (stall.advanceKnown ? '最後推進 ' : '至少自 ') + fmtClock(new Date(stall.lastAdvanceMs).toISOString()) +
       (stall.advanceKnown ? '' : ' 起') + '未推進（約 ' + stall.minutes + ' 分鐘）';
@@ -1151,6 +1271,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     stallInfo: stallInfo, STALL_MINUTES: STALL_MINUTES,
+    freshnessOf: freshnessOf, sessionEndMark: sessionEndMark, freshnessBanner: freshnessBanner,
     expectedForDate: expectedForDate, monthCalendar: monthCalendar
   };
 }

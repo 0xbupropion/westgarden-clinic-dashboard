@@ -52,13 +52,22 @@ class TestSessionDetect(unittest.TestCase):
         return datetime(2026, 12, 17, h, m, tzinfo=TAIPEI)
 
     def test_windows(self):
+        # 延長窗口：上午 08:45–13:30、下午 13:45–18:30、夜診 17:45–23:00
+        self.assertIsNone(detect_session(self.at(8, 44)))
+        self.assertEqual(detect_session(self.at(8, 45)), "morning")
         self.assertEqual(detect_session(self.at(9, 30)), "morning")
-        self.assertEqual(detect_session(self.at(12, 40)), "morning")   # 結束後45分補抓
-        self.assertIsNone(detect_session(self.at(13, 0)))
+        self.assertEqual(detect_session(self.at(12, 40)), "morning")
+        self.assertEqual(detect_session(self.at(13, 30)), "morning")   # 上午窗口邊界
+        self.assertIsNone(detect_session(self.at(13, 31)))
+        self.assertEqual(detect_session(self.at(13, 45)), "afternoon")
         self.assertEqual(detect_session(self.at(16, 0)), "afternoon")
-        self.assertEqual(detect_session(self.at(17, 50)), "evening")
-        self.assertEqual(detect_session(self.at(21, 10)), "evening")   # 補抓
-        self.assertIsNone(detect_session(self.at(21, 30)))
+        self.assertEqual(detect_session(self.at(17, 44)), "afternoon")
+        self.assertEqual(detect_session(self.at(17, 45)), "evening")   # 重疊段夜診優先
+        self.assertEqual(detect_session(self.at(18, 30)), "evening")
+        self.assertEqual(detect_session(self.at(21, 10)), "evening")
+        self.assertEqual(detect_session(self.at(22, 30)), "evening")   # 夜診看到十點多
+        self.assertEqual(detect_session(self.at(23, 0)), "evening")    # 夜診窗口邊界
+        self.assertIsNone(detect_session(self.at(23, 1)))
         self.assertIsNone(detect_session(self.at(3, 0)))
 
 
