@@ -1,0 +1,224 @@
+{
+  "sample": true,
+  "generated_at": "2026-12-17T19:42:00+08:00",
+  "date": "2026-12-17",
+  "weekday": 4,
+  "session": "evening",
+  "session_label": "夜診",
+  "source_url": "https://www.westgarden.com.tw/query-schedule/",
+  "source_data_time": "2026-12-17T19:40:00+08:00",
+  "records": [
+    {
+      "captured_at": "2026-12-17T19:42:00+08:00",
+      "date": "2026-12-17",
+      "weekday": 4,
+      "session": "evening",
+      "department": "家醫科",
+      "doctor": "唐雲華",
+      "current_number": 49,
+      "status": "",
+      "waiting": 26,
+      "source_time": "2026-12-17T19:40:00+08:00"
+    },
+    {
+      "captured_at": "2026-12-17T19:42:00+08:00",
+      "date": "2026-12-17",
+      "weekday": 4,
+      "session": "evening",
+      "department": "心臟內科",
+      "doctor": "郭文楷",
+      "current_number": 30,
+      "status": "",
+      "waiting": 29,
+      "source_time": "2026-12-17T19:40:00+08:00"
+    },
+    {
+      "captured_at": "2026-12-17T19:42:00+08:00",
+      "date": "2026-12-17",
+      "weekday": 4,
+      "session": "evening",
+      "department": "骨科",
+      "doctor": "張偉德",
+      "current_number": 46,
+      "status": "",
+      "waiting": 13,
+      "source_time": "2026-12-17T19:40:00+08:00"
+    },
+    {
+      "captured_at": "2026-12-17T19:42:00+08:00",
+      "date": "2026-12-17",
+      "weekday": 4,
+      "session": "evening",
+      "department": "小兒科",
+      "doctor": "範例醫師B",
+      "current_number": 38,
+      "status": "",
+      "waiting": 4,
+      "source_time": "2026-12-17T19:40:00+08:00"
+    },
+    {
+      "captured_at": "2026-12-17T19:42:00+08:00",
+      "date": "2026-12-17",
+      "weekday": 4,
+      "session": "evening",
+      "department": "耳鼻喉科",
+      "doctor": "範例醫師C",
+      "current_number": 22,
+      "status": "",
+      "waiting": 9,
+      "source_time": "2026-12-17T19:40:00+08:00"
+    },
+    {
+      "captured_at": "2026-12-17T19:42:00+08:00",
+      "date": "2026-12-17",
+      "weekday": 4,
+      "session": "evening",
+      "department": "皮膚科",
+      "doctor": "範例醫師D",
+      "current_number": null,
+      "status": "已停診",
+      "waiting": null,
+      "source_time": "2026-12-17T19:40:00+08:00"
+    },
+    {
+      "captured_at": "2026-12-17T19:42:00+08:00",
+      "date": "2026-12-17",
+      "weekday": 4,
+      "session": "evening",
+      "department": "眼科",
+      "doctor": "範例醫師E",
+      "current_number": 57,
+      "status": "",
+      "waiting": 2,
+      "source_time": "2026-12-17T19:40:00+08:00"
+    }
+  ],
+  "department_status": [
+    {
+      "department": "一般外科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "神經外科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "泌尿科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "骨科",
+      "ok": true,
+      "record_count": 1,
+      "error": null
+    },
+    {
+      "department": "大腸直腸外科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "心血管外科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "胸腔內科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "心臟內科",
+      "ok": true,
+      "record_count": 1,
+      "error": null
+    },
+    {
+      "department": "家醫科",
+      "ok": true,
+      "record_count": 1,
+      "error": null
+    },
+    {
+      "department": "神經內科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "腎臟內科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "腸胃肝膽內科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "過敏免疫風濕科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "新陳代謝科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "小兒科",
+      "ok": true,
+      "record_count": 1,
+      "error": null
+    },
+    {
+      "department": "婦產科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "皮膚科",
+      "ok": true,
+      "record_count": 1,
+      "error": null
+    },
+    {
+      "department": "耳鼻喉科",
+      "ok": true,
+      "record_count": 1,
+      "error": null
+    },
+    {
+      "department": "眼科",
+      "ok": true,
+      "record_count": 1,
+      "error": null
+    },
+    {
+      "department": "復健科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    },
+    {
+      "department": "身心科",
+      "ok": true,
+      "record_count": 0,
+      "error": null
+    }
+  ]
+}

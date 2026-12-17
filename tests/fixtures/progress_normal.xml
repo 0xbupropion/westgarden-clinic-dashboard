@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 合成測試資料（結構仿實際回應），非正式資料 -->
+<DataSet xmlns="http://mmh.org/">
+  <diffgr:diffgram xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1">
+    <NewDataSet xmlns="">
+      <OpdProgress diffgr:id="OpdProgress1" msdata:rowOrder="0">
+        <SchAp>夜間</SchAp>
+        <Location />
+        <Dept>7575診</Dept>
+        <Dr>1234測試醫師甲</Dr>
+        <DigNo>46號</DigNo>
+        <WaitCnt>27</WaitCnt>
+      </OpdProgress>
+      <OpdProgress diffgr:id="OpdProgress2" msdata:rowOrder="1">
+        <SchAp>夜間</SchAp>
+        <Location />
+        <Dept>7575診</Dept>
+        <Dr>5678測試醫師乙</Dr>
+        <DigNo>已停診</DigNo>
+        <WaitCnt>0</WaitCnt>
+      </OpdProgress>
+      <Notice diffgr:id="Notice1" msdata:rowOrder="0">
+        <Notice>資料時間：2026/12/17 19:31:05。目前看診號僅供參考。</Notice>
+      </Notice>
+    </NewDataSet>
+  </diffgr:diffgram>
+</DataSet>

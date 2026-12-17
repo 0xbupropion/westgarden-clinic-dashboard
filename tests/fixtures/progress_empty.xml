@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 合成測試資料：無醫師列 -->
+<DataSet xmlns="http://mmh.org/">
+  <diffgr:diffgram xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1">
+    <NewDataSet xmlns="">
+      <Notice diffgr:id="Notice1" msdata:rowOrder="0">
+        <Notice>資料時間：2026/12/17 19:31:05。目前看診號僅供參考。</Notice>
+      </Notice>
+    </NewDataSet>
+  </diffgr:diffgram>
+</DataSet>

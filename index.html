@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="西園醫院看診進度儀表板（藥局內部預估處方量參考）">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="看診進度">
+<title>西園看診進度</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-icon" src="icons/icon-192.png" alt="" width="40" height="40">
+      <div>
+        <h1>西園看診進度</h1>
+        <p class="subtitle" id="headerMeta">載入中…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn ghost" id="installBtn" aria-label="顯示加入主畫面說明">加入主畫面</button>
+      <button type="button" class="btn primary" id="refreshBtn" aria-label="立即重新整理資料">
+        <span aria-hidden="true">↻</span> 刷新 <span class="countdown" id="countdown" aria-label="自動刷新倒數">60</span>
+      </button>
+    </div>
+  </div>
+  <div class="meta-line" id="metaLine" aria-live="polite"></div>
+</header>
+
+<div class="sample-banner" id="sampleBanner" hidden role="alert">
+  ⚠️ 目前顯示的是<strong>範例資料（合成）</strong>，不是醫院即時看診進度，請勿用於排班或處方量判斷。
+</div>
+<div class="alert-banner" id="alertBanner" hidden role="alert"></div>
+
+<nav class="tabs" role="tablist" aria-label="主要分頁">
+  <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" class="tab active" data-tab="overview">即時總覽</button>
+  <button type="button" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" class="tab" data-tab="analytics">排班分析</button>
+</nav>
+
+<main>
+  <!-- ============ 即時總覽 ============ -->
+  <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="kpi-grid" id="kpiGrid" aria-label="總覽指標"></div>
+
+    <div class="controls card">
+      <div class="session-switch" role="group" aria-label="時段切換">
+        <button type="button" class="seg" data-session="morning" aria-pressed="false">上午</button>
+        <button type="button" class="seg" data-session="afternoon" aria-pressed="false">下午</button>
+        <button type="button" class="seg" data-session="evening" aria-pressed="false">夜診</button>
+      </div>
+      <div class="control-row">
+        <label class="search-box">
+          <span class="sr-only">搜尋醫師或科別</span>
+          <input type="search" id="searchInput" placeholder="搜尋醫師 / 科別…" autocomplete="off" aria-label="搜尋醫師或科別">
+        </label>
+        <label class="select-box">
+          <span class="sr-only">排序方式</span>
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="waiting">未看診：多 → 少</option>
+            <option value="current">目前號：大 → 小</option>
+            <option value="department">科別</option>
+          </select>
+        </label>
+        <button type="button" class="btn toggle" id="favToggle" aria-pressed="false" aria-label="只看自選醫師">★ 只看自選</button>
+      </div>
+      <p class="session-note" id="sessionNote" aria-live="polite"></p>
+    </div>
+
+    <div id="cardsWrap"></div>
+  </section>
+
+  <!-- ============ 排班分析 ============ -->
+  <section id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" hidden>
+    <div id="analyticsWrap"></div>
+  </section>
+
+  <!-- ============ 限制說明 ============ -->
+  <section class="card limitations" aria-labelledby="limitTitle">
+    <h2 id="limitTitle">資料限制與判讀方式</h2>
+    <ul id="limitList">
+      <li>來源頁面只有「目前看診號」與「未看診人數」，沒有總掛號數、最後一號、已看完人數或診間資訊。</li>
+      <li>「估計總量指標」= 目前號 + 未看診人數，只是估計：跳號、未報到、加掛都未知，實際總量可能不同。</li>
+      <li>處方量只能依看診人數粗估，屬於預估指標；不同科別開藥比例不同，不能直接當成實際處方張數。</li>
+      <li>醫師結束看診逾一小時後會從來源頁面消失，所以消失不代表當診人數少。</li>
+      <li>資料由排程約每 10–15 分鐘更新一次；本頁每 60 秒重新讀取資料檔，不代表來源是即時的。</li>
+    </ul>
+    <p class="source-link">資料來源：<a id="sourceLink" href="https://www.westgarden.com.tw/query-schedule/" target="_blank" rel="noopener noreferrer">西園醫院看診進度查詢</a></p>
+    <label class="sample-toggle">
+      <input type="checkbox" id="sampleToggle" aria-label="切換範例資料模式">
+      <span>範例資料模式（合成資料，僅供介面示範，預設關閉）</span>
+    </label>
+  </section>
+</main>
+
+<footer class="footer">西園看診進度 · 藥局內部參考 · 估計值請搭配現場狀況判斷</footer>
+
+<!-- 醫師詳情 modal -->
+<div class="modal-backdrop" id="doctorModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="doctorModalTitle">
+    <button type="button" class="modal-close" id="doctorModalClose" aria-label="關閉醫師詳情">✕</button>
+    <div id="doctorModalBody"></div>
+  </div>
+</div>
+
+<!-- 加入主畫面提示 modal：關閉鈕、知道了、點背景都能關 -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button type="button" class="modal-close" id="installClose" aria-label="關閉加入主畫面提示">✕</button>
+    <h2 id="installTitle">加入主畫面，像 App 一樣開</h2>
+    <ol class="install-steps">
+      <li><strong>iPhone / iPad（Safari）：</strong>點下方「分享」按鈕 →「加入主畫面」→「新增」。</li>
+      <li><strong>Android（Chrome）：</strong>點右上角選單 →「安裝應用程式」或「加入主畫面」。</li>
+    </ol>
+    <button type="button" class="btn primary wide" id="installNativeBtn" hidden aria-label="安裝到主畫面">直接安裝</button>
+    <button type="button" class="btn wide" id="installOkBtn" aria-label="知道了，關閉提示">知道了</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
