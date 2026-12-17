@@ -2,16 +2,16 @@
 /* 西園看診進度 service worker（GitHub Pages 相對路徑）
    - 靜態殼：cache-first（離線可開介面）
    - data/*.json：network-first，失敗才用快取（避免看到舊看診進度卻以為即時） */
-var CACHE = 'wg-clinic-v3-label';
+var CACHE = 'wg-clinic-v4-panda';
 var SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/panda-192.png',
+  './icons/panda-512.png',
+  './icons/panda-apple-touch.png'
 ];
 
 self.addEventListener('install', function (event) {
