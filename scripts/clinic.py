@@ -438,7 +438,58 @@ def build_analytics(records: list[dict], generated_at: datetime) -> dict:
                 "sample_days": len(vals),
             })
 
-    # hourly：每小時平均未看診總和（以10分鐘桶為一次全院快照）與推進速度
+    # quarter_hourly：每15分鐘平均未看診總和與推進速度（布布要求，與抓取節奏一致）
+    # 未看診：以15分鐘桶為一次全院快照（同桶同醫師取最後一筆）加總後取平均。
+    # 速度：逐醫師逐日相鄰觀測區間（5–45分鐘）的正增量歸入區間起點的15分鐘桶，
+    #       avg_speed_per_15min = 總增量 / 觀測醫師小時數 / 4（號/15分鐘/醫師）。
+    q_buckets: dict[tuple, list[dict]] = defaultdict(list)  # (date, hour, quarter_minute)
+    for r in records:
+        dt = _parse_dt(r.get("captured_at"))
+        if dt and r.get("waiting") is not None:
+            q_buckets[(r["date"], dt.hour, dt.minute // 15 * 15)].append(r)
+    q_waiting: dict[tuple, list[float]] = defaultdict(list)
+    q_days: dict[tuple, set] = defaultdict(set)
+    for (d, hour, qm), recs in q_buckets.items():
+        latest = {}
+        for r in recs:
+            latest[(r["department"], r["doctor"])] = r
+        q_waiting[(hour, qm)].append(sum(r["waiting"] for r in latest.values()))
+        q_days[(hour, qm)].add(d)
+    by_doctor_day: dict[tuple, list[dict]] = defaultdict(list)
+    for r in records:
+        if _parse_dt(r.get("captured_at")) and r.get("current_number") is not None:
+            by_doctor_day[(r["date"], r["session"], r["department"], r["doctor"])].append(r)
+    # (hour, quarter_minute) -> [gain, doctor_hours, intervals]
+    q_progress: dict[tuple, list] = defaultdict(lambda: [0.0, 0.0, 0])
+    for recs in by_doctor_day.values():
+        recs.sort(key=lambda r: r["captured_at"])
+        for a, b in zip(recs, recs[1:]):
+            ta, tb = _parse_dt(a["captured_at"]), _parse_dt(b["captured_at"])
+            span_min = (tb - ta).total_seconds() / 60
+            if span_min < 5 or span_min > 45:
+                continue
+            key = (ta.hour, ta.minute // 15 * 15)
+            q_progress[key][0] += max(0, b["current_number"] - a["current_number"])
+            q_progress[key][1] += span_min / 60
+            q_progress[key][2] += 1
+    quarter_hourly = []
+    for hour, qm in sorted(set(q_waiting) | set(q_progress)):
+        gain, doc_hours, intervals = q_progress.get((hour, qm), [0.0, 0.0, 0])
+        speed15 = round(gain / doc_hours / 4, 2) if doc_hours else None
+        quarter_hourly.append({
+            "hour": hour,
+            "minute": qm,
+            "label": f"{hour:02d}:{qm:02d}",
+            "avg_waiting_total": _avg(q_waiting.get((hour, qm), [])),
+            "sample_buckets": len(q_waiting.get((hour, qm), [])),
+            "sample_days": len(q_days.get((hour, qm), set())),
+            "avg_progress_per_doctor_15min": speed15,
+            "avg_speed_per_15min": speed15,
+            "sample_intervals": intervals,
+            "sample_count": len(q_waiting.get((hour, qm), [])),
+        })
+
+    # hourly：舊格式保留相容（空間版尚未同步前仍讀此欄）；新呈現改用 quarter_hourly
     buckets: dict[tuple, list[dict]] = defaultdict(list)  # (date, hour, bucket_minute)
     for r in records:
         dt = _parse_dt(r.get("captured_at"))
@@ -538,9 +589,12 @@ def build_analytics(records: list[dict], generated_at: datetime) -> dict:
             "estimated_end_time": END_METHOD,
             "weekday_session_heatmap": ("每格 = 該星期該時段、每個歷史日期先把當日該時段所有醫師的 "
                                         "peak_estimated_total 加總，再對日期取平均/中位數；sample_days=歷史天數"),
-            "hourly": ("avg_waiting_total：以10分鐘桶為一次全院快照（同桶同醫師取最後一筆）"
-                       "加總 waiting 後取平均；avg_progress_per_doctor_hour：每醫師該小時"
-                       "current 正增量總和 / 觀測醫師小時數（跨度>=10分鐘）"),
+            "quarter_hourly": ("每15分鐘一格（09:00、09:15…）。avg_waiting_total：以15分鐘桶"
+                               "為一次全院快照（同桶同醫師取最後一筆）加總 waiting 後取平均；"
+                               "avg_speed_per_15min：逐醫師相鄰觀測區間（5–45分鐘）正增量歸入"
+                               "區間起點桶，總增量 / 觀測醫師小時數 / 4，單位號/15分鐘/醫師"),
+            "hourly": ("舊格式保留相容：avg_waiting_total 以10分鐘桶快照加總取平均；"
+                       "avg_progress_per_doctor_hour 為號/小時/醫師。新呈現請用 quarter_hourly"),
             "forecast_next_7_days": ("同星期同時段歷史每日 peak 總和的中位數；"
                                      "sample_days<2 標 insufficient"),
         },
@@ -549,6 +603,7 @@ def build_analytics(records: list[dict], generated_at: datetime) -> dict:
         "today_series": today_series,
         "doctor_stats": doctor_stats,
         "weekday_session_heatmap": heatmap,
+        "quarter_hourly": quarter_hourly,
         "hourly": hourly,
         "forecast_next_7_days": forecast,
         "limitations": [

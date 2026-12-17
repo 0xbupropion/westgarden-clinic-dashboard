@@ -112,9 +112,42 @@ class TestAnalytics(unittest.TestCase):
         self.assertTrue(self.a["today_series"])
 
     def test_hourly(self):
+        # 舊格式保留相容（空間版同步前仍讀 hourly）
         h19 = [h for h in self.a["hourly"] if h["hour"] == 19][0]
         self.assertIsNotNone(h19["avg_waiting_total"])
         self.assertIsNotNone(h19["avg_progress_per_doctor_hour"])
+
+    def test_quarter_hourly(self):
+        # 每15分鐘一格：09:00/09:15/09:30，速度單位號/15分鐘
+        records = [
+            rec("2026-12-17", "morning", "家醫科", "甲", 9, 0, 10, 20),
+            rec("2026-12-17", "morning", "家醫科", "甲", 9, 15, 13, 17),  # +3號/15分
+            rec("2026-12-17", "morning", "家醫科", "甲", 9, 30, 15, 15),  # +2號/15分
+            rec("2026-12-17", "morning", "骨科", "乙", 9, 2, 5, 10),     # 落入09:00桶
+            rec("2026-12-17", "morning", "骨科", "乙", 9, 47, 9, 6),     # 區間45分，歸09:00桶
+        ]
+        a = build_analytics(records, CAPTURED)
+        q = {x["label"]: x for x in a["quarter_hourly"]}
+        self.assertEqual(sorted(q), ["09:00", "09:15", "09:30", "09:45"])
+        # 09:00桶未看診 = 甲20 + 乙10（同桶同醫師取最後一筆）
+        self.assertEqual(q["09:00"]["avg_waiting_total"], 30)
+        self.assertEqual(q["09:15"]["avg_waiting_total"], 17)
+        self.assertEqual(q["09:00"]["minute"], 0)
+        self.assertEqual(q["09:45"]["minute"], 45)
+        # 09:00速度：甲+3號/15分、乙+4號/45分 → (3+4)/(0.25+0.75)/4 = 1.75 號/15分
+        self.assertEqual(q["09:00"]["avg_speed_per_15min"], 1.75)
+        self.assertEqual(q["09:00"]["sample_intervals"], 2)
+        # 09:15速度：甲+2號/15分 = 2.0
+        self.assertEqual(q["09:15"]["avg_speed_per_15min"], 2.0)
+        # 09:45無後續區間，速度為 None 不亂給
+        self.assertIsNone(q["09:45"]["avg_speed_per_15min"])
+        # 間隔>45分鐘的區間不計速度（避免消失後灌水）
+        records2 = [
+            rec("2026-12-17", "morning", "家醫科", "甲", 9, 0, 10, 20),
+            rec("2026-12-17", "morning", "家醫科", "甲", 10, 30, 30, 5),
+        ]
+        q2 = {x["label"]: x for x in build_analytics(records2, CAPTURED)["quarter_hourly"]}
+        self.assertIsNone(q2["09:00"]["avg_speed_per_15min"])
 
     def test_speed_ignores_non_monotonic(self):
         records = [

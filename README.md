@@ -68,7 +68,7 @@ manifest.webmanifest / sw.js / icons/  PWA（加入主畫面；icon PNG 另附 i
 scripts/clinic.py                  抓取/解析/彙總/保留邏輯（純 Python 標準庫）
 scripts/fetch.py                   CLI（--session/--departments/--dry-run/--analytics-only/--skip-analytics）
 data/latest.json                   最新一輪 + 今日逐點 today_series
-data/analytics.json                每日診次彙總、醫師排行、星期×時段熱力、每小時、未來七天預估
+data/analytics.json                每日診次彙總、醫師排行、星期×時段熱力、每15分鐘未看診與推進速度（quarter_hourly，舊 hourly 保留相容）、未來七天預估
 data/snapshots/YYYY-MM.jsonl       原始快照（依月分檔，保留365天）
 data/sample-*.json                 範例資料（合成，前端範例模式才載入，預設關閉）
 tests/                             解析/彙總/保留測試（合成 fixture，明標示）

@@ -20,6 +20,8 @@ var state = {
   rankMetric: 'avg',       // avg | median
   countdown: REFRESH_SECONDS,
   loading: false,
+  monthOffset: 1,          // 應開診月曆：1=下個月（預設），0=本月
+  selectedCalDate: null,   // 月曆選取日期 YYYY-MM-DD
   scheduleFallback: null   // data/schedule.json 初始種子（latest.schedule 優先）
 };
 
@@ -349,6 +351,170 @@ function coverageOf(view) {
     shown: shownCount, total: expected.length, extra: extra
   };
 }
+/* ---------------- 應開診月曆（下個月每天各時段應開診數） ----------------
+   醫院以週為單位、每週哪個時段哪位醫師固定：應開 = 該日星期週班表扣已知停診公告。
+   無排班日（週日、週六下午/夜診等）為 0／休診；國定假日臨時調整以公告為準。 */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function dateKeyOf(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+function weekdayOfDateKey(dateStr) {
+  var d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d.getTime())) return null;
+  return d.getDay() === 0 ? 7 : d.getDay();   // 1=週一 … 7=週日（與班表一致）
+}
+function expectedForDate(schedule, dateStr) {
+  var weekday = weekdayOfDateKey(dateStr);
+  var sessions = {};
+  ['morning', 'afternoon', 'evening'].forEach(function (session) {
+    sessions[session] = { expected: [], closed: [], closedOther: [] };
+  });
+  if (!schedule || weekday === null) return { date: dateStr, weekday: weekday, sessions: sessions };
+  var closures = Array.isArray(schedule.closures) ? schedule.closures : [];
+  var closedKeys = {};
+  closures.forEach(function (c) {
+    if (c && c.date === dateStr && sessions[c.session]) {
+      closedKeys[c.session + '|' + favKey(c.department, c.doctor)] = c;
+    }
+  });
+  var seen = {};
+  (Array.isArray(schedule.entries) ? schedule.entries : []).forEach(function (e) {
+    if (!e || e.weekday !== weekday || !sessions[e.session]) return;
+    var key = e.session + '|' + favKey(e.department, e.doctor);
+    if (seen[key]) return;
+    seen[key] = true;
+    if (closedKeys[key]) sessions[e.session].closed.push(e);
+    else sessions[e.session].expected.push(e);
+  });
+  // 停診公告中不在週班表者（如疫苗門診）：不影響應開診數，詳情另列供參考
+  closures.forEach(function (c) {
+    if (!c || c.date !== dateStr || !sessions[c.session]) return;
+    var key = c.session + '|' + favKey(c.department, c.doctor);
+    if (!seen[key]) sessions[c.session].closedOther.push(c);
+  });
+  return { date: dateStr, weekday: weekday, sessions: sessions };
+}
+function monthCalendar(schedule, year, month) {   // month: 1–12
+  var daysInMonth = new Date(year, month, 0).getDate();
+  var days = [];
+  for (var d = 1; d <= daysInMonth; d++) {
+    days.push(expectedForDate(schedule, dateKeyOf(year, month, d)));
+  }
+  return days;
+}
+function taipeiTodayKey() {
+  try {
+    var parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    if (map.year && map.month && map.day) return map.year + '-' + map.month + '-' + map.day;
+  } catch (e) { /* fallback below */ }
+  var now = new Date();
+  return dateKeyOf(now.getFullYear(), now.getMonth() + 1, now.getDate());
+}
+function calendarBaseKey() {
+  // 以資料日期為準（latest.date），無資料時用今天（Asia/Taipei）
+  if (state.latest && /^\d{4}-\d{2}-\d{2}$/.test(state.latest.date || '')) return state.latest.date;
+  return taipeiTodayKey();
+}
+function renderMonthCalendar() {
+  var wrap = $('calendarWrap');
+  if (!wrap) return;
+  var s = scheduleData();
+  if (!s) {
+    wrap.innerHTML = '<div class="empty"><span class="big" aria-hidden="true">🗓️</span>' +
+      '<h2>班表資料累積中</h2><p>' + (state.sampleMode
+        ? '範例模式沒有班表資料，關閉範例模式後這裡會依週班表與停診公告推算應開診月曆。'
+        : '尚讀不到門診班表（latest.schedule／data/schedule.json），排程抓到班表後這裡會自動出現下個月每天各時段應開診數。') +
+      '</p></div>';
+    return;
+  }
+  var base = calendarBaseKey();
+  var baseY = parseInt(base.slice(0, 4), 10), baseM = parseInt(base.slice(5, 7), 10);
+  var offset = state.monthOffset === 0 ? 0 : 1;
+  var totalMonths = baseY * 12 + (baseM - 1) + offset;
+  var year = Math.floor(totalMonths / 12), month = totalMonths % 12 + 1;
+  var days = monthCalendar(s, year, month);
+  var monthPrefix = year + '-' + pad2(month) + '-';
+  var todayKey = taipeiTodayKey();
+  if (!state.selectedCalDate || state.selectedCalDate.indexOf(monthPrefix) !== 0) {
+    state.selectedCalDate = todayKey.indexOf(monthPrefix) === 0 ? todayKey : monthPrefix + '01';
+  }
+  var totals = { morning: 0, afternoon: 0, evening: 0 };
+  days.forEach(function (day) {
+    ['morning', 'afternoon', 'evening'].forEach(function (session) {
+      totals[session] += day.sessions[session].expected.length;
+    });
+  });
+  var firstWeekday = days[0].weekday;   // 1=週一
+  var blanks = '';
+  for (var i = 1; i < firstWeekday; i++) blanks += '<div class="cal-day blank" aria-hidden="true"></div>';
+  var cells = days.map(function (day) {
+    var counts = ['morning', 'afternoon', 'evening'].map(function (session) {
+      return day.sessions[session].expected.length;
+    });
+    var closedCount = ['morning', 'afternoon', 'evening'].reduce(function (sum, session) {
+      return sum + day.sessions[session].closed.length;
+    }, 0);
+    var allZero = counts[0] + counts[1] + counts[2] === 0;
+    var selected = day.date === state.selectedCalDate;
+    return '<button type="button" class="cal-day' + (allZero ? ' rest' : '') +
+      (day.date === todayKey ? ' today' : '') + (selected ? ' selected' : '') +
+      '" data-cal-date="' + day.date + '" aria-pressed="' + selected + '" aria-label="' +
+      esc(day.date + ' ' + (WEEKDAYS[day.weekday] || '') + '，上午應開 ' + counts[0] +
+        ' 診、下午 ' + counts[1] + ' 診、夜診 ' + counts[2] + ' 診' +
+        (closedCount ? '，停診 ' + closedCount + ' 診' : '')) + '">' +
+      '<span class="cal-date">' + parseInt(day.date.slice(8, 10), 10) +
+      (day.date === todayKey ? '<span class="cal-today">今天</span>' : '') + '</span>' +
+      (allZero
+        ? '<span class="cal-rest">休診</span>'
+        : '<span class="cal-counts"><span>上 <b>' + counts[0] + '</b></span>' +
+          '<span>下 <b>' + counts[1] + '</b></span><span>夜 <b>' + counts[2] + '</b></span></span>') +
+      (closedCount ? '<span class="cal-closed">停 ' + closedCount + '</span>' : '') +
+      '</button>';
+  }).join('');
+  var selectedDay = days.filter(function (d) { return d.date === state.selectedCalDate; })[0] || days[0];
+  function doctorChip(e, label, cls) {
+    var room = e.room ? String(e.room).replace(/診$/, '') + '診' : '';
+    return '<span class="cov-chip ' + cls + '">' + esc(e.department || '') + ' ' + esc(e.doctor || '') +
+      (room ? ' · ' + esc(room) : '') + (e.self_booked ? '（自約診）' : '') +
+      '<span class="cov-chip-label">' + label + '</span></span>';
+  }
+  var detail = '<div class="cal-detail"><h3>' + esc(selectedDay.date) + ' ' +
+    esc(WEEKDAYS[selectedDay.weekday] || '') + ' 應開診名單</h3>' +
+    ['morning', 'afternoon', 'evening'].map(function (session) {
+      var info = selectedDay.sessions[session];
+      var html = '<div class="cov-group"><span class="cov-group-label">' + SESSIONS[session] +
+        '應開 ' + info.expected.length + ' 診</span>' +
+        (info.expected.length
+          ? info.expected.map(function (e) { return doctorChip(e, '應開', 'extra'); }).join('')
+          : '<span class="hint">無排班／休診</span>') + '</div>';
+      if (info.closed.length) {
+        html += '<div class="cov-group"><span class="cov-group-label">' + SESSIONS[session] + '停診</span>' +
+          info.closed.map(function (e) { return doctorChip(e, '停診', 'closed'); }).join('') + '</div>';
+      }
+      if (info.closedOther.length) {
+        html += '<div class="cov-group"><span class="cov-group-label">' + SESSIONS[session] + '其他停診公告</span>' +
+          info.closedOther.map(function (e) { return doctorChip(e, '停診', 'closed'); }).join('') + '</div>';
+      }
+      return html;
+    }).join('') + '</div>';
+  wrap.innerHTML = '<section class="card calendar-card" aria-label="應開診月曆">' +
+    '<h2>' + (offset === 1 ? '下個月' : '本月') + '應開診月曆（' + year + ' 年 ' + month + ' 月）</h2>' +
+    '<div class="metric-switch" role="group" aria-label="月曆月份切換">' +
+    '<button type="button" class="seg" data-month-offset="0" aria-pressed="' + (offset === 0) + '">本月</button>' +
+    '<button type="button" class="seg" data-month-offset="1" aria-pressed="' + (offset === 1) + '">下個月</button></div>' +
+    '<p class="hint" style="font-size:.95rem;color:var(--text)">全月應開診次：上午 <b>' + totals.morning +
+    '</b> · 下午 <b>' + totals.afternoon + '</b> · 夜診 <b>' + totals.evening +
+    '</b>。每格為當日上／下／夜應開診數，點日期看醫師名單。</p>' +
+    '<div class="cal-grid" role="group" aria-label="' + year + ' 年 ' + month + ' 月每天各時段應開診數">' +
+    ['一', '二', '三', '四', '五', '六', '日'].map(function (w) {
+      return '<div class="cal-head">週' + w + '</div>';
+    }).join('') + blanks + cells + '</div>' + detail +
+    '<p class="hint">依目前週班表（每週更新）與已公布停診公告（每天更新）推算，會自動修正；' +
+    '臨時停診、國定假日門診調整以醫院公告為準。班表更新 ' + esc(fmtTime(s.timetable_fetched_at)) +
+    ' · 停診公告更新 ' + esc(fmtTime(s.closures_fetched_at)) + '。</p></section>';
+}
 function renderCoverage(view) {
   var wrap = $('coverageWrap');
   var cov = coverageOf(view);
@@ -651,7 +817,7 @@ function renderAnalytics() {
   if (!A) {
     wrap.innerHTML = '<div class="empty"><span class="big" aria-hidden="true">📊</span>' +
       '<h2>分析資料累積中</h2><p>data/analytics.json 尚不存在或讀取失敗。排程開始抓取並累積歷史後，' +
-      '這裡會出現醫師人數排行、星期×時段熱力圖、每小時走勢與未來七天預估。' +
+      '這裡會出現醫師人數排行、星期×時段熱力圖、每15分鐘走勢與未來七天預估。' +
       '也可以打開下方「範例資料模式」先看分析頁長相（合成數字）。</p></div>';
     return;
   }
@@ -715,16 +881,26 @@ function renderAnalytics() {
     }).join('') + '</tbody></table></div>' +
     '<p class="hint">格內數字為該星期、該時段所有診間估計總量高峰的平均加總（預估指標）；顏色越紅越忙。樣本天數少時僅供參考。</p></section>';
 
-  // 每小時圖
+  // 每15分鐘圖（新格式 quarter_hourly；舊 analytics 只有 hourly 時 fallback 顯示並標明）
+  var quarter = (Array.isArray(A.quarter_hourly) ? A.quarter_hourly : [])
+    .filter(function (h) { return h && num(h.hour) !== null && num(h.minute) !== null; })
+    .sort(function (a, b) { return (a.hour * 60 + a.minute) - (b.hour * 60 + b.minute); });
   var hourly = (Array.isArray(A.hourly) ? A.hourly : [])
     .filter(function (h) { return h && num(h.hour) !== null; })
     .sort(function (a, b) { return a.hour - b.hour; });
-  html += '<section class="card span2"><h2>每小時未看診與推進速度</h2>' +
-    (hourly.length ? hourlyChartSvg(hourly) +
-      '<div class="legend"><span><span class="sw" style="background:#d64545"></span>平均未看診總人數（柱）</span>' +
-      '<span><span class="sw" style="background:#0a51a1"></span>每位醫師平均推進速度 號/小時（線）</span></div>'
-      : '<p class="hint">尚無每小時彙總，資料累積中。</p>') +
-    '<p class="hint">用來看一天裡哪幾個小時最塞、推進最快，協助安排發藥人力尖峰。</p></section>';
+  html += '<section class="card span2"><h2>每15分鐘未看診與推進速度</h2>' +
+    (quarter.length
+      ? quarterChartSvg(quarter, false) +
+        '<div class="legend"><span><span class="sw" style="background:#d64545"></span>平均未看診總人數（柱）</span>' +
+        '<span><span class="sw" style="background:#0a51a1"></span>每位醫師平均推進速度 號/15分鐘（線）</span></div>' +
+        '<p class="hint">每格 15 分鐘（09:00、09:15、09:30、09:45…），橫軸只標整點，滑過或點按柱子可看該格數字。</p>'
+      : hourly.length
+        ? '<p class="hint">目前分析檔還是舊的每小時彙總格式，下次排程重建分析後會自動改為每15分鐘一格；先以舊格式顯示：</p>' +
+          quarterChartSvg(hourly, true) +
+          '<div class="legend"><span><span class="sw" style="background:#d64545"></span>平均未看診總人數（柱）</span>' +
+          '<span><span class="sw" style="background:#0a51a1"></span>每位醫師平均推進速度 號/小時（線，舊格式）</span></div>'
+        : '<p class="hint">尚無每15分鐘彙總，資料累積中。</p>') +
+    '<p class="hint">用來看一天裡哪幾個時段最塞、推進最快，協助安排發藥人力尖峰。</p></section>';
 
   // 未來七天預估
   var fc = Array.isArray(A.forecast_next_7_days) ? A.forecast_next_7_days : [];
@@ -762,31 +938,43 @@ function renderAnalytics() {
   });
 }
 
-function hourlyChartSvg(hourly) {
+function quarterChartSvg(rows, legacyHourly) {
   var W = 860, H = 280, padL = 46, padR = 46, padT = 16, padB = 36;
-  var maxWait = Math.max.apply(null, hourly.map(function (h) { return num(h.avg_waiting_total) || 0; }).concat([10]));
-  var maxSpeed = Math.max.apply(null, hourly.map(function (h) { return num(h.avg_speed_per_hour) || 0; }).concat([10]));
+  function speedOf(h) { return num(legacyHourly ? h.avg_speed_per_hour : h.avg_speed_per_15min); }
+  function labelOf(h) {
+    return legacyHourly ? h.hour + '時' : (h.label || (pad2(h.hour) + ':' + pad2(h.minute)));
+  }
+  var maxWait = Math.max.apply(null, rows.map(function (h) { return num(h.avg_waiting_total) || 0; }).concat([10]));
+  var maxSpeed = Math.max.apply(null, rows.map(function (h) { return speedOf(h) || 0; }).concat([legacyHourly ? 10 : 3]));
   var plotW = W - padL - padR, plotH = H - padT - padB;
-  var step = plotW / Math.max(hourly.length, 1);
-  var barW = Math.min(38, step * 0.55);
+  var step = plotW / Math.max(rows.length, 1);
+  var barW = Math.max(3, Math.min(38, step * 0.62));
   function Yw(v) { return padT + plotH - (v / maxWait) * plotH; }
   function Ys(v) { return padT + plotH - (v / maxSpeed) * plotH; }
-  var svg = '<div class="chart-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="每小時平均未看診總人數與每位醫師平均推進速度圖">';
+  var svg = '<div class="chart-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+    (legacyHourly ? '每小時' : '每15分鐘') + '平均未看診總人數與每位醫師平均推進速度圖">';
   for (var i = 0; i <= 4; i++) {
     var gy = padT + plotH * i / 4;
     svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#d7e5f2"/>' +
       '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" fill="#d64545" font-size="11" text-anchor="end">' + Math.round(maxWait * (1 - i / 4)) + '</text>' +
-      '<text x="' + (W - padR + 6) + '" y="' + (gy + 4) + '" fill="#0a51a1" font-size="11">' + Math.round(maxSpeed * (1 - i / 4)) + '</text>';
+      '<text x="' + (W - padR + 6) + '" y="' + (gy + 4) + '" fill="#0a51a1" font-size="11">' +
+      (legacyHourly ? Math.round(maxSpeed * (1 - i / 4)) : (maxSpeed * (1 - i / 4)).toFixed(1)) + '</text>';
   }
   var speedPts = [];
-  hourly.forEach(function (h, idx) {
+  rows.forEach(function (h, idx) {
     var cx = padL + step * idx + step / 2;
     var w = num(h.avg_waiting_total) || 0;
+    var sp = speedOf(h);
     svg += '<rect x="' + (cx - barW / 2) + '" y="' + Yw(w) + '" width="' + barW + '" height="' + (padT + plotH - Yw(w)) +
-      '" rx="4" fill="rgba(214,69,69,.72)"><title>' + h.hour + ' 時 平均未看診 ' + fmtNum(w, 1) +
-      ' 人（樣本 ' + fmtNum(h.sample_count) + '）</title></rect>' +
-      '<text x="' + cx + '" y="' + (H - 12) + '" fill="#5a718c" font-size="11" text-anchor="middle">' + h.hour + '時</text>';
-    if (num(h.avg_speed_per_hour) !== null) speedPts.push(cx.toFixed(1) + ',' + Ys(h.avg_speed_per_hour).toFixed(1));
+      '" rx="3" fill="rgba(214,69,69,.72)"><title>' + esc(labelOf(h)) + ' 平均未看診 ' + fmtNum(w, 1) +
+      ' 人' + (sp !== null ? '，推進速度 ' + fmtNum(sp, 1) + (legacyHourly ? ' 號/小時' : ' 號/15分鐘') : '') +
+      '（樣本 ' + fmtNum(h.sample_count) + '）</title></rect>';
+    // 15分鐘格太多，橫軸只標整點（舊格式每格都標）
+    if (legacyHourly || h.minute === 0) {
+      svg += '<text x="' + cx + '" y="' + (H - 12) + '" fill="#5a718c" font-size="11" text-anchor="middle">' +
+        esc(legacyHourly ? labelOf(h) : pad2(h.hour) + ':00') + '</text>';
+    }
+    if (sp !== null) speedPts.push(cx.toFixed(1) + ',' + Ys(sp).toFixed(1));
   });
   if (speedPts.length > 1) {
     svg += '<polyline fill="none" stroke="#0a51a1" stroke-width="2.5" points="' + speedPts.join(' ') + '"/>';
@@ -852,6 +1040,7 @@ function renderAll() {
   renderCoverage(view);
   renderCards(view);
   renderAnalytics();
+  renderMonthCalendar();
 }
 
 function init() {
@@ -916,6 +1105,22 @@ function init() {
     }
   });
 
+  // 應開診月曆：月份切換與日期選取（事件委派，內容每次重繪）
+  $('calendarWrap').addEventListener('click', function (e) {
+    var monthBtn = e.target.closest('[data-month-offset]');
+    if (monthBtn) {
+      state.monthOffset = parseInt(monthBtn.getAttribute('data-month-offset'), 10) === 0 ? 0 : 1;
+      state.selectedCalDate = null;
+      renderMonthCalendar();
+      return;
+    }
+    var dayBtn = e.target.closest('[data-cal-date]');
+    if (dayBtn) {
+      state.selectedCalDate = dayBtn.getAttribute('data-cal-date');
+      renderMonthCalendar();
+    }
+  });
+
   wireModal('doctorModal', ['doctorModalClose']);
   wireModal('installModal', ['installClose', 'installOkBtn'], dismissInstallHint);
   $('installBtn').addEventListener('click', function () { showModal('installModal'); });
@@ -944,5 +1149,8 @@ function init() {
 
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { stallInfo: stallInfo, STALL_MINUTES: STALL_MINUTES };
+  module.exports = {
+    stallInfo: stallInfo, STALL_MINUTES: STALL_MINUTES,
+    expectedForDate: expectedForDate, monthCalendar: monthCalendar
+  };
 }

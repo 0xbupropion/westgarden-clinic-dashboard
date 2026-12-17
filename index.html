@@ -42,6 +42,7 @@
 <nav class="tabs" role="tablist" aria-label="主要分頁">
   <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" class="tab active" data-tab="overview">即時總覽</button>
   <button type="button" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" class="tab" data-tab="analytics">排班分析</button>
+  <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" class="tab" data-tab="calendar">應開診月曆</button>
 </nav>
 
 <main>
@@ -82,6 +83,11 @@
     <div id="analyticsWrap"></div>
   </section>
 
+  <!-- ============ 應開診月曆 ============ -->
+  <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+    <div id="calendarWrap"></div>
+  </section>
+
   <!-- ============ 限制說明 ============ -->
   <section class="card limitations" aria-labelledby="limitTitle">
     <h2 id="limitTitle">資料限制與判讀方式</h2>
@@ -92,6 +98,8 @@
       <li>醫師結束看診逾一小時後會從來源頁面消失，所以消失不代表當診人數少。</li>
       <li>「應開診對照表」來自官網門診班表（每週更新）扣停診公告（每天更新）；涵蓋率 = 顯示中診數 ÷ 應開診數，未顯示可能是已看完、尚未開始或臨時異動，班表本身也可能與當日實際開診不同。</li>
       <li>目前號超過 30 分鐘未推進的診間會標「疑似已看完（30分鐘未推進）」，屬經驗推估：醫師暫離、看診較慢或資料缺漏也可能誤判，請搭配現場狀況判斷。</li>
+      <li>「應開診月曆」依目前週班表（每週更新）扣已公布停診公告（每天更新）推算下個月每天各時段應開診數；臨時停診、國定假日門診調整以醫院公告為準。</li>
+      <li>排班分析的「每15分鐘未看診與推進速度」每格 15 分鐘，推進速度單位為號/15分鐘（每位醫師平均）。</li>
       <li>資料由排程約每 10–15 分鐘更新一次；本頁每 60 秒重新讀取資料檔，不代表來源是即時的。</li>
     </ul>
     <p class="source-link">資料來源：<a id="sourceLink" href="https://www.westgarden.com.tw/query-schedule/" target="_blank" rel="noopener noreferrer">西園醫院看診進度查詢</a></p>
