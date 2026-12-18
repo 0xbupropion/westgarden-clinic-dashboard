@@ -11,7 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from clinic import (  # noqa: E402
     TAIPEI, append_snapshots, build_analytics, detect_session,
-    load_snapshots, parse_progress_xml, prune_snapshots,
+    CaptchaSuspected, fetch_session, load_snapshots, parse_progress_xml,
+    prune_snapshots,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -190,6 +191,40 @@ class TestRetention(unittest.TestCase):
             append_snapshots(data_dir, [rec("2026-12-17", "evening", "骨科", "乙", 19, 0, 46, 13)])
             lines = (data_dir / "snapshots" / "2026-12.jsonl").read_text(encoding="utf-8").splitlines()
             self.assertEqual(json.loads(lines[0])["doctor"], "乙")
+
+
+class TestFetchSessionRetry(unittest.TestCase):
+    XML = "<DataSet></DataSet>"
+
+    def test_failed_departments_retry_until_success(self):
+        calls = {}
+        def flaky(dept, session, timeout=15):
+            calls[dept] = calls.get(dept, 0) + 1
+            if calls[dept] < 3:  # 前兩次斷線，第三次成功
+                raise ConnectionResetError("Remote end closed connection")
+            return self.XML
+        r = fetch_session("evening", ["家醫科", "骨科"], sleep_fn=lambda s: None,
+                          fetch_fn=flaky)
+        self.assertTrue(all(d["ok"] for d in r["department_status"]))
+        self.assertTrue(all(d["attempts"] == 3 for d in r["department_status"]))
+
+    def test_gives_up_after_max_attempts_and_records_error(self):
+        def always_fail(dept, session, timeout=15):
+            raise TimeoutError("timed out")
+        r = fetch_session("evening", ["家醫科"], sleep_fn=lambda s: None,
+                          max_attempts=4, fetch_fn=always_fail)
+        d = r["department_status"][0]
+        self.assertFalse(d["ok"]); self.assertEqual(d["attempts"], 4)
+        self.assertIn("TimeoutError", d["error"])
+
+    def test_captcha_stops_without_retry(self):
+        calls = {"n": 0}
+        def challenge(dept, session, timeout=15):
+            calls["n"] += 1
+            raise CaptchaSuspected("HTTP 403")
+        r = fetch_session("evening", ["家醫科"], sleep_fn=lambda s: None,
+                          fetch_fn=challenge)
+        self.assertTrue(r["captcha_suspected"]); self.assertEqual(calls["n"], 1)
 
 
 if __name__ == "__main__":

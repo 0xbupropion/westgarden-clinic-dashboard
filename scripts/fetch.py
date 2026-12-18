@@ -64,7 +64,7 @@ def main(argv=None) -> int:
                     help="不抓取，只由既有 snapshots 重建 analytics.json")
     ap.add_argument("--delay", type=float, default=1.2,
                     help="逐科請求間隔秒數（最小1.0，預設1.2）")
-    ap.add_argument("--timeout", type=float, default=30.0, help="單次請求逾時秒數")
+    ap.add_argument("--timeout", type=float, default=15.0, help="單次請求逾時秒數")
     ap.add_argument("--retention-days", type=int, default=365,
                     help="snapshot 保留天數（預設365）")
     ap.add_argument("--no-prune", action="store_true", help="不執行保留政策清理")

@@ -192,41 +192,59 @@ def parse_progress_xml(xml_text: str, department: str, session: str,
 
 
 def fetch_session(session: str, departments: list[str], delay: float = 1.2,
-                  timeout: float = 30.0, now_fn=None, sleep_fn=time.sleep) -> dict:
-    """逐科循序抓取（間隔 >= delay 秒）。單科失敗不中斷；每科最多重試1次。
-    疑似 CAPTCHA/403 挑戰：整體停止，結果含 captcha_suspected=True。"""
+                  timeout: float = 30.0, now_fn=None, sleep_fn=time.sleep,
+                  max_attempts: int = 10, workers: int = 3, fetch_fn=None) -> dict:
+    """抓取全部科別。醫院伺服器會隨機斷線（2026-12-18 實測單次成功率僅約四成，
+    IncompleteRead/RemoteDisconnected，失敗科別隨機、與科別無關），故：
+    以少量並行（預設3）抓取，失敗科別自動進入下一輪重試（輪間短暫停頓），
+    每科最多 max_attempts 次，直到全科成功或次數用完；仍失敗者如實記錄。
+    疑似 CAPTCHA/403 挑戰：整體停止，不再重試、不繞過。"""
+    from concurrent.futures import ThreadPoolExecutor
     now_fn = now_fn or (lambda: datetime.now(TAIPEI))
-    records: list[dict] = []
-    department_status: list[dict] = []
+    fetch_fn = fetch_fn or fetch_department_xml
+    done: dict[str, dict] = {}       # dept -> status
+    records_by_dept: dict[str, list] = {}
+    attempts = {d: 0 for d in departments}
+    pending = list(departments)
     captcha = False
-    for i, dept in enumerate(departments):
-        if i > 0:
-            sleep_fn(max(delay, 1.0))
-        last_err = None
-        for attempt in range(2):  # 首次 + 最多1次重試
-            if attempt == 1:
-                sleep_fn(max(delay, 3.0))
-            try:
-                xml_text = fetch_department_xml(dept, session, timeout=timeout)
-                dept_records, _ = parse_progress_xml(xml_text, dept, session, now_fn())
-                records.extend(dept_records)
-                department_status.append({"department": dept, "ok": True,
-                                          "record_count": len(dept_records), "error": None})
-                last_err = None
-                break
-            except CaptchaSuspected as e:
-                department_status.append({"department": dept, "ok": False,
-                                          "record_count": 0, "error": f"captcha_suspected: {e}"})
-                captcha = True
-                last_err = None
-                break
-            except Exception as e:  # timeout / HTTP / parse 等
-                last_err = f"{type(e).__name__}: {e}"
-        if captcha:
+
+    def attempt(dept):
+        try:
+            xml_text = fetch_fn(dept, session, timeout=timeout)
+            dept_records, _ = parse_progress_xml(xml_text, dept, session, now_fn())
+            return dept, dept_records, None
+        except CaptchaSuspected as e:
+            return dept, None, ("captcha", f"captcha_suspected: {e}")
+        except Exception as e:  # 斷線 / timeout / HTTP / parse 等，可重試
+            return dept, None, ("error", f"{type(e).__name__}: {e}")
+
+    for round_no in range(max_attempts):
+        if not pending or captcha:
             break
-        if last_err is not None:
-            department_status.append({"department": dept, "ok": False,
-                                      "record_count": 0, "error": last_err})
+        if round_no > 0:
+            sleep_fn(max(delay, 1.0) + round_no * 0.5)  # 輪間停頓，逐輪略增
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+            results = list(ex.map(attempt, pending))
+        still = []
+        for dept, dept_records, err in results:
+            attempts[dept] += 1
+            if err is None:
+                records_by_dept[dept] = dept_records
+                done[dept] = {"department": dept, "ok": True,
+                              "record_count": len(dept_records), "error": None,
+                              "attempts": attempts[dept]}
+            elif err[0] == "captcha":
+                done[dept] = {"department": dept, "ok": False, "record_count": 0,
+                              "error": err[1], "attempts": attempts[dept]}
+                captcha = True
+            elif round_no == max_attempts - 1:
+                done[dept] = {"department": dept, "ok": False, "record_count": 0,
+                              "error": err[1], "attempts": attempts[dept]}
+            else:
+                still.append(dept)
+        pending = still
+    records = [r for d in departments for r in records_by_dept.get(d, [])]
+    department_status = [done[d] for d in departments if d in done]
     return {"records": records, "department_status": department_status,
             "captcha_suspected": captcha}
 
