@@ -2,7 +2,7 @@
 /* 西園門診戰情表 service worker（GitHub Pages 相對路徑）
    - 靜態殼：cache-first（離線可開介面）
    - data/*.json：network-first，失敗才用快取（避免看到舊看診進度卻以為即時） */
-var CACHE = 'wg-clinic-v10-rename';
+var CACHE = 'wg-clinic-v11-calibration';
 var SHELL = [
   './',
   './index.html',

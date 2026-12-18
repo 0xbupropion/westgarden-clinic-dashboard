@@ -62,7 +62,9 @@ main{max-width:1180px;margin:0 auto;padding:16px;background:#fff;border:1px soli
 
 /* KPI：白卡 + 藍色上緣 */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-@media(min-width:820px){.kpi-grid{grid-template-columns:repeat(4,1fr)}}
+.kpi-grid .kpi:nth-child(5){grid-column:span 2}
+@media(min-width:820px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.kpi-grid .kpi:nth-child(5){grid-column:auto}}
+@media(min-width:1080px){.kpi-grid{grid-template-columns:repeat(5,1fr)}}
 .kpi{background:var(--blue-pale);border:1px solid var(--border);border-top:4px solid var(--blue);border-radius:var(--radius);padding:14px}
 .kpi .kpi-label{color:var(--muted);font-size:.88rem;font-weight:600}
 .kpi .kpi-value{font-size:2.1rem;font-weight:800;line-height:1.15;color:var(--blue-dark);font-variant-numeric:tabular-nums}
@@ -70,6 +72,10 @@ main{max-width:1180px;margin:0 auto;padding:16px;background:#fff;border:1px soli
 .kpi.hot{border-top-color:var(--red)}
 .kpi.hot .kpi-value{color:var(--red)}
 .kpi.accent .kpi-value{color:var(--blue)}
+.kpi.calibrated{border-top-color:#e8a90c;background:#fffaf0}
+.kpi.calibrated .kpi-value{font-size:1.85rem;color:var(--blue-dark)}
+.kpi.calibrated.hot{border-top-color:var(--red)}
+.kpi.calibrated.hot .kpi-value{color:var(--red)}
 
 /* controls */
 .controls{margin-bottom:14px;background:var(--blue-pale)}

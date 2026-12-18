@@ -85,6 +85,54 @@ function estTotal(rec) {
   return c + w;
 }
 
+/* ---------------- 處方量校準預估 ----------------
+   依據：2026 年 1–10 月藥劑科門急診處方實際量（304 天逐日轉錄分析）。
+   「目前號＋未看診」估計量高估實際處方約 1.5–1.9 倍：
+   12/17(四) 夜診估計 501 vs 週四晚班實際平均約 270 張（比值約 0.54）；
+   12/18(五) 上午估計約 500 vs 週五早班實際平均 386 張。
+   係數集中在此，未來配對 2–4 週「估計量峰值 vs 藥局實際時段張數」後更新。
+   午診尚無配對觀測，取早診與晚診之間 0.60，屬推估。 */
+var CALIBRATION = {
+  factors: { morning: 0.65, afternoon: 0.60, evening: 0.55 },
+  estimatedFactor: { afternoon: true },   // 午診係數為推估，尚無配對觀測
+  sourceLabel: '依 2026 年 1–10 月實際處方量校準',
+  // 星期別 × 時段實際處方平均（張）：藥局時段 早 8–12:30／午 12:30–18／晚 18–24，含急診
+  baseline: {
+    1: { morning: 502, afternoon: 382, evening: 282, total: 1188 },
+    2: { morning: 398, afternoon: 247, evening: 330, total: 999 },
+    3: { morning: 425, afternoon: 250, evening: 189, total: 889 },
+    4: { morning: 327, afternoon: 406, evening: 270, total: 1023 },
+    5: { morning: 386, afternoon: 218, evening: 244, total: 872 },
+    6: { morning: 418, afternoon: 78, evening: 36, total: 554 },
+    7: { morning: 25, afternoon: 36, evening: 36, total: 121 }
+  },
+  shiftLabel: { morning: '早班', afternoon: '午班', evening: '晚班' }
+};
+function calibratedEstimate(estSum, session, dateStr) {
+  var factor = CALIBRATION.factors[session];
+  if (factor == null || num(estSum) === null) return null;
+  var estimated = Math.round(estSum * factor);
+  var weekday = dateStr ? weekdayOfDateKey(dateStr) : null;
+  var base = (weekday && CALIBRATION.baseline[weekday])
+    ? CALIBRATION.baseline[weekday][session] : null;
+  var pct = (base && base > 0) ? Math.round(estimated / base * 100) : null;
+  var mood = pct === null ? null
+    : pct >= 110 ? '比平常忙'
+    : pct >= 90 ? '接近平常'
+    : '比平常閒';
+  return {
+    factor: factor,
+    factorEstimated: !!CALIBRATION.estimatedFactor[session],
+    estimated: estimated,
+    weekday: weekday,
+    weekdayLabel: weekday ? (WEEKDAYS[weekday] || '').replace('星期', '週') : null,
+    shiftLabel: CALIBRATION.shiftLabel[session] || SESSIONS[session] || '',
+    baseline: base,
+    pctOfBaseline: pct,
+    mood: mood
+  };
+}
+
 /* 疑似已看完（布布臨床經驗規則）：目前號超過 30 分鐘未推進。
    保守判斷：需要至少兩個時間點、同目前號的連續觀測跨度 >30 分鐘才標；
    單點、證據不足、剛好 30 分鐘都不標。醫師已消失（未顯示）時，
@@ -689,6 +737,25 @@ function renderKpis(view) {
         (ended ? '最後快照' : '目前顯示') + '診間的目前號＋未看診加總（估計）' +
         (function () { var c = coverageOf(view); return c ? ' · 涵蓋 ' + c.shown + '／' + c.total + ' 診' : ''; })(),
         'accent') +
+    (function () {
+      var cal = calibratedEstimate(estSum, view.session, view.date);
+      if (!cal) return kpi('預估處方', '—', '尚無資料可校準', 'calibrated');
+      var label = ended ? '最後快照預估處方'
+        : !view.isLive ? '最近彙總預估處方'
+        : fresh.state === 'stale' ? '預估處方（資料逾時）'
+        : '預估處方';
+      var sub = '估計量 ' + estSum + ' × ' + cal.factor.toFixed(2) +
+        '（' + SESSIONS[view.session] + '係數' + (cal.factorEstimated ? '，推估' : '') + '）· ' +
+        CALIBRATION.sourceLabel;
+      if (cal.baseline !== null) {
+        sub += '；' + cal.weekdayLabel + cal.shiftLabel + '實際平均約 ' + cal.baseline +
+          ' 張，約基準 ' + cal.pctOfBaseline + '%（' + cal.mood + '）';
+      }
+      if (view.isLive && !ended) sub += '；時段進行中估計量仍會上升，涵蓋不完整時偏低';
+      if (state.sampleMode) sub += '；範例資料';
+      return kpi(label, '約 ' + cal.estimated + ' 張', sub,
+                 'calibrated' + (cal.pctOfBaseline !== null && cal.pctOfBaseline >= 110 ? ' hot' : ''));
+    })() +
     kpi('最塞診間', busiest ? esc(busiest.doctor || '—') : '—',
         busiest ? esc(busiest.department || '') + ' · 未看診 ' + fmtNum(busiest.waiting) + ' 人'
                 : ended ? '時段已結束' : '目前無資料',
@@ -1272,6 +1339,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     stallInfo: stallInfo, STALL_MINUTES: STALL_MINUTES,
     freshnessOf: freshnessOf, sessionEndMark: sessionEndMark, freshnessBanner: freshnessBanner,
-    expectedForDate: expectedForDate, monthCalendar: monthCalendar
+    expectedForDate: expectedForDate, monthCalendar: monthCalendar,
+    calibratedEstimate: calibratedEstimate, CALIBRATION: CALIBRATION
   };
 }
