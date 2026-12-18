@@ -4,9 +4,9 @@ name: 重建排班分析（每時段結束後）
 # 台灣 12:50 / 17:50 / 21:20 各重建一次 analytics.json（含365天保留清理）。
 on:
   schedule:
-    - cron: "50 4 * * *"
-    - cron: "50 9 * * *"
-    - cron: "20 13 * * *"
+     - cron: "40 5 * * *"
+     - cron: "40 10 * * *"
+     - cron: "10 15 * * *"
   workflow_dispatch:
 
 permissions:
