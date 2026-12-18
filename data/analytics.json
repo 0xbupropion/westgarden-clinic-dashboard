@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T22:06:28.203455+08:00",
+  "generated_at": "2026-12-18T22:42:40.829708+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-18",
-    "record_count": 144,
+    "record_count": 145,
     "day_count": 2,
     "from": "2026-12-17",
     "to": "2026-12-18",
@@ -406,17 +406,17 @@
       "session_label": "夜診",
       "department": "皮膚科",
       "doctor": "王敦正",
-      "sample_count": 2,
+      "sample_count": 3,
       "first_seen": "2026-12-18T18:26:47.597313+08:00",
-      "last_seen": "2026-12-18T22:05:48.109149+08:00",
+      "last_seen": "2026-12-18T22:41:49.671967+08:00",
       "max_current": 105,
       "max_waiting": 74,
       "peak_estimated_total": 121,
       "last_current": 105,
       "last_waiting": 16,
       "last_status": "看診中",
-      "speed_per_hour": 27.12,
-      "estimated_end_time": "2026-12-18T22:41:12.002954+08:00"
+      "speed_per_hour": 23.29,
+      "estimated_end_time": "2026-12-18T23:23:02.836415+08:00"
     },
     {
       "date": "2026-12-18",
@@ -1768,6 +1768,15 @@
       "current_number": 105,
       "waiting": 16,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T22:41:49.671967+08:00",
+      "session": "evening",
+      "department": "皮膚科",
+      "doctor": "王敦正",
+      "current_number": 105,
+      "waiting": 16,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -1779,7 +1788,7 @@
       "median_peak_estimated_total": 121,
       "max_peak_estimated_total": 121,
       "avg_max_waiting": 74.0,
-      "avg_speed_per_hour": 27.12
+      "avg_speed_per_hour": 23.29
     },
     {
       "doctor": "陳廣天",
@@ -2442,6 +2451,18 @@
       "avg_waiting_total": 16.0,
       "sample_buckets": 1,
       "sample_days": 1,
+      "avg_progress_per_doctor_15min": 0.0,
+      "avg_speed_per_15min": 0.0,
+      "sample_intervals": 1,
+      "sample_count": 1
+    },
+    {
+      "hour": 22,
+      "minute": 30,
+      "label": "22:30",
+      "avg_waiting_total": 16.0,
+      "sample_buckets": 1,
+      "sample_days": 1,
       "avg_progress_per_doctor_15min": null,
       "avg_speed_per_15min": null,
       "sample_intervals": 0,
@@ -2542,11 +2563,11 @@
     {
       "hour": 22,
       "avg_waiting_total": 16.0,
-      "sample_buckets": 1,
+      "sample_buckets": 2,
       "sample_days": 1,
-      "avg_progress_per_doctor_hour": null,
-      "avg_speed_per_hour": null,
-      "sample_count": 1
+      "avg_progress_per_doctor_hour": 0.0,
+      "avg_speed_per_hour": 0.0,
+      "sample_count": 2
     }
   ],
   "forecast_next_7_days": [

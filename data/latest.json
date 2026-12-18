@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-18T22:06:28.203455+08:00",
+  "generated_at": "2026-12-18T22:42:40.829708+08:00",
   "date": "2026-12-18",
   "weekday": 5,
   "session": "evening",
   "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-18T22:05:48+08:00",
+  "source_data_time": "2026-12-18T22:41:50+08:00",
   "records": [
     {
-      "captured_at": "2026-12-18T22:05:48.109149+08:00",
+      "captured_at": "2026-12-18T22:41:49.671967+08:00",
       "date": "2026-12-18",
       "weekday": 5,
       "session": "evening",
@@ -17,7 +17,7 @@
       "current_number": 105,
       "status": "看診中",
       "waiting": 16,
-      "source_time": "2026-12-18T22:05:48+08:00"
+      "source_time": "2026-12-18T22:41:50+08:00"
     }
   ],
   "department_status": [
@@ -33,14 +33,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 2
     },
     {
       "department": "泌尿科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 1
     },
     {
       "department": "骨科",
@@ -54,56 +54,56 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "心血管外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "胸腔內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "心臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "神經內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 2
     },
     {
       "department": "腎臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "腸胃肝膽內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 1
     },
     {
       "department": "過敏免疫風濕科",
@@ -121,10 +121,10 @@
     },
     {
       "department": "小兒科",
-      "ok": true,
+      "ok": false,
       "record_count": 0,
-      "error": null,
-      "attempts": 5
+      "error": "IncompleteRead: IncompleteRead(0 bytes read)",
+      "attempts": 10
     },
     {
       "department": "婦產科",
@@ -138,35 +138,35 @@
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "耳鼻喉科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 2
     },
     {
       "department": "眼科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "RemoteDisconnected: Remote end closed connection without response",
-      "attempts": 10
+      "error": null,
+      "attempts": 2
     },
     {
       "department": "復健科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 8
+      "attempts": 1
     },
     {
       "department": "身心科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 3
     }
   ],
   "captcha_suspected": false,
@@ -3474,6 +3474,15 @@
     },
     {
       "captured_at": "2026-12-18T22:05:48.109149+08:00",
+      "session": "evening",
+      "department": "皮膚科",
+      "doctor": "王敦正",
+      "current_number": 105,
+      "waiting": 16,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T22:41:49.671967+08:00",
       "session": "evening",
       "department": "皮膚科",
       "doctor": "王敦正",
