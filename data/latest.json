@@ -1,17 +1,30 @@
 {
-  "generated_at": "2026-12-18T13:55:09.688152+08:00",
+  "generated_at": "2026-12-18T14:00:50.851488+08:00",
   "date": "2026-12-18",
   "weekday": 5,
   "session": "afternoon",
   "session_label": "下午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": null,
-  "records": [],
+  "source_data_time": "2026-12-18T14:00:11+08:00",
+  "records": [
+    {
+      "captured_at": "2026-12-18T14:00:11.963092+08:00",
+      "date": "2026-12-18",
+      "weekday": 5,
+      "session": "afternoon",
+      "department": "一般外科",
+      "doctor": "張謙若",
+      "current_number": 1,
+      "status": "看診中",
+      "waiting": 13,
+      "source_time": "2026-12-18T14:00:11+08:00"
+    }
+  ],
   "department_status": [
     {
       "department": "一般外科",
       "ok": true,
-      "record_count": 0,
+      "record_count": 1,
       "error": null
     },
     {
@@ -3139,6 +3152,15 @@
       "doctor": "郭志豪",
       "current_number": 58,
       "waiting": 3,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T14:00:11.963092+08:00",
+      "session": "afternoon",
+      "department": "一般外科",
+      "doctor": "張謙若",
+      "current_number": 1,
+      "waiting": 13,
       "status": "看診中"
     }
   ]
