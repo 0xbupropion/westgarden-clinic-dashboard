@@ -1,6 +1,6 @@
 {
   "background_color": "#ffffff",
-  "description": "西園醫院看診進度儀表板（藥局內部預估處方量參考）",
+  "description": "西園門診戰情表（藥局內部預估處方量參考）",
   "display": "standalone",
   "icons": [
     {
@@ -23,10 +23,10 @@
     }
   ],
   "lang": "zh-Hant",
-  "name": "西園看診進度",
+  "name": "西園門診戰情表",
   "orientation": "portrait",
   "scope": "./",
-  "short_name": "看診進度",
+  "short_name": "門診戰情表",
   "start_url": "./index.html",
   "theme_color": "#0a51a1"
 }

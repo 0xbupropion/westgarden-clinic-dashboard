@@ -1,5 +1,5 @@
 'use strict';
-/* 西園看診進度 — 前端 PWA（vanilla JS，無外部依賴）
+/* 西園門診戰情表 — 前端 PWA（vanilla JS，無外部依賴）
    資料：data/latest.json、data/analytics.json（相對路徑，cache-busting）
    範例模式：data/sample-latest.json、data/sample-analytics.json（sample:true，預設關閉） */
 
@@ -308,7 +308,7 @@ function renderHeader() {
   var dateTxt = L.date || '';
   var wd = WEEKDAYS[L.weekday] || '';
   var sess = L.session_label || SESSIONS[L.session] || '';
-  meta.textContent = [dateTxt, wd, sess].filter(Boolean).join(' · ') || '看診進度';
+  meta.textContent = [dateTxt, wd, sess].filter(Boolean).join(' · ') || '門診戰情表';
   var parts = [];
   parts.push('<span>資料更新：<b>' + esc(fmtTime(L.generated_at)) + '</b></span>');
   if (L.source_data_time) parts.push('<span>來源資料時間：<b>' + esc(fmtTime(L.source_data_time)) + '</b></span>');
