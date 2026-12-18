@@ -1,66 +1,17 @@
 {
-  "generated_at": "2026-12-18T13:13:29.681971+08:00",
+  "generated_at": "2026-12-18T13:55:09.688152+08:00",
   "date": "2026-12-18",
   "weekday": 5,
-  "session": "morning",
-  "session_label": "上午",
+  "session": "afternoon",
+  "session_label": "下午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-18T13:13:04+08:00",
-  "records": [
-    {
-      "captured_at": "2026-12-18T13:12:00.665893+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "一般外科",
-      "doctor": "陳廣天",
-      "current_number": 54,
-      "status": "看診中",
-      "waiting": 22,
-      "source_time": "2026-12-18T13:12:01+08:00"
-    },
-    {
-      "captured_at": "2026-12-18T13:12:12.806265+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "骨科",
-      "doctor": "周文彬",
-      "current_number": 65,
-      "status": "看診中",
-      "waiting": 15,
-      "source_time": "2026-12-18T13:12:13+08:00"
-    },
-    {
-      "captured_at": "2026-12-18T13:12:28.380634+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "胸腔內科",
-      "doctor": "林佑容",
-      "current_number": 44,
-      "status": "看診中",
-      "waiting": 8,
-      "source_time": "2026-12-18T13:12:29+08:00"
-    },
-    {
-      "captured_at": "2026-12-18T13:13:03.041000+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "新陳代謝科",
-      "doctor": "郭志豪",
-      "current_number": 58,
-      "status": "看診中",
-      "waiting": 3,
-      "source_time": "2026-12-18T13:13:04+08:00"
-    }
-  ],
+  "source_data_time": null,
+  "records": [],
   "department_status": [
     {
       "department": "一般外科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null
     },
     {
@@ -71,14 +22,14 @@
     },
     {
       "department": "泌尿科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "RemoteDisconnected: Remote end closed connection without response"
+      "error": null
     },
     {
       "department": "骨科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null
     },
     {
@@ -96,14 +47,14 @@
     {
       "department": "胸腔內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null
     },
     {
       "department": "心臟內科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+      "error": null
     },
     {
       "department": "家醫科",
@@ -131,14 +82,14 @@
     },
     {
       "department": "過敏免疫風濕科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+      "error": null
     },
     {
       "department": "新陳代謝科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null
     },
     {
@@ -167,15 +118,15 @@
     },
     {
       "department": "眼科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+      "error": null
     },
     {
       "department": "復健科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+      "error": null
     },
     {
       "department": "身心科",
