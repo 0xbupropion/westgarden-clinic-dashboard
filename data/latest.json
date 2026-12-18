@@ -1,107 +1,59 @@
 {
-  "generated_at": "2026-12-18T11:25:50.975886+08:00",
+  "generated_at": "2026-12-18T13:13:29.681971+08:00",
   "date": "2026-12-18",
   "weekday": 5,
   "session": "morning",
   "session_label": "上午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-18T11:25:51+08:00",
+  "source_data_time": "2026-12-18T13:13:04+08:00",
   "records": [
     {
-      "captured_at": "2026-12-18T11:24:20.634024+08:00",
+      "captured_at": "2026-12-18T13:12:00.665893+08:00",
       "date": "2026-12-18",
       "weekday": 5,
       "session": "morning",
       "department": "一般外科",
       "doctor": "陳廣天",
-      "current_number": 18,
+      "current_number": 54,
       "status": "看診中",
-      "waiting": 44,
-      "source_time": "2026-12-18T11:24:21+08:00"
+      "waiting": 22,
+      "source_time": "2026-12-18T13:12:01+08:00"
     },
     {
-      "captured_at": "2026-12-18T11:24:29.885105+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "泌尿科",
-      "doctor": "孫建偉",
-      "current_number": 39,
-      "status": "看診中",
-      "waiting": 17,
-      "source_time": "2026-12-18T11:24:30+08:00"
-    },
-    {
-      "captured_at": "2026-12-18T11:24:31.824027+08:00",
+      "captured_at": "2026-12-18T13:12:12.806265+08:00",
       "date": "2026-12-18",
       "weekday": 5,
       "session": "morning",
       "department": "骨科",
       "doctor": "周文彬",
-      "current_number": 47,
+      "current_number": 65,
       "status": "看診中",
-      "waiting": 23,
-      "source_time": "2026-12-18T11:24:32+08:00"
+      "waiting": 15,
+      "source_time": "2026-12-18T13:12:13+08:00"
     },
     {
-      "captured_at": "2026-12-18T11:24:43.193401+08:00",
+      "captured_at": "2026-12-18T13:12:28.380634+08:00",
       "date": "2026-12-18",
       "weekday": 5,
       "session": "morning",
       "department": "胸腔內科",
       "doctor": "林佑容",
-      "current_number": 36,
+      "current_number": 44,
       "status": "看診中",
-      "waiting": 17,
-      "source_time": "2026-12-18T11:24:43+08:00"
+      "waiting": 8,
+      "source_time": "2026-12-18T13:12:29+08:00"
     },
     {
-      "captured_at": "2026-12-18T11:24:58.686525+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "神經內科",
-      "doctor": "謝向堯",
-      "current_number": 26,
-      "status": "看診中",
-      "waiting": 7,
-      "source_time": "2026-12-18T11:24:59+08:00"
-    },
-    {
-      "captured_at": "2026-12-18T11:25:07.839818+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "腸胃肝膽內科",
-      "doctor": "鄭琮譯",
-      "current_number": 14,
-      "status": "看診中",
-      "waiting": 2,
-      "source_time": "2026-12-18T11:25:08+08:00"
-    },
-    {
-      "captured_at": "2026-12-18T11:25:12.881504+08:00",
+      "captured_at": "2026-12-18T13:13:03.041000+08:00",
       "date": "2026-12-18",
       "weekday": 5,
       "session": "morning",
       "department": "新陳代謝科",
       "doctor": "郭志豪",
-      "current_number": 46,
+      "current_number": 58,
       "status": "看診中",
-      "waiting": 18,
-      "source_time": "2026-12-18T11:25:13+08:00"
-    },
-    {
-      "captured_at": "2026-12-18T11:25:50.975550+08:00",
-      "date": "2026-12-18",
-      "weekday": 5,
-      "session": "morning",
-      "department": "身心科",
-      "doctor": "喻劍飛",
-      "current_number": 24,
-      "status": "看診中",
-      "waiting": 6,
-      "source_time": "2026-12-18T11:25:51+08:00"
+      "waiting": 3,
+      "source_time": "2026-12-18T13:13:04+08:00"
     }
   ],
   "department_status": [
@@ -119,9 +71,9 @@
     },
     {
       "department": "泌尿科",
-      "ok": true,
-      "record_count": 1,
-      "error": null
+      "ok": false,
+      "record_count": 0,
+      "error": "RemoteDisconnected: Remote end closed connection without response"
     },
     {
       "department": "骨科",
@@ -131,9 +83,9 @@
     },
     {
       "department": "大腸直腸外科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+      "error": null
     },
     {
       "department": "心血管外科",
@@ -155,14 +107,14 @@
     },
     {
       "department": "家醫科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+      "error": null
     },
     {
       "department": "神經內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null
     },
     {
@@ -174,14 +126,14 @@
     {
       "department": "腸胃肝膽內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null
     },
     {
       "department": "過敏免疫風濕科",
-      "ok": true,
+      "ok": false,
       "record_count": 0,
-      "error": null
+      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
     },
     {
       "department": "新陳代謝科",
@@ -197,15 +149,15 @@
     },
     {
       "department": "婦產科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+      "error": null
     },
     {
       "department": "皮膚科",
-      "ok": false,
+      "ok": true,
       "record_count": 0,
-      "error": "RemoteDisconnected: Remote end closed connection without response"
+      "error": null
     },
     {
       "department": "耳鼻喉科",
@@ -217,7 +169,7 @@
       "department": "眼科",
       "ok": false,
       "record_count": 0,
-      "error": "RemoteDisconnected: Remote end closed connection without response"
+      "error": "IncompleteRead: IncompleteRead(0 bytes read)"
     },
     {
       "department": "復健科",
@@ -228,7 +180,7 @@
     {
       "department": "身心科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null
     }
   ],
@@ -3182,6 +3134,60 @@
       "doctor": "喻劍飛",
       "current_number": 24,
       "waiting": 6,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T13:09:52.825553+08:00",
+      "session": "morning",
+      "department": "一般外科",
+      "doctor": "陳廣天",
+      "current_number": 54,
+      "waiting": 22,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T13:10:59.848910+08:00",
+      "session": "morning",
+      "department": "新陳代謝科",
+      "doctor": "郭志豪",
+      "current_number": 58,
+      "waiting": 3,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T13:12:00.665893+08:00",
+      "session": "morning",
+      "department": "一般外科",
+      "doctor": "陳廣天",
+      "current_number": 54,
+      "waiting": 22,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T13:12:12.806265+08:00",
+      "session": "morning",
+      "department": "骨科",
+      "doctor": "周文彬",
+      "current_number": 65,
+      "waiting": 15,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T13:12:28.380634+08:00",
+      "session": "morning",
+      "department": "胸腔內科",
+      "doctor": "林佑容",
+      "current_number": 44,
+      "waiting": 8,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T13:13:03.041000+08:00",
+      "session": "morning",
+      "department": "新陳代謝科",
+      "doctor": "郭志豪",
+      "current_number": 58,
+      "waiting": 3,
       "status": "看診中"
     }
   ]
