@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T17:30:03.930423+08:00",
+  "generated_at": "2026-12-18T17:58:14.043057+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-18",
-    "record_count": 135,
+    "record_count": 136,
     "day_count": 2,
     "from": "2026-12-17",
     "to": "2026-12-18",
@@ -322,6 +322,25 @@
       "last_status": "看診中",
       "speed_per_hour": 11.6,
       "estimated_end_time": "2026-12-18T17:54:30.336644+08:00"
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": 5,
+      "session": "evening",
+      "session_label": "夜診",
+      "department": "腸胃肝膽內科",
+      "doctor": "鄭琮譯",
+      "sample_count": 1,
+      "first_seen": "2026-12-18T17:57:56.855078+08:00",
+      "last_seen": "2026-12-18T17:57:56.855078+08:00",
+      "max_current": 1,
+      "max_waiting": 15,
+      "peak_estimated_total": 16,
+      "last_current": 1,
+      "last_waiting": 15,
+      "last_status": "看診中",
+      "speed_per_hour": null,
+      "estimated_end_time": null
     },
     {
       "date": "2026-12-18",
@@ -1554,6 +1573,15 @@
       "current_number": 45,
       "waiting": 7,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-18T17:57:56.855078+08:00",
+      "session": "evening",
+      "department": "腸胃肝膽內科",
+      "doctor": "鄭琮譯",
+      "current_number": 1,
+      "waiting": 15,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -1738,16 +1766,6 @@
       "avg_speed_per_hour": 6.98
     },
     {
-      "doctor": "鄭琮譯",
-      "department": "腸胃肝膽內科",
-      "session_count": 1,
-      "avg_peak_estimated_total": 22.0,
-      "median_peak_estimated_total": 22,
-      "max_peak_estimated_total": 22,
-      "avg_max_waiting": 8.0,
-      "avg_speed_per_hour": null
-    },
-    {
       "doctor": "陳忠佑",
       "department": "心臟內科",
       "session_count": 1,
@@ -1756,6 +1774,16 @@
       "max_peak_estimated_total": 21,
       "avg_max_waiting": 10.0,
       "avg_speed_per_hour": 3.97
+    },
+    {
+      "doctor": "鄭琮譯",
+      "department": "腸胃肝膽內科",
+      "session_count": 2,
+      "avg_peak_estimated_total": 19.0,
+      "median_peak_estimated_total": 19.0,
+      "max_peak_estimated_total": 22,
+      "avg_max_waiting": 11.5,
+      "avg_speed_per_hour": null
     },
     {
       "doctor": "高玲玉",
@@ -1943,11 +1971,11 @@
       "weekday": 5,
       "session": "evening",
       "session_label": "夜診",
-      "avg_daily_peak_total_sum": null,
-      "median_daily_peak_total_sum": null,
-      "avg_peak_total": null,
-      "median_peak_total": null,
-      "sample_days": 0
+      "avg_daily_peak_total_sum": 16.0,
+      "median_daily_peak_total_sum": 16.0,
+      "avg_peak_total": 16.0,
+      "median_peak_total": 16.0,
+      "sample_days": 1
     },
     {
       "weekday": 6,
@@ -2132,6 +2160,18 @@
       "sample_count": 1
     },
     {
+      "hour": 17,
+      "minute": 45,
+      "label": "17:45",
+      "avg_waiting_total": 15.0,
+      "sample_buckets": 1,
+      "sample_days": 1,
+      "avg_progress_per_doctor_15min": null,
+      "avg_speed_per_15min": null,
+      "sample_intervals": 0,
+      "sample_count": 1
+    },
+    {
       "hour": 19,
       "minute": 30,
       "label": "19:30",
@@ -2225,12 +2265,12 @@
     },
     {
       "hour": 17,
-      "avg_waiting_total": 32.0,
-      "sample_buckets": 2,
+      "avg_waiting_total": 26.33,
+      "sample_buckets": 3,
       "sample_days": 1,
       "avg_progress_per_doctor_hour": 6.4,
       "avg_speed_per_hour": 6.4,
-      "sample_count": 2
+      "sample_count": 3
     },
     {
       "hour": 19,
@@ -2478,8 +2518,8 @@
       "session": "evening",
       "session_label": "夜診",
       "estimated_peak_total": null,
-      "avg_peak_total": null,
-      "sample_days": 0,
+      "avg_peak_total": 16.0,
+      "sample_days": 1,
       "insufficient": true,
       "status": "insufficient"
     }
