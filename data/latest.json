@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-19T13:59:33.529423+08:00",
+  "generated_at": "2026-12-19T17:57:37.033710+08:00",
   "date": "2026-12-19",
   "weekday": 6,
-  "session": "afternoon",
-  "session_label": "下午",
+  "session": "evening",
+  "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
   "source_data_time": null,
   "records": [],
@@ -13,7 +13,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "神經外科",
@@ -27,21 +27,21 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 5
     },
     {
       "department": "骨科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 4
     },
     {
       "department": "大腸直腸外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 7
     },
     {
       "department": "心血管外科",
@@ -55,21 +55,21 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "心臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 7
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "神經內科",
@@ -83,7 +83,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "腸胃肝膽內科",
@@ -97,14 +97,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "新陳代謝科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "小兒科",
@@ -118,7 +118,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "皮膚科",
@@ -132,21 +132,21 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 4
     },
     {
       "department": "眼科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "復健科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "身心科",
