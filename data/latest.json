@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-19T17:57:37.033710+08:00",
-  "date": "2026-12-19",
-  "weekday": 6,
-  "session": "evening",
-  "session_label": "夜診",
+  "generated_at": "2026-12-20T13:57:56.907421+08:00",
+  "date": "2026-12-20",
+  "weekday": 7,
+  "session": "afternoon",
+  "session_label": "下午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
   "source_data_time": null,
   "records": [],
@@ -13,7 +13,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "神經外科",
@@ -27,21 +27,21 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 1
     },
     {
       "department": "骨科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "大腸直腸外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 7
+      "attempts": 1
     },
     {
       "department": "心血管外科",
@@ -55,21 +55,21 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "心臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 7
+      "attempts": 1
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "神經內科",
@@ -83,7 +83,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "腸胃肝膽內科",
@@ -97,14 +97,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "新陳代謝科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "小兒科",
@@ -118,7 +118,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "皮膚科",
@@ -132,21 +132,21 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "眼科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "復健科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "身心科",
@@ -1913,8 +1913,8 @@
         "date": "2026-12-25",
         "session": "morning",
         "department": "胸腔內科",
-        "doctor": "林佑容",
-        "room": "14診"
+        "doctor": "LTBI專案",
+        "room": "38診"
       },
       {
         "date": "2026-12-25",
@@ -1934,8 +1934,8 @@
         "date": "2026-12-25",
         "session": "morning",
         "department": "胸腔內科",
-        "doctor": "LTBI專案",
-        "room": "38診"
+        "doctor": "林佑容",
+        "room": "14診"
       },
       {
         "date": "2026-12-26",
@@ -2324,10 +2324,10 @@
       },
       {
         "date": "2027-02-04",
-        "session": "evening",
-        "department": "新陳代謝科",
-        "doctor": "郭志豪",
-        "room": "21診"
+        "session": "morning",
+        "department": "腸胃肝膽內科",
+        "doctor": "張錦權",
+        "room": "15診"
       },
       {
         "date": "2027-02-04",
@@ -2345,10 +2345,10 @@
       },
       {
         "date": "2027-02-04",
-        "session": "morning",
-        "department": "腸胃肝膽內科",
-        "doctor": "張錦權",
-        "room": "15診"
+        "session": "evening",
+        "department": "新陳代謝科",
+        "doctor": "郭志豪",
+        "room": "21診"
       },
       {
         "date": "2027-02-04",
@@ -2387,17 +2387,10 @@
       },
       {
         "date": "2027-02-09",
-        "session": "afternoon",
-        "department": "腸胃肝膽內科",
-        "doctor": "陳炳憲",
-        "room": "23診"
-      },
-      {
-        "date": "2027-02-09",
         "session": "evening",
-        "department": "神經內科",
-        "doctor": "賴思佳",
-        "room": "03診"
+        "department": "腸胃肝膽內科",
+        "doctor": "張錦權",
+        "room": "15診"
       },
       {
         "date": "2027-02-09",
@@ -2423,9 +2416,16 @@
       {
         "date": "2027-02-09",
         "session": "evening",
+        "department": "神經內科",
+        "doctor": "賴思佳",
+        "room": "03診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "afternoon",
         "department": "腸胃肝膽內科",
-        "doctor": "張錦權",
-        "room": "15診"
+        "doctor": "陳炳憲",
+        "room": "23診"
       },
       {
         "date": "2027-02-09",
@@ -2478,10 +2478,10 @@
       },
       {
         "date": "2027-02-10",
-        "session": "evening",
+        "session": "afternoon",
         "department": "腸胃肝膽內科",
         "doctor": "陳宏昇",
-        "room": "23診"
+        "room": "15診"
       },
       {
         "date": "2027-02-10",
@@ -2514,9 +2514,16 @@
       {
         "date": "2027-02-10",
         "session": "afternoon",
+        "department": "神經內科",
+        "doctor": "李詩應",
+        "room": "02診"
+      },
+      {
+        "date": "2027-02-10",
+        "session": "evening",
         "department": "腸胃肝膽內科",
         "doctor": "陳宏昇",
-        "room": "15診"
+        "room": "23診"
       },
       {
         "date": "2027-02-10",
@@ -2533,18 +2540,11 @@
         "room": "01診"
       },
       {
-        "date": "2027-02-10",
-        "session": "afternoon",
-        "department": "神經內科",
-        "doctor": "李詩應",
-        "room": "02診"
-      },
-      {
         "date": "2027-02-11",
-        "session": "morning",
-        "department": "神經內科",
-        "doctor": "李詩應",
-        "room": "02診"
+        "session": "evening",
+        "department": "新陳代謝科",
+        "doctor": "郭志豪",
+        "room": "21診"
       },
       {
         "date": "2027-02-11",
@@ -2555,10 +2555,10 @@
       },
       {
         "date": "2027-02-11",
-        "session": "evening",
-        "department": "新陳代謝科",
-        "doctor": "郭志豪",
-        "room": "21診"
+        "session": "morning",
+        "department": "神經內科",
+        "doctor": "李詩應",
+        "room": "02診"
       },
       {
         "date": "2027-02-11",
@@ -2688,20 +2688,6 @@
       },
       {
         "date": "2027-03-01",
-        "session": "morning",
-        "department": "胸腔內科",
-        "doctor": "LTBI專案",
-        "room": "38診"
-      },
-      {
-        "date": "2027-03-01",
-        "session": "morning",
-        "department": "胸腔內科",
-        "doctor": "林佑容",
-        "room": "14診"
-      },
-      {
-        "date": "2027-03-01",
         "session": "evening",
         "department": "家醫科",
         "doctor": "林智文",
@@ -2709,10 +2695,24 @@
       },
       {
         "date": "2027-03-01",
+        "session": "morning",
+        "department": "胸腔內科",
+        "doctor": "LTBI專案",
+        "room": "38診"
+      },
+      {
+        "date": "2027-03-01",
         "session": "evening",
         "department": "神經內科",
         "doctor": "李詩應",
         "room": "02診"
+      },
+      {
+        "date": "2027-03-01",
+        "session": "morning",
+        "department": "胸腔內科",
+        "doctor": "林佑容",
+        "room": "14診"
       },
       {
         "date": "2027-03-02",
@@ -2835,14 +2835,14 @@
       },
       {
         "date": "2027-03-26",
-        "session": "morning",
+        "session": "evening",
         "department": "腸胃肝膽內科",
         "doctor": "鄭琮譯",
         "room": "15診"
       },
       {
         "date": "2027-03-26",
-        "session": "evening",
+        "session": "morning",
         "department": "腸胃肝膽內科",
         "doctor": "鄭琮譯",
         "room": "15診"
@@ -2858,13 +2858,13 @@
     "timetable_attempted_at": "2026-12-17T21:42:26.837568+08:00",
     "timetable_fetched_at": "2026-12-17T21:42:26.837568+08:00",
     "timetable_failed_departments": [],
-    "closures_attempted_at": "2026-12-19T13:59:33.529423+08:00",
+    "closures_attempted_at": "2026-12-20T13:57:56.907421+08:00",
     "errors": [],
     "source_urls": {
       "timetable": "https://www.westgarden.com.tw/timetable/",
       "closures": "https://www.westgarden.com.tw/停診公告/"
     },
-    "closures_fetched_at": "2026-12-19T13:59:33.529423+08:00"
+    "closures_fetched_at": "2026-12-20T13:57:56.907421+08:00"
   },
   "today_series": []
 }
