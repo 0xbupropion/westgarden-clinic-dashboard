@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T23:48:17.893723+08:00",
+  "generated_at": "2026-12-21T03:15:07.181342+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-19",
@@ -1917,39 +1917,6 @@
   ],
   "forecast_next_7_days": [
     {
-      "date": "2026-12-21",
-      "weekday": 1,
-      "session": "morning",
-      "session_label": "上午",
-      "estimated_peak_total": null,
-      "avg_peak_total": null,
-      "sample_days": 0,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-21",
-      "weekday": 1,
-      "session": "afternoon",
-      "session_label": "下午",
-      "estimated_peak_total": null,
-      "avg_peak_total": null,
-      "sample_days": 0,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-21",
-      "weekday": 1,
-      "session": "evening",
-      "session_label": "夜診",
-      "estimated_peak_total": null,
-      "avg_peak_total": null,
-      "sample_days": 0,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
       "date": "2026-12-22",
       "weekday": 2,
       "session": "morning",
@@ -2139,6 +2106,39 @@
     {
       "date": "2026-12-27",
       "weekday": 7,
+      "session": "evening",
+      "session_label": "夜診",
+      "estimated_peak_total": null,
+      "avg_peak_total": null,
+      "sample_days": 0,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": 1,
+      "session": "morning",
+      "session_label": "上午",
+      "estimated_peak_total": null,
+      "avg_peak_total": null,
+      "sample_days": 0,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": 1,
+      "session": "afternoon",
+      "session_label": "下午",
+      "estimated_peak_total": null,
+      "avg_peak_total": null,
+      "sample_days": 0,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": 1,
       "session": "evening",
       "session_label": "夜診",
       "estimated_peak_total": null,
