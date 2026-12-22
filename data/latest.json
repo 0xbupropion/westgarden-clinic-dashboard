@@ -1,47 +1,23 @@
 {
-  "generated_at": "2026-12-22T21:42:58.341567+08:00",
+  "generated_at": "2026-12-22T22:13:58.283265+08:00",
   "date": "2026-12-22",
   "weekday": 2,
   "session": "evening",
   "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-22T21:42:38+08:00",
+  "source_data_time": "2026-12-22T22:13:22+08:00",
   "records": [
     {
-      "captured_at": "2026-12-22T21:42:27.462035+08:00",
-      "date": "2026-12-22",
-      "weekday": 2,
-      "session": "evening",
-      "department": "心臟內科",
-      "doctor": "李偉成",
-      "current_number": 50,
-      "status": "看診中",
-      "waiting": 8,
-      "source_time": "2026-12-22T21:42:28+08:00"
-    },
-    {
-      "captured_at": "2026-12-22T21:42:37.597093+08:00",
+      "captured_at": "2026-12-22T22:13:21.693729+08:00",
       "date": "2026-12-22",
       "weekday": 2,
       "session": "evening",
       "department": "新陳代謝科",
       "doctor": "郭志豪",
-      "current_number": 47,
+      "current_number": 50,
       "status": "看診中",
-      "waiting": 8,
-      "source_time": "2026-12-22T21:42:38+08:00"
-    },
-    {
-      "captured_at": "2026-12-22T21:42:32.347620+08:00",
-      "date": "2026-12-22",
-      "weekday": 2,
-      "session": "evening",
-      "department": "復健科",
-      "doctor": "徐伯誠",
-      "current_number": 56,
-      "status": "看診中",
-      "waiting": 2,
-      "source_time": "2026-12-22T21:42:33+08:00"
+      "waiting": 4,
+      "source_time": "2026-12-22T22:13:22+08:00"
     }
   ],
   "department_status": [
@@ -64,7 +40,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 7
     },
     {
       "department": "骨科",
@@ -78,7 +54,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "心血管外科",
@@ -92,28 +68,28 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 6
+      "attempts": 3
     },
     {
       "department": "心臟內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "神經內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "腎臟內科",
@@ -127,61 +103,61 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 4
     },
     {
       "department": "過敏免疫風濕科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 4
     },
     {
       "department": "新陳代謝科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "小兒科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 2
     },
     {
       "department": "婦產科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "皮膚科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "耳鼻喉科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 6
     },
     {
       "department": "眼科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "復健科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
       "attempts": 1
     },
@@ -190,7 +166,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     }
   ],
   "captcha_suspected": false,
@@ -3471,6 +3447,15 @@
       "doctor": "徐伯誠",
       "current_number": 56,
       "waiting": 2,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-22T22:13:21.693729+08:00",
+      "session": "evening",
+      "department": "新陳代謝科",
+      "doctor": "郭志豪",
+      "current_number": 50,
+      "waiting": 4,
       "status": "看診中"
     }
   ]

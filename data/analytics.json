@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T21:42:58.341567+08:00",
+  "generated_at": "2026-12-22T22:13:58.283265+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-22",
-    "record_count": 408,
+    "record_count": 409,
     "day_count": 5,
     "from": "2026-12-17",
     "to": "2026-12-22",
@@ -1926,17 +1926,17 @@
       "session_label": "夜診",
       "department": "新陳代謝科",
       "doctor": "郭志豪",
-      "sample_count": 4,
+      "sample_count": 5,
       "first_seen": "2026-12-22T18:27:28.057736+08:00",
-      "last_seen": "2026-12-22T21:42:37.597093+08:00",
-      "max_current": 47,
+      "last_seen": "2026-12-22T22:13:21.693729+08:00",
+      "max_current": 50,
       "max_waiting": 35,
       "peak_estimated_total": 55,
-      "last_current": 47,
-      "last_waiting": 8,
+      "last_current": 50,
+      "last_waiting": 4,
       "last_status": "看診中",
-      "speed_per_hour": 12.3,
-      "estimated_end_time": "2026-12-22T22:21:39.060508+08:00"
+      "speed_per_hour": 11.42,
+      "estimated_end_time": "2026-12-22T22:34:22.639438+08:00"
     },
     {
       "date": "2026-12-22",
@@ -2838,6 +2838,15 @@
       "current_number": 47,
       "waiting": 8,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-22T22:13:21.693729+08:00",
+      "session": "evening",
+      "department": "新陳代謝科",
+      "doctor": "郭志豪",
+      "current_number": 50,
+      "waiting": 4,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -3039,7 +3048,7 @@
       "median_peak_estimated_total": 55,
       "max_peak_estimated_total": 64,
       "avg_max_waiting": 26.2,
-      "avg_speed_per_hour": 10.92
+      "avg_speed_per_hour": 10.7
     },
     {
       "doctor": "徐伯誠",
@@ -3884,9 +3893,9 @@
       "avg_waiting_total": 18.0,
       "sample_buckets": 1,
       "sample_days": 1,
-      "avg_progress_per_doctor_15min": null,
-      "avg_speed_per_15min": null,
-      "sample_intervals": 0,
+      "avg_progress_per_doctor_15min": 1.46,
+      "avg_speed_per_15min": 1.46,
+      "sample_intervals": 1,
       "sample_count": 1
     },
     {
@@ -3905,13 +3914,13 @@
       "hour": 22,
       "minute": 0,
       "label": "22:00",
-      "avg_waiting_total": 16.0,
-      "sample_buckets": 1,
-      "sample_days": 1,
+      "avg_waiting_total": 10.0,
+      "sample_buckets": 2,
+      "sample_days": 2,
       "avg_progress_per_doctor_15min": 0.0,
       "avg_speed_per_15min": 0.0,
       "sample_intervals": 1,
-      "sample_count": 1
+      "sample_count": 2
     },
     {
       "hour": 22,
@@ -4055,12 +4064,12 @@
     },
     {
       "hour": 22,
-      "avg_waiting_total": 16.0,
-      "sample_buckets": 2,
-      "sample_days": 1,
+      "avg_waiting_total": 12.0,
+      "sample_buckets": 3,
+      "sample_days": 2,
       "avg_progress_per_doctor_hour": 0.0,
       "avg_speed_per_hour": 0.0,
-      "sample_count": 2
+      "sample_count": 3
     }
   ],
   "forecast_next_7_days": [
