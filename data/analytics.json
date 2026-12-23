@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T12:42:59.367524+08:00",
+  "generated_at": "2026-12-23T13:12:53.940381+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-23",
-    "record_count": 480,
+    "record_count": 481,
     "day_count": 6,
     "from": "2026-12-17",
     "to": "2026-12-23",
@@ -2154,17 +2154,17 @@
       "session_label": "上午",
       "department": "心臟內科",
       "doctor": "黃蓮奇",
-      "sample_count": 6,
+      "sample_count": 7,
       "first_seen": "2026-12-23T09:50:56.756016+08:00",
-      "last_seen": "2026-12-23T12:42:15.586061+08:00",
+      "last_seen": "2026-12-23T13:12:30.939246+08:00",
       "max_current": 132,
       "max_waiting": 73,
       "peak_estimated_total": 157,
       "last_current": 132,
       "last_waiting": 11,
       "last_status": "看診中",
-      "speed_per_hour": 28.72,
-      "estimated_end_time": "2026-12-23T13:05:14.416145+08:00"
+      "speed_per_hour": 24.41,
+      "estimated_end_time": "2026-12-23T13:39:33.225194+08:00"
     },
     {
       "date": "2026-12-23",
@@ -2969,6 +2969,15 @@
       "current_number": 62,
       "waiting": 12,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T13:12:30.939246+08:00",
+      "session": "morning",
+      "department": "心臟內科",
+      "doctor": "黃蓮奇",
+      "current_number": 132,
+      "waiting": 11,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -2980,7 +2989,7 @@
       "median_peak_estimated_total": 157,
       "max_peak_estimated_total": 157,
       "avg_max_waiting": 73.0,
-      "avg_speed_per_hour": 28.72
+      "avg_speed_per_hour": 24.41
     },
     {
       "doctor": "王敦正",
@@ -3793,22 +3802,22 @@
       "avg_waiting_total": 68.5,
       "sample_buckets": 2,
       "sample_days": 2,
-      "avg_progress_per_doctor_15min": null,
-      "avg_speed_per_15min": null,
-      "sample_intervals": 0,
+      "avg_progress_per_doctor_15min": 0.0,
+      "avg_speed_per_15min": 0.0,
+      "sample_intervals": 1,
       "sample_count": 2
     },
     {
       "hour": 13,
       "minute": 0,
       "label": "13:00",
-      "avg_waiting_total": 48.0,
-      "sample_buckets": 1,
-      "sample_days": 1,
+      "avg_waiting_total": 29.5,
+      "sample_buckets": 2,
+      "sample_days": 2,
       "avg_progress_per_doctor_15min": null,
       "avg_speed_per_15min": null,
       "sample_intervals": 0,
-      "sample_count": 1
+      "sample_count": 2
     },
     {
       "hour": 14,
@@ -4171,12 +4180,12 @@
     },
     {
       "hour": 13,
-      "avg_waiting_total": 35.0,
-      "sample_buckets": 2,
-      "sample_days": 1,
+      "avg_waiting_total": 27.0,
+      "sample_buckets": 3,
+      "sample_days": 2,
       "avg_progress_per_doctor_hour": null,
       "avg_speed_per_hour": null,
-      "sample_count": 2
+      "sample_count": 3
     },
     {
       "hour": 14,
