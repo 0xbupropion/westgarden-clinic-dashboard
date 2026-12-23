@@ -1,50 +1,38 @@
 {
-  "generated_at": "2026-12-23T20:28:07.072593+08:00",
+  "generated_at": "2026-12-23T21:38:55.330890+08:00",
   "date": "2026-12-23",
   "weekday": 3,
   "session": "evening",
   "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-23T20:27:44+08:00",
+  "source_data_time": "2026-12-23T21:38:56+08:00",
   "records": [
     {
-      "captured_at": "2026-12-23T20:27:26.749704+08:00",
+      "captured_at": "2026-12-23T21:38:33.695691+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "evening",
       "department": "心臟內科",
       "doctor": "黃蓮奇",
-      "current_number": 88,
+      "current_number": 108,
       "status": "看診中",
-      "waiting": 29,
-      "source_time": "2026-12-23T20:27:27+08:00"
+      "waiting": 12,
+      "source_time": "2026-12-23T21:38:34+08:00"
     },
     {
-      "captured_at": "2026-12-23T20:27:36.119162+08:00",
-      "date": "2026-12-23",
-      "weekday": 3,
-      "session": "evening",
-      "department": "家醫科",
-      "doctor": "陳亮憲",
-      "current_number": 18,
-      "status": "看診中",
-      "waiting": 6,
-      "source_time": "2026-12-23T20:27:36+08:00"
-    },
-    {
-      "captured_at": "2026-12-23T20:27:43.701390+08:00",
+      "captured_at": "2026-12-23T21:38:34.701793+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "evening",
       "department": "神經內科",
       "doctor": "謝向堯",
-      "current_number": 30,
+      "current_number": 36,
       "status": "看診中",
-      "waiting": 7,
-      "source_time": "2026-12-23T20:27:44+08:00"
+      "waiting": 5,
+      "source_time": "2026-12-23T21:38:35+08:00"
     },
     {
-      "captured_at": "2026-12-23T20:27:27.262224+08:00",
+      "captured_at": "2026-12-23T21:38:55.330273+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "evening",
@@ -52,20 +40,20 @@
       "doctor": "葉勇呈",
       "current_number": 46,
       "status": "看診中",
-      "waiting": 12,
-      "source_time": "2026-12-23T20:27:27+08:00"
+      "waiting": 7,
+      "source_time": "2026-12-23T21:38:56+08:00"
     },
     {
-      "captured_at": "2026-12-23T20:27:29.406019+08:00",
+      "captured_at": "2026-12-23T21:38:21.160651+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "evening",
       "department": "皮膚科",
       "doctor": "王敦正",
-      "current_number": 87,
+      "current_number": 110,
       "status": "看診中",
-      "waiting": 55,
-      "source_time": "2026-12-23T20:27:30+08:00"
+      "waiting": 34,
+      "source_time": "2026-12-23T21:38:21+08:00"
     }
   ],
   "department_status": [
@@ -74,63 +62,63 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "神經外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "泌尿科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "骨科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "大腸直腸外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 2
     },
     {
       "department": "心血管外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 4
     },
     {
       "department": "胸腔內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "心臟內科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "家醫科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "神經內科",
@@ -151,14 +139,14 @@
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 1
+      "attempts": 7
     },
     {
       "department": "過敏免疫風濕科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "新陳代謝科",
@@ -172,14 +160,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 6
+      "attempts": 3
     },
     {
       "department": "婦產科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "皮膚科",
@@ -193,14 +181,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 7
+      "attempts": 2
     },
     {
       "department": "眼科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 2
     },
     {
       "department": "復健科",
@@ -214,7 +202,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     }
   ],
   "captcha_suspected": false,
@@ -3507,6 +3495,42 @@
       "doctor": "王敦正",
       "current_number": 87,
       "waiting": 55,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T21:38:33.695691+08:00",
+      "session": "evening",
+      "department": "心臟內科",
+      "doctor": "黃蓮奇",
+      "current_number": 108,
+      "waiting": 12,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T21:38:34.701793+08:00",
+      "session": "evening",
+      "department": "神經內科",
+      "doctor": "謝向堯",
+      "current_number": 36,
+      "waiting": 5,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T21:38:55.330273+08:00",
+      "session": "evening",
+      "department": "腸胃肝膽內科",
+      "doctor": "葉勇呈",
+      "current_number": 46,
+      "waiting": 7,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T21:38:21.160651+08:00",
+      "session": "evening",
+      "department": "皮膚科",
+      "doctor": "王敦正",
+      "current_number": 110,
+      "waiting": 34,
       "status": "看診中"
     }
   ]
