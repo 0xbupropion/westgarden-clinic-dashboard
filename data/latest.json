@@ -1,38 +1,38 @@
 {
-  "generated_at": "2026-12-23T14:33:05.677830+08:00",
+  "generated_at": "2026-12-23T14:57:38.155024+08:00",
   "date": "2026-12-23",
   "weekday": 3,
   "session": "afternoon",
   "session_label": "下午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-23T14:33:05+08:00",
+  "source_data_time": "2026-12-23T14:57:37+08:00",
   "records": [
     {
-      "captured_at": "2026-12-23T14:33:01.542788+08:00",
+      "captured_at": "2026-12-23T14:57:31.967553+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "泌尿科",
       "doctor": "張宇鳴",
-      "current_number": 5,
+      "current_number": 11,
       "status": "看診中",
-      "waiting": 25,
-      "source_time": "2026-12-23T14:33:01+08:00"
+      "waiting": 23,
+      "source_time": "2026-12-23T14:57:31+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:02.417137+08:00",
+      "captured_at": "2026-12-23T14:57:33.152680+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "骨科",
       "doctor": "張偉德",
-      "current_number": 7,
+      "current_number": 16,
       "status": "看診中",
-      "waiting": 29,
-      "source_time": "2026-12-23T14:33:02+08:00"
+      "waiting": 24,
+      "source_time": "2026-12-23T14:57:33+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:02.544356+08:00",
+      "captured_at": "2026-12-23T14:57:33.278039+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
@@ -41,79 +41,79 @@
       "current_number": 6,
       "status": "看診中",
       "waiting": 4,
-      "source_time": "2026-12-23T14:33:02+08:00"
+      "source_time": "2026-12-23T14:57:33+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:02.921736+08:00",
+      "captured_at": "2026-12-23T14:57:34.363936+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "心臟內科",
       "doctor": "陳忠佑",
-      "current_number": 13,
+      "current_number": 21,
       "status": "看診中",
-      "waiting": 18,
-      "source_time": "2026-12-23T14:33:02+08:00"
+      "waiting": 15,
+      "source_time": "2026-12-23T14:57:34+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:03.544580+08:00",
+      "captured_at": "2026-12-23T14:57:34.463328+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "家醫科",
       "doctor": "馬世明",
-      "current_number": 18,
+      "current_number": 24,
       "status": "看診中",
-      "waiting": 32,
-      "source_time": "2026-12-23T14:33:03+08:00"
+      "waiting": 27,
+      "source_time": "2026-12-23T14:57:34+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:03.291530+08:00",
+      "captured_at": "2026-12-23T14:57:35.156070+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "神經內科",
       "doctor": "李詩應",
-      "current_number": 23,
+      "current_number": 26,
       "status": "看診中",
-      "waiting": 14,
-      "source_time": "2026-12-23T14:33:03+08:00"
+      "waiting": 11,
+      "source_time": "2026-12-23T14:57:35+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:03.796753+08:00",
+      "captured_at": "2026-12-23T14:57:35.028620+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "腸胃肝膽內科",
       "doctor": "陳宏昇",
-      "current_number": 5,
+      "current_number": 8,
       "status": "看診中",
-      "waiting": 32,
-      "source_time": "2026-12-23T14:33:03+08:00"
+      "waiting": 30,
+      "source_time": "2026-12-23T14:57:34+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:05.041021+08:00",
+      "captured_at": "2026-12-23T14:57:36.238034+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "婦產科",
       "doctor": "王郁菁",
-      "current_number": 26,
+      "current_number": 42,
       "status": "看診中",
-      "waiting": 22,
-      "source_time": "2026-12-23T14:33:04+08:00"
+      "waiting": 15,
+      "source_time": "2026-12-23T14:57:36+08:00"
     },
     {
-      "captured_at": "2026-12-23T14:33:05.551470+08:00",
+      "captured_at": "2026-12-23T14:57:37.417837+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "afternoon",
       "department": "復健科",
       "doctor": "徐伯誠",
-      "current_number": 18,
+      "current_number": 30,
       "status": "看診中",
-      "waiting": 23,
-      "source_time": "2026-12-23T14:33:05+08:00"
+      "waiting": 17,
+      "source_time": "2026-12-23T14:57:37+08:00"
     }
   ],
   "department_status": [
@@ -3141,6 +3141,87 @@
       "doctor": "徐伯誠",
       "current_number": 18,
       "waiting": 23,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:31.967553+08:00",
+      "session": "afternoon",
+      "department": "泌尿科",
+      "doctor": "張宇鳴",
+      "current_number": 11,
+      "waiting": 23,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:33.152680+08:00",
+      "session": "afternoon",
+      "department": "骨科",
+      "doctor": "張偉德",
+      "current_number": 16,
+      "waiting": 24,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:33.278039+08:00",
+      "session": "afternoon",
+      "department": "大腸直腸外科",
+      "doctor": "方彥博",
+      "current_number": 6,
+      "waiting": 4,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:34.363936+08:00",
+      "session": "afternoon",
+      "department": "心臟內科",
+      "doctor": "陳忠佑",
+      "current_number": 21,
+      "waiting": 15,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:34.463328+08:00",
+      "session": "afternoon",
+      "department": "家醫科",
+      "doctor": "馬世明",
+      "current_number": 24,
+      "waiting": 27,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:35.156070+08:00",
+      "session": "afternoon",
+      "department": "神經內科",
+      "doctor": "李詩應",
+      "current_number": 26,
+      "waiting": 11,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:35.028620+08:00",
+      "session": "afternoon",
+      "department": "腸胃肝膽內科",
+      "doctor": "陳宏昇",
+      "current_number": 8,
+      "waiting": 30,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:36.238034+08:00",
+      "session": "afternoon",
+      "department": "婦產科",
+      "doctor": "王郁菁",
+      "current_number": 42,
+      "waiting": 15,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T14:57:37.417837+08:00",
+      "session": "afternoon",
+      "department": "復健科",
+      "doctor": "徐伯誠",
+      "current_number": 30,
+      "waiting": 17,
       "status": "看診中"
     }
   ]
