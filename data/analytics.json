@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T22:12:01.846440+08:00",
+  "generated_at": "2026-12-23T22:42:36.724798+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-23",
-    "record_count": 549,
+    "record_count": 550,
     "day_count": 6,
     "from": "2026-12-17",
     "to": "2026-12-23",
@@ -2287,17 +2287,17 @@
       "session_label": "夜診",
       "department": "皮膚科",
       "doctor": "王敦正",
-      "sample_count": 6,
+      "sample_count": 7,
       "first_seen": "2026-12-23T18:21:02.147501+08:00",
-      "last_seen": "2026-12-23T22:11:41.771942+08:00",
-      "max_current": 128,
+      "last_seen": "2026-12-23T22:41:59.408968+08:00",
+      "max_current": 133,
       "max_waiting": 90,
-      "peak_estimated_total": 150,
-      "last_current": 128,
-      "last_waiting": 22,
+      "peak_estimated_total": 151,
+      "last_current": 133,
+      "last_waiting": 18,
       "last_status": "看診中",
-      "speed_per_hour": 26.27,
-      "estimated_end_time": "2026-12-23T23:01:56.617774+08:00"
+      "speed_per_hour": 24.37,
+      "estimated_end_time": "2026-12-23T23:26:18.415944+08:00"
     },
     {
       "date": "2026-12-23",
@@ -3856,6 +3856,15 @@
       "current_number": 128,
       "waiting": 22,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-23T22:41:59.408968+08:00",
+      "session": "evening",
+      "department": "皮膚科",
+      "doctor": "王敦正",
+      "current_number": 133,
+      "waiting": 18,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -3873,11 +3882,11 @@
       "doctor": "王敦正",
       "department": "皮膚科",
       "session_count": 6,
-      "avg_peak_estimated_total": 111.33,
+      "avg_peak_estimated_total": 111.5,
       "median_peak_estimated_total": 109.0,
-      "max_peak_estimated_total": 150,
+      "max_peak_estimated_total": 151,
       "avg_max_waiting": 64.67,
-      "avg_speed_per_hour": 19.75
+      "avg_speed_per_hour": 19.43
     },
     {
       "doctor": "唐雲華",
@@ -4425,10 +4434,10 @@
       "weekday": 3,
       "session": "evening",
       "session_label": "夜診",
-      "avg_daily_peak_total_sum": 393.0,
-      "median_daily_peak_total_sum": 393.0,
-      "avg_peak_total": 393.0,
-      "median_peak_total": 393.0,
+      "avg_daily_peak_total_sum": 394.0,
+      "median_daily_peak_total_sum": 394.0,
+      "avg_peak_total": 394.0,
+      "median_peak_total": 394.0,
       "sample_days": 1
     },
     {
@@ -5052,22 +5061,22 @@
       "avg_waiting_total": 18.0,
       "sample_buckets": 3,
       "sample_days": 3,
-      "avg_progress_per_doctor_15min": 0.23,
-      "avg_speed_per_15min": 0.23,
-      "sample_intervals": 2,
+      "avg_progress_per_doctor_15min": 0.93,
+      "avg_speed_per_15min": 0.93,
+      "sample_intervals": 3,
       "sample_count": 3
     },
     {
       "hour": 22,
       "minute": 30,
       "label": "22:30",
-      "avg_waiting_total": 9.5,
-      "sample_buckets": 2,
-      "sample_days": 2,
+      "avg_waiting_total": 12.33,
+      "sample_buckets": 3,
+      "sample_days": 3,
       "avg_progress_per_doctor_15min": null,
       "avg_speed_per_15min": null,
       "sample_intervals": 0,
-      "sample_count": 2
+      "sample_count": 3
     }
   ],
   "hourly": [
@@ -5199,12 +5208,12 @@
     },
     {
       "hour": 22,
-      "avg_waiting_total": 14.6,
-      "sample_buckets": 5,
+      "avg_waiting_total": 15.17,
+      "sample_buckets": 6,
       "sample_days": 3,
-      "avg_progress_per_doctor_hour": 0.9,
-      "avg_speed_per_hour": 0.9,
-      "sample_count": 5
+      "avg_progress_per_doctor_hour": 3.72,
+      "avg_speed_per_hour": 3.72,
+      "sample_count": 6
     }
   ],
   "forecast_next_7_days": [
@@ -5434,7 +5443,7 @@
       "session": "evening",
       "session_label": "夜診",
       "estimated_peak_total": null,
-      "avg_peak_total": 393.0,
+      "avg_peak_total": 394.0,
       "sample_days": 1,
       "insufficient": true,
       "status": "insufficient"

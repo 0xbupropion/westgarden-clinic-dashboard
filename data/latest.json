@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-23T22:43:05.068077+08:00",
+  "generated_at": "2026-12-23T22:42:36.724798+08:00",
   "date": "2026-12-23",
   "weekday": 3,
   "session": "evening",
   "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-23T22:43:02+08:00",
+  "source_data_time": "2026-12-23T22:42:00+08:00",
   "records": [
     {
-      "captured_at": "2026-12-23T22:43:02.632195+08:00",
+      "captured_at": "2026-12-23T22:41:59.408968+08:00",
       "date": "2026-12-23",
       "weekday": 3,
       "session": "evening",
@@ -17,7 +17,7 @@
       "current_number": 133,
       "status": "看診中",
       "waiting": 18,
-      "source_time": "2026-12-23T22:43:02+08:00"
+      "source_time": "2026-12-23T22:42:00+08:00"
     }
   ],
   "department_status": [
@@ -33,70 +33,70 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "泌尿科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "骨科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "大腸直腸外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "心血管外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 4
     },
     {
       "department": "胸腔內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "心臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 6
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 6
     },
     {
       "department": "神經內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 7
     },
     {
       "department": "腎臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 7
     },
     {
       "department": "腸胃肝膽內科",
@@ -145,21 +145,21 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "眼科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "復健科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "身心科",
@@ -3516,7 +3516,7 @@
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-23T22:43:02.632195+08:00",
+      "captured_at": "2026-12-23T22:41:59.408968+08:00",
       "session": "evening",
       "department": "皮膚科",
       "doctor": "王敦正",
