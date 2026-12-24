@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T12:27:58.318801+08:00",
+  "generated_at": "2026-12-24T12:57:21.119870+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-24",
-    "record_count": 565,
+    "record_count": 567,
     "day_count": 7,
     "from": "2026-12-17",
     "to": "2026-12-24",
@@ -2629,17 +2629,17 @@
       "session_label": "上午",
       "department": "家醫科",
       "doctor": "馬世明",
-      "sample_count": 3,
+      "sample_count": 4,
       "first_seen": "2026-12-24T08:59:19.981318+08:00",
-      "last_seen": "2026-12-24T12:26:59.313004+08:00",
+      "last_seen": "2026-12-24T12:56:54.415680+08:00",
       "max_current": 47,
       "max_waiting": 33,
       "peak_estimated_total": 57,
       "last_current": 47,
       "last_waiting": 6,
       "last_status": "看診中",
-      "speed_per_hour": 13.29,
-      "estimated_end_time": "2026-12-24T12:54:04.595171+08:00"
+      "speed_per_hour": 11.62,
+      "estimated_end_time": "2026-12-24T13:27:53.279708+08:00"
     },
     {
       "date": "2026-12-24",
@@ -2648,17 +2648,17 @@
       "session_label": "上午",
       "department": "心臟內科",
       "doctor": "李偉成",
-      "sample_count": 2,
+      "sample_count": 3,
       "first_seen": "2026-12-24T11:59:39.382994+08:00",
-      "last_seen": "2026-12-24T12:26:59.609628+08:00",
-      "max_current": 50,
+      "last_seen": "2026-12-24T12:56:54.010613+08:00",
+      "max_current": 57,
       "max_waiting": 28,
       "peak_estimated_total": 73,
-      "last_current": 50,
-      "last_waiting": 21,
+      "last_current": 57,
+      "last_waiting": 12,
       "last_status": "看診中",
-      "speed_per_hour": 10.97,
-      "estimated_end_time": "2026-12-24T14:21:51.131962+08:00"
+      "speed_per_hour": 12.58,
+      "estimated_end_time": "2026-12-24T13:54:08.032871+08:00"
     },
     {
       "date": "2026-12-24",
@@ -2873,6 +2873,24 @@
       "current_number": 21,
       "waiting": 5,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:56:54.010613+08:00",
+      "session": "morning",
+      "department": "心臟內科",
+      "doctor": "李偉成",
+      "current_number": 57,
+      "waiting": 12,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:56:54.415680+08:00",
+      "session": "morning",
+      "department": "家醫科",
+      "doctor": "馬世明",
+      "current_number": 47,
+      "waiting": 6,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -2974,7 +2992,7 @@
       "median_peak_estimated_total": 57,
       "max_peak_estimated_total": 73,
       "avg_max_waiting": 28.71,
-      "avg_speed_per_hour": 12.72
+      "avg_speed_per_hour": 12.95
     },
     {
       "doctor": "陳泓橋",
@@ -3014,7 +3032,7 @@
       "median_peak_estimated_total": 57,
       "max_peak_estimated_total": 67,
       "avg_max_waiting": 28.86,
-      "avg_speed_per_hour": 12.88
+      "avg_speed_per_hour": 12.55
     },
     {
       "doctor": "陳宏昇",
@@ -3697,9 +3715,9 @@
       "avg_waiting_total": 42.0,
       "sample_buckets": 1,
       "sample_days": 1,
-      "avg_progress_per_doctor_15min": null,
-      "avg_speed_per_15min": null,
-      "sample_intervals": 0,
+      "avg_progress_per_doctor_15min": 1.76,
+      "avg_speed_per_15min": 1.76,
+      "sample_intervals": 2,
       "sample_count": 1
     },
     {
@@ -3713,6 +3731,18 @@
       "avg_speed_per_15min": 0.0,
       "sample_intervals": 1,
       "sample_count": 2
+    },
+    {
+      "hour": 12,
+      "minute": 45,
+      "label": "12:45",
+      "avg_waiting_total": 18.0,
+      "sample_buckets": 1,
+      "sample_days": 1,
+      "avg_progress_per_doctor_15min": null,
+      "avg_speed_per_15min": null,
+      "sample_intervals": 0,
+      "sample_count": 1
     },
     {
       "hour": 13,
@@ -4138,12 +4168,12 @@
     },
     {
       "hour": 12,
-      "avg_waiting_total": 99.17,
-      "sample_buckets": 6,
+      "avg_waiting_total": 87.57,
+      "sample_buckets": 7,
       "sample_days": 4,
-      "avg_progress_per_doctor_hour": 0.0,
-      "avg_speed_per_hour": 0.0,
-      "sample_count": 6
+      "avg_progress_per_doctor_hour": 1.77,
+      "avg_speed_per_hour": 1.77,
+      "sample_count": 7
     },
     {
       "hour": 13,
