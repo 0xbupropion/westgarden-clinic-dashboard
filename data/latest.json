@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-24T22:39:42.003288+08:00",
+  "generated_at": "2026-12-24T22:50:55.721926+08:00",
   "date": "2026-12-24",
   "weekday": 4,
   "session": "evening",
   "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-24T22:39:31+08:00",
+  "source_data_time": "2026-12-24T22:50:53+08:00",
   "records": [
     {
-      "captured_at": "2026-12-24T22:39:30.619281+08:00",
+      "captured_at": "2026-12-24T22:50:53.531070+08:00",
       "date": "2026-12-24",
       "weekday": 4,
       "session": "evening",
       "department": "家醫科",
       "doctor": "唐雲華",
-      "current_number": 52,
+      "current_number": 55,
       "status": "看診中",
-      "waiting": 8,
-      "source_time": "2026-12-24T22:39:31+08:00"
+      "waiting": 6,
+      "source_time": "2026-12-24T22:50:53+08:00"
     }
   ],
   "department_status": [
@@ -40,7 +40,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "骨科",
@@ -54,49 +54,49 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "心血管外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "胸腔內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 1
     },
     {
       "department": "心臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "神經內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "腎臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "腸胃肝膽內科",
@@ -110,14 +110,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 1
     },
     {
       "department": "新陳代謝科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "小兒科",
@@ -131,28 +131,28 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "皮膚科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "耳鼻喉科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "眼科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "復健科",
@@ -166,7 +166,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     }
   ],
   "captcha_suspected": false,
@@ -3495,6 +3495,15 @@
       "doctor": "唐雲華",
       "current_number": 52,
       "waiting": 8,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T22:50:53.531070+08:00",
+      "session": "evening",
+      "department": "家醫科",
+      "doctor": "唐雲華",
+      "current_number": 55,
+      "waiting": 6,
       "status": "看診中"
     }
   ]
