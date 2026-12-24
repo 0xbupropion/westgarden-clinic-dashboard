@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T12:00:31.138522+08:00",
+  "generated_at": "2026-12-24T12:27:58.318801+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-24",
-    "record_count": 560,
+    "record_count": 565,
     "day_count": 7,
     "from": "2026-12-17",
     "to": "2026-12-24",
@@ -2610,9 +2610,9 @@
       "session_label": "上午",
       "department": "一般外科",
       "doctor": "鄭展燁",
-      "sample_count": 1,
+      "sample_count": 2,
       "first_seen": "2026-12-24T11:59:37.029103+08:00",
-      "last_seen": "2026-12-24T11:59:37.029103+08:00",
+      "last_seen": "2026-12-24T12:27:08.195418+08:00",
       "max_current": 30,
       "max_waiting": 4,
       "peak_estimated_total": 34,
@@ -2629,17 +2629,17 @@
       "session_label": "上午",
       "department": "家醫科",
       "doctor": "馬世明",
-      "sample_count": 2,
+      "sample_count": 3,
       "first_seen": "2026-12-24T08:59:19.981318+08:00",
-      "last_seen": "2026-12-24T11:59:40.311675+08:00",
+      "last_seen": "2026-12-24T12:26:59.313004+08:00",
       "max_current": 47,
       "max_waiting": 33,
       "peak_estimated_total": 57,
       "last_current": 47,
-      "last_waiting": 10,
+      "last_waiting": 6,
       "last_status": "看診中",
-      "speed_per_hour": 15.3,
-      "estimated_end_time": "2026-12-24T12:38:53.252851+08:00"
+      "speed_per_hour": 13.29,
+      "estimated_end_time": "2026-12-24T12:54:04.595171+08:00"
     },
     {
       "date": "2026-12-24",
@@ -2648,17 +2648,17 @@
       "session_label": "上午",
       "department": "心臟內科",
       "doctor": "李偉成",
-      "sample_count": 1,
+      "sample_count": 2,
       "first_seen": "2026-12-24T11:59:39.382994+08:00",
-      "last_seen": "2026-12-24T11:59:39.382994+08:00",
-      "max_current": 45,
+      "last_seen": "2026-12-24T12:26:59.609628+08:00",
+      "max_current": 50,
       "max_waiting": 28,
       "peak_estimated_total": 73,
-      "last_current": 45,
-      "last_waiting": 28,
+      "last_current": 50,
+      "last_waiting": 21,
       "last_status": "看診中",
-      "speed_per_hour": null,
-      "estimated_end_time": null
+      "speed_per_hour": 10.97,
+      "estimated_end_time": "2026-12-24T14:21:51.131962+08:00"
     },
     {
       "date": "2026-12-24",
@@ -2686,9 +2686,9 @@
       "session_label": "上午",
       "department": "神經內科",
       "doctor": "李詩應",
-      "sample_count": 1,
+      "sample_count": 2,
       "first_seen": "2026-12-24T11:59:40.654983+08:00",
-      "last_seen": "2026-12-24T11:59:40.654983+08:00",
+      "last_seen": "2026-12-24T12:27:10.517736+08:00",
       "max_current": 21,
       "max_waiting": 5,
       "peak_estimated_total": 26,
@@ -2724,9 +2724,9 @@
       "session_label": "上午",
       "department": "腎臟內科",
       "doctor": "鄭美美",
-      "sample_count": 1,
+      "sample_count": 2,
       "first_seen": "2026-12-24T11:59:56.068392+08:00",
-      "last_seen": "2026-12-24T11:59:56.068392+08:00",
+      "last_seen": "2026-12-24T12:27:00.164476+08:00",
       "max_current": 39,
       "max_waiting": 6,
       "peak_estimated_total": 45,
@@ -2827,6 +2827,51 @@
       "doctor": "鄭美美",
       "current_number": 39,
       "waiting": 6,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:26:59.313004+08:00",
+      "session": "morning",
+      "department": "家醫科",
+      "doctor": "馬世明",
+      "current_number": 47,
+      "waiting": 6,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:26:59.609628+08:00",
+      "session": "morning",
+      "department": "心臟內科",
+      "doctor": "李偉成",
+      "current_number": 50,
+      "waiting": 21,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:27:00.164476+08:00",
+      "session": "morning",
+      "department": "腎臟內科",
+      "doctor": "鄭美美",
+      "current_number": 39,
+      "waiting": 6,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:27:08.195418+08:00",
+      "session": "morning",
+      "department": "一般外科",
+      "doctor": "鄭展燁",
+      "current_number": 30,
+      "waiting": 4,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:27:10.517736+08:00",
+      "session": "morning",
+      "department": "神經內科",
+      "doctor": "李詩應",
+      "current_number": 21,
+      "waiting": 5,
       "status": "看診中"
     }
   ],
@@ -2929,7 +2974,7 @@
       "median_peak_estimated_total": 57,
       "max_peak_estimated_total": 73,
       "avg_max_waiting": 28.71,
-      "avg_speed_per_hour": 13.01
+      "avg_speed_per_hour": 12.72
     },
     {
       "doctor": "陳泓橋",
@@ -2969,7 +3014,7 @@
       "median_peak_estimated_total": 57,
       "max_peak_estimated_total": 67,
       "avg_max_waiting": 28.86,
-      "avg_speed_per_hour": 13.29
+      "avg_speed_per_hour": 12.88
     },
     {
       "doctor": "陳宏昇",
@@ -3628,9 +3673,9 @@
       "avg_waiting_total": 53.0,
       "sample_buckets": 2,
       "sample_days": 2,
-      "avg_progress_per_doctor_15min": 0.98,
-      "avg_speed_per_15min": 0.98,
-      "sample_intervals": 5,
+      "avg_progress_per_doctor_15min": 0.77,
+      "avg_speed_per_15min": 0.77,
+      "sample_intervals": 10,
       "sample_count": 2
     },
     {
@@ -3644,6 +3689,18 @@
       "avg_speed_per_15min": 0.85,
       "sample_intervals": 18,
       "sample_count": 2
+    },
+    {
+      "hour": 12,
+      "minute": 15,
+      "label": "12:15",
+      "avg_waiting_total": 42.0,
+      "sample_buckets": 1,
+      "sample_days": 1,
+      "avg_progress_per_doctor_15min": null,
+      "avg_speed_per_15min": null,
+      "sample_intervals": 0,
+      "sample_count": 1
     },
     {
       "hour": 12,
@@ -4081,12 +4138,12 @@
     },
     {
       "hour": 12,
-      "avg_waiting_total": 110.6,
-      "sample_buckets": 5,
-      "sample_days": 3,
+      "avg_waiting_total": 99.17,
+      "sample_buckets": 6,
+      "sample_days": 4,
       "avg_progress_per_doctor_hour": 0.0,
       "avg_speed_per_hour": 0.0,
-      "sample_count": 5
+      "sample_count": 6
     },
     {
       "hour": 13,

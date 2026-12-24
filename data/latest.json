@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-24T12:00:31.138522+08:00",
+  "generated_at": "2026-12-24T12:27:58.318801+08:00",
   "date": "2026-12-24",
   "weekday": 4,
   "session": "morning",
   "session_label": "上午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-24T11:59:56+08:00",
+  "source_data_time": "2026-12-24T12:27:11+08:00",
   "records": [
     {
-      "captured_at": "2026-12-24T11:59:37.029103+08:00",
+      "captured_at": "2026-12-24T12:27:08.195418+08:00",
       "date": "2026-12-24",
       "weekday": 4,
       "session": "morning",
@@ -17,34 +17,22 @@
       "current_number": 30,
       "status": "看診中",
       "waiting": 4,
-      "source_time": "2026-12-24T11:59:37+08:00"
+      "source_time": "2026-12-24T12:27:08+08:00"
     },
     {
-      "captured_at": "2026-12-24T11:59:36.887801+08:00",
-      "date": "2026-12-24",
-      "weekday": 4,
-      "session": "morning",
-      "department": "泌尿科",
-      "doctor": "陳淳",
-      "current_number": 54,
-      "status": "看診中",
-      "waiting": 10,
-      "source_time": "2026-12-24T11:59:37+08:00"
-    },
-    {
-      "captured_at": "2026-12-24T11:59:39.382994+08:00",
+      "captured_at": "2026-12-24T12:26:59.609628+08:00",
       "date": "2026-12-24",
       "weekday": 4,
       "session": "morning",
       "department": "心臟內科",
       "doctor": "李偉成",
-      "current_number": 45,
+      "current_number": 50,
       "status": "看診中",
-      "waiting": 28,
-      "source_time": "2026-12-24T11:59:40+08:00"
+      "waiting": 21,
+      "source_time": "2026-12-24T12:27:00+08:00"
     },
     {
-      "captured_at": "2026-12-24T11:59:40.311675+08:00",
+      "captured_at": "2026-12-24T12:26:59.313004+08:00",
       "date": "2026-12-24",
       "weekday": 4,
       "session": "morning",
@@ -52,23 +40,11 @@
       "doctor": "馬世明",
       "current_number": 47,
       "status": "看診中",
-      "waiting": 10,
-      "source_time": "2026-12-24T11:59:40+08:00"
+      "waiting": 6,
+      "source_time": "2026-12-24T12:26:59+08:00"
     },
     {
-      "captured_at": "2026-12-24T11:59:40.654983+08:00",
-      "date": "2026-12-24",
-      "weekday": 4,
-      "session": "morning",
-      "department": "神經內科",
-      "doctor": "賴思佳",
-      "current_number": 26,
-      "status": "看診中",
-      "waiting": 5,
-      "source_time": "2026-12-24T11:59:41+08:00"
-    },
-    {
-      "captured_at": "2026-12-24T11:59:40.654983+08:00",
+      "captured_at": "2026-12-24T12:27:10.517736+08:00",
       "date": "2026-12-24",
       "weekday": 4,
       "session": "morning",
@@ -77,10 +53,10 @@
       "current_number": 21,
       "status": "看診中",
       "waiting": 5,
-      "source_time": "2026-12-24T11:59:41+08:00"
+      "source_time": "2026-12-24T12:27:11+08:00"
     },
     {
-      "captured_at": "2026-12-24T11:59:56.068392+08:00",
+      "captured_at": "2026-12-24T12:27:00.164476+08:00",
       "date": "2026-12-24",
       "weekday": 4,
       "session": "morning",
@@ -89,7 +65,7 @@
       "current_number": 39,
       "status": "看診中",
       "waiting": 6,
-      "source_time": "2026-12-24T11:59:56+08:00"
+      "source_time": "2026-12-24T12:27:00+08:00"
     }
   ],
   "department_status": [
@@ -98,7 +74,7 @@
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "神經外科",
@@ -110,23 +86,23 @@
     {
       "department": "泌尿科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "骨科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "大腸直腸外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "心血管外科",
@@ -140,7 +116,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "心臟內科",
@@ -159,58 +135,58 @@
     {
       "department": "神經內科",
       "ok": true,
-      "record_count": 2,
+      "record_count": 1,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "腎臟內科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "腸胃肝膽內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 8
+      "attempts": 6
     },
     {
       "department": "過敏免疫風濕科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 2
     },
     {
       "department": "新陳代謝科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "小兒科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 2
     },
     {
       "department": "婦產科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "皮膚科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 10
     },
     {
       "department": "耳鼻喉科",
@@ -231,14 +207,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 9
+      "attempts": 4
     },
     {
       "department": "身心科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 2
     }
   ],
   "captcha_suspected": false,
@@ -2642,7 +2618,7 @@
     "timetable_attempted_at": "2026-12-17T21:42:26.837568+08:00",
     "timetable_fetched_at": "2026-12-17T21:42:26.837568+08:00",
     "timetable_failed_departments": [],
-    "closures_attempted_at": "2026-12-24T12:00:31.138522+08:00",
+    "closures_attempted_at": "2026-12-24T12:27:58.318801+08:00",
     "errors": [
       "停診公告失敗：ConnectionError: 回應中途斷線且無完整表格（75585 bytes）"
     ],
@@ -2709,6 +2685,51 @@
     },
     {
       "captured_at": "2026-12-24T11:59:56.068392+08:00",
+      "session": "morning",
+      "department": "腎臟內科",
+      "doctor": "鄭美美",
+      "current_number": 39,
+      "waiting": 6,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:27:08.195418+08:00",
+      "session": "morning",
+      "department": "一般外科",
+      "doctor": "鄭展燁",
+      "current_number": 30,
+      "waiting": 4,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:26:59.609628+08:00",
+      "session": "morning",
+      "department": "心臟內科",
+      "doctor": "李偉成",
+      "current_number": 50,
+      "waiting": 21,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:26:59.313004+08:00",
+      "session": "morning",
+      "department": "家醫科",
+      "doctor": "馬世明",
+      "current_number": 47,
+      "waiting": 6,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:27:10.517736+08:00",
+      "session": "morning",
+      "department": "神經內科",
+      "doctor": "李詩應",
+      "current_number": 21,
+      "waiting": 5,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T12:27:00.164476+08:00",
       "session": "morning",
       "department": "腎臟內科",
       "doctor": "鄭美美",
