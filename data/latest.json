@@ -1,35 +1,23 @@
 {
-  "generated_at": "2026-12-24T22:10:17.321668+08:00",
+  "generated_at": "2026-12-24T22:39:42.003288+08:00",
   "date": "2026-12-24",
   "weekday": 4,
   "session": "evening",
   "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-24T22:10:06+08:00",
+  "source_data_time": "2026-12-24T22:39:31+08:00",
   "records": [
     {
-      "captured_at": "2026-12-24T22:10:05.678578+08:00",
+      "captured_at": "2026-12-24T22:39:30.619281+08:00",
       "date": "2026-12-24",
       "weekday": 4,
       "session": "evening",
       "department": "家醫科",
       "doctor": "唐雲華",
-      "current_number": 49,
+      "current_number": 52,
       "status": "看診中",
-      "waiting": 10,
-      "source_time": "2026-12-24T22:10:06+08:00"
-    },
-    {
-      "captured_at": "2026-12-24T22:09:54.092448+08:00",
-      "date": "2026-12-24",
-      "weekday": 4,
-      "session": "evening",
-      "department": "新陳代謝科",
-      "doctor": "郭志豪",
-      "current_number": 55,
-      "status": "看診中",
-      "waiting": 7,
-      "source_time": "2026-12-24T22:09:54+08:00"
+      "waiting": 8,
+      "source_time": "2026-12-24T22:39:31+08:00"
     }
   ],
   "department_status": [
@@ -38,7 +26,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "神經外科",
@@ -52,49 +40,49 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 3
     },
     {
       "department": "骨科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "大腸直腸外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 3
     },
     {
       "department": "心血管外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "胸腔內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 5
     },
     {
       "department": "心臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 3
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 6
+      "attempts": 3
     },
     {
       "department": "神經內科",
@@ -108,7 +96,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 8
+      "attempts": 2
     },
     {
       "department": "腸胃肝膽內科",
@@ -122,12 +110,12 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 5
     },
     {
       "department": "新陳代謝科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
       "attempts": 4
     },
@@ -143,42 +131,42 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "皮膚科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "department": "耳鼻喉科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 6
+      "attempts": 2
     },
     {
       "department": "眼科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 3
     },
     {
       "department": "復健科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "身心科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 4
     }
   ],
   "captcha_suspected": false,
@@ -3498,6 +3486,15 @@
       "doctor": "郭志豪",
       "current_number": 55,
       "waiting": 7,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-24T22:39:30.619281+08:00",
+      "session": "evening",
+      "department": "家醫科",
+      "doctor": "唐雲華",
+      "current_number": 52,
+      "waiting": 8,
       "status": "看診中"
     }
   ]
