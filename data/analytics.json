@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T17:28:57.930073+08:00",
+  "generated_at": "2026-12-25T17:59:39.787334+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-25",
-    "record_count": 752,
+    "record_count": 753,
     "day_count": 8,
     "from": "2026-12-17",
     "to": "2026-12-25",
@@ -3366,6 +3366,25 @@
     {
       "date": "2026-12-25",
       "weekday": 5,
+      "session": "evening",
+      "session_label": "夜診",
+      "department": "腸胃肝膽內科",
+      "doctor": "鄭琮譯",
+      "sample_count": 1,
+      "first_seen": "2026-12-25T17:59:10.055150+08:00",
+      "last_seen": "2026-12-25T17:59:10.055150+08:00",
+      "max_current": 1,
+      "max_waiting": 11,
+      "peak_estimated_total": 12,
+      "last_current": 1,
+      "last_waiting": 11,
+      "last_status": "看診中",
+      "speed_per_hour": null,
+      "estimated_end_time": null
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": 5,
       "session": "morning",
       "session_label": "上午",
       "department": "大腸直腸外科",
@@ -4367,6 +4386,15 @@
       "current_number": 58,
       "waiting": 7,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T17:59:10.055150+08:00",
+      "session": "evening",
+      "department": "腸胃肝膽內科",
+      "doctor": "鄭琮譯",
+      "current_number": 1,
+      "waiting": 11,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -4701,16 +4729,6 @@
       "avg_speed_per_hour": 11.99
     },
     {
-      "doctor": "鄭琮譯",
-      "department": "腸胃肝膽內科",
-      "session_count": 4,
-      "avg_peak_estimated_total": 29.75,
-      "median_peak_estimated_total": 30.5,
-      "max_peak_estimated_total": 40,
-      "avg_max_waiting": 12.75,
-      "avg_speed_per_hour": 8.13
-    },
-    {
       "doctor": "陳聰林",
       "department": "腸胃肝膽內科",
       "session_count": 4,
@@ -4729,6 +4747,16 @@
       "max_peak_estimated_total": 27,
       "avg_max_waiting": 17.0,
       "avg_speed_per_hour": 5.62
+    },
+    {
+      "doctor": "鄭琮譯",
+      "department": "腸胃肝膽內科",
+      "session_count": 5,
+      "avg_peak_estimated_total": 26.2,
+      "median_peak_estimated_total": 22,
+      "max_peak_estimated_total": 40,
+      "avg_max_waiting": 12.4,
+      "avg_speed_per_hour": 8.13
     },
     {
       "doctor": "周淇業",
@@ -5006,11 +5034,11 @@
       "weekday": 5,
       "session": "evening",
       "session_label": "夜診",
-      "avg_daily_peak_total_sum": 278.0,
-      "median_daily_peak_total_sum": 278.0,
-      "avg_peak_total": 278.0,
-      "median_peak_total": 278.0,
-      "sample_days": 1
+      "avg_daily_peak_total_sum": 145.0,
+      "median_daily_peak_total_sum": 145.0,
+      "avg_peak_total": 145.0,
+      "median_peak_total": 145.0,
+      "sample_days": 2
     },
     {
       "weekday": 6,
@@ -5474,13 +5502,13 @@
       "hour": 17,
       "minute": 45,
       "label": "17:45",
-      "avg_waiting_total": 24.5,
-      "sample_buckets": 2,
-      "sample_days": 2,
+      "avg_waiting_total": 20.0,
+      "sample_buckets": 3,
+      "sample_days": 3,
       "avg_progress_per_doctor_15min": 4.83,
       "avg_speed_per_15min": 4.83,
       "sample_intervals": 2,
-      "sample_count": 2
+      "sample_count": 3
     },
     {
       "hour": 18,
@@ -5783,12 +5811,12 @@
     },
     {
       "hour": 17,
-      "avg_waiting_total": 31.0,
-      "sample_buckets": 9,
+      "avg_waiting_total": 29.0,
+      "sample_buckets": 10,
       "sample_days": 5,
       "avg_progress_per_doctor_hour": 5.73,
       "avg_speed_per_hour": 5.73,
-      "sample_count": 9
+      "sample_count": 10
     },
     {
       "hour": 18,
@@ -6062,11 +6090,11 @@
       "weekday": 5,
       "session": "evening",
       "session_label": "夜診",
-      "estimated_peak_total": null,
-      "avg_peak_total": 278.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
+      "estimated_peak_total": 145.0,
+      "avg_peak_total": 145.0,
+      "sample_days": 2,
+      "insufficient": false,
+      "status": "ok"
     }
   ],
   "limitations": [
