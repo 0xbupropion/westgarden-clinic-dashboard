@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25T04:34:10.404366+08:00",
+  "generated_at": "2026-12-25T08:57:24.618372+08:00",
   "data_range": {
     "start_date": "2026-12-17",
-    "end_date": "2026-12-24",
-    "record_count": 666,
-    "day_count": 7,
+    "end_date": "2026-12-25",
+    "record_count": 667,
+    "day_count": 8,
     "from": "2026-12-17",
-    "to": "2026-12-24",
-    "days": 7
+    "to": "2026-12-25",
+    "days": 8
   },
   "definitions": {
     "peak_estimated_total": "估計指標：max(current_number+waiting)，非總掛號數（來源無總掛號/最後一號）",
@@ -3191,10 +3191,39 @@
       "last_status": "看診中",
       "speed_per_hour": null,
       "estimated_end_time": null
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": 5,
+      "session": "morning",
+      "session_label": "上午",
+      "department": "新陳代謝科",
+      "doctor": "郭志豪",
+      "sample_count": 1,
+      "first_seen": "2026-12-25T08:57:17.554279+08:00",
+      "last_seen": "2026-12-25T08:57:17.554279+08:00",
+      "max_current": 1,
+      "max_waiting": 37,
+      "peak_estimated_total": 38,
+      "last_current": 1,
+      "last_waiting": 37,
+      "last_status": "看診中",
+      "speed_per_hour": null,
+      "estimated_end_time": null
     }
   ],
   "daily_sessions_note": "僅最近120天（控制檔案體積）；完整歷史在 data/snapshots/，doctor_stats/熱力圖/預估以完整保留期計算",
-  "today_series": [],
+  "today_series": [
+    {
+      "captured_at": "2026-12-25T08:57:17.554279+08:00",
+      "session": "morning",
+      "department": "新陳代謝科",
+      "doctor": "郭志豪",
+      "current_number": 1,
+      "waiting": 37,
+      "status": "看診中"
+    }
+  ],
   "doctor_stats": [
     {
       "doctor": "黃蓮奇",
@@ -3347,16 +3376,6 @@
       "avg_speed_per_hour": 14.89
     },
     {
-      "doctor": "郭志豪",
-      "department": "新陳代謝科",
-      "session_count": 6,
-      "avg_peak_estimated_total": 50.5,
-      "median_peak_estimated_total": 57.0,
-      "max_peak_estimated_total": 69,
-      "avg_max_waiting": 27.83,
-      "avg_speed_per_hour": 10.87
-    },
-    {
       "doctor": "王郁菁",
       "department": "婦產科",
       "session_count": 5,
@@ -3385,6 +3404,16 @@
       "max_peak_estimated_total": 69,
       "avg_max_waiting": 25.2,
       "avg_speed_per_hour": 12.54
+    },
+    {
+      "doctor": "郭志豪",
+      "department": "新陳代謝科",
+      "session_count": 7,
+      "avg_peak_estimated_total": 48.71,
+      "median_peak_estimated_total": 55,
+      "max_peak_estimated_total": 69,
+      "avg_max_waiting": 29.14,
+      "avg_speed_per_hour": 10.87
     },
     {
       "doctor": "林佑容",
@@ -3802,11 +3831,11 @@
       "weekday": 5,
       "session": "morning",
       "session_label": "上午",
-      "avg_daily_peak_total_sum": 585.0,
-      "median_daily_peak_total_sum": 585.0,
-      "avg_peak_total": 585.0,
-      "median_peak_total": 585.0,
-      "sample_days": 1
+      "avg_daily_peak_total_sum": 311.5,
+      "median_daily_peak_total_sum": 311.5,
+      "avg_peak_total": 311.5,
+      "median_peak_total": 311.5,
+      "sample_days": 2
     },
     {
       "weekday": 5,
@@ -3894,13 +3923,13 @@
       "hour": 8,
       "minute": 45,
       "label": "08:45",
-      "avg_waiting_total": 48.0,
-      "sample_buckets": 3,
-      "sample_days": 3,
+      "avg_waiting_total": 45.25,
+      "sample_buckets": 4,
+      "sample_days": 4,
       "avg_progress_per_doctor_15min": null,
       "avg_speed_per_15min": null,
       "sample_intervals": 0,
-      "sample_count": 3
+      "sample_count": 4
     },
     {
       "hour": 9,
@@ -4482,12 +4511,12 @@
   "hourly": [
     {
       "hour": 8,
-      "avg_waiting_total": 48.0,
-      "sample_buckets": 3,
-      "sample_days": 3,
+      "avg_waiting_total": 45.25,
+      "sample_buckets": 4,
+      "sample_days": 4,
       "avg_progress_per_doctor_hour": null,
       "avg_speed_per_hour": null,
-      "sample_count": 3
+      "sample_count": 4
     },
     {
       "hour": 9,
@@ -4820,11 +4849,11 @@
       "weekday": 5,
       "session": "morning",
       "session_label": "上午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 585.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
+      "estimated_peak_total": 311.5,
+      "avg_peak_total": 311.5,
+      "sample_days": 2,
+      "insufficient": false,
+      "status": "ok"
     },
     {
       "date": "2027-01-01",
