@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-25T16:08:49.371620+08:00",
+  "generated_at": "2026-12-25T16:55:08.503641+08:00",
   "date": "2026-12-25",
   "weekday": 5,
   "session": "afternoon",
   "session_label": "下午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-25T16:08:39+08:00",
+  "source_data_time": "2026-12-25T16:55:09+08:00",
   "records": [
     {
-      "captured_at": "2026-12-25T16:08:07.760964+08:00",
+      "captured_at": "2026-12-25T16:54:50.807237+08:00",
       "date": "2026-12-25",
       "weekday": 5,
       "session": "afternoon",
@@ -16,11 +16,11 @@
       "doctor": "張謙若",
       "current_number": 25,
       "status": "看診中",
-      "waiting": 5,
-      "source_time": "2026-12-25T16:08:08+08:00"
+      "waiting": 3,
+      "source_time": "2026-12-25T16:54:51+08:00"
     },
     {
-      "captured_at": "2026-12-25T16:08:07.467687+08:00",
+      "captured_at": "2026-12-25T16:54:50.164191+08:00",
       "date": "2026-12-25",
       "weekday": 5,
       "session": "afternoon",
@@ -29,34 +29,22 @@
       "current_number": 29,
       "status": "看診中",
       "waiting": 6,
-      "source_time": "2026-12-25T16:08:08+08:00"
+      "source_time": "2026-12-25T16:54:50+08:00"
     },
     {
-      "captured_at": "2026-12-25T16:08:31.777863+08:00",
+      "captured_at": "2026-12-25T16:54:33.614052+08:00",
       "date": "2026-12-25",
       "weekday": 5,
       "session": "afternoon",
       "department": "骨科",
       "doctor": "張偉德",
-      "current_number": 28,
+      "current_number": 39,
       "status": "看診中",
-      "waiting": 20,
-      "source_time": "2026-12-25T16:08:32+08:00"
+      "waiting": 12,
+      "source_time": "2026-12-25T16:54:34+08:00"
     },
     {
-      "captured_at": "2026-12-25T16:08:32.648798+08:00",
-      "date": "2026-12-25",
-      "weekday": 5,
-      "session": "afternoon",
-      "department": "心臟內科",
-      "doctor": "陳忠佑",
-      "current_number": 30,
-      "status": "看診中",
-      "waiting": 6,
-      "source_time": "2026-12-25T16:08:33+08:00"
-    },
-    {
-      "captured_at": "2026-12-25T16:08:09.779497+08:00",
+      "captured_at": "2026-12-25T16:55:08.502929+08:00",
       "date": "2026-12-25",
       "weekday": 5,
       "session": "afternoon",
@@ -64,11 +52,11 @@
       "doctor": "劉彥伶",
       "current_number": 47,
       "status": "看診中",
-      "waiting": 12,
-      "source_time": "2026-12-25T16:08:10+08:00"
+      "waiting": 10,
+      "source_time": "2026-12-25T16:55:09+08:00"
     },
     {
-      "captured_at": "2026-12-25T16:08:38.291699+08:00",
+      "captured_at": "2026-12-25T16:54:36.386308+08:00",
       "date": "2026-12-25",
       "weekday": 5,
       "session": "afternoon",
@@ -76,44 +64,32 @@
       "doctor": "謝向堯",
       "current_number": 18,
       "status": "看診中",
-      "waiting": 12,
-      "source_time": "2026-12-25T16:08:39+08:00"
+      "waiting": 7,
+      "source_time": "2026-12-25T16:54:37+08:00"
     },
     {
-      "captured_at": "2026-12-25T16:08:20.727931+08:00",
+      "captured_at": "2026-12-25T16:54:36.928555+08:00",
       "date": "2026-12-25",
       "weekday": 5,
       "session": "afternoon",
       "department": "腸胃肝膽內科",
       "doctor": "張錦權",
-      "current_number": 20,
+      "current_number": 22,
       "status": "看診中",
-      "waiting": 5,
-      "source_time": "2026-12-25T16:08:21+08:00"
+      "waiting": 4,
+      "source_time": "2026-12-25T16:54:37+08:00"
     },
     {
-      "captured_at": "2026-12-25T16:08:27.892499+08:00",
-      "date": "2026-12-25",
-      "weekday": 5,
-      "session": "afternoon",
-      "department": "小兒科",
-      "doctor": "張傳芳",
-      "current_number": 4,
-      "status": "看診中",
-      "waiting": 0,
-      "source_time": "2026-12-25T16:08:28+08:00"
-    },
-    {
-      "captured_at": "2026-12-25T16:08:22.368930+08:00",
+      "captured_at": "2026-12-25T16:54:40.615434+08:00",
       "date": "2026-12-25",
       "weekday": 5,
       "session": "afternoon",
       "department": "眼科",
       "doctor": "陳泓橋",
-      "current_number": 27,
+      "current_number": 56,
       "status": "看診中",
-      "waiting": 24,
-      "source_time": "2026-12-25T16:08:23+08:00"
+      "waiting": 9,
+      "source_time": "2026-12-25T16:54:41+08:00"
     }
   ],
   "department_status": [
@@ -122,7 +98,7 @@
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "神經外科",
@@ -136,70 +112,70 @@
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "department": "骨科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "大腸直腸外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 5
     },
     {
       "department": "心血管外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 1
+      "attempts": 4
     },
     {
       "department": "胸腔內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 3
     },
     {
       "department": "心臟內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 3
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 1
+      "attempts": 6
     },
     {
       "department": "神經內科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 5
+      "attempts": 1
     },
     {
       "department": "腎臟內科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 7
+      "attempts": 1
     },
     {
       "department": "腸胃肝膽內科",
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "過敏免疫風濕科",
@@ -213,14 +189,14 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 4
     },
     {
       "department": "小兒科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "婦產科",
@@ -234,7 +210,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 3
     },
     {
       "department": "耳鼻喉科",
@@ -248,21 +224,21 @@
       "ok": true,
       "record_count": 1,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "復健科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "身心科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 6
+      "attempts": 1
     }
   ],
   "captcha_suspected": false,
@@ -3231,6 +3207,69 @@
       "doctor": "陳泓橋",
       "current_number": 27,
       "waiting": 24,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T16:54:50.807237+08:00",
+      "session": "afternoon",
+      "department": "一般外科",
+      "doctor": "張謙若",
+      "current_number": 25,
+      "waiting": 3,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T16:54:50.164191+08:00",
+      "session": "afternoon",
+      "department": "泌尿科",
+      "doctor": "張宇鳴",
+      "current_number": 29,
+      "waiting": 6,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T16:54:33.614052+08:00",
+      "session": "afternoon",
+      "department": "骨科",
+      "doctor": "張偉德",
+      "current_number": 39,
+      "waiting": 12,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T16:55:08.502929+08:00",
+      "session": "afternoon",
+      "department": "家醫科",
+      "doctor": "劉彥伶",
+      "current_number": 47,
+      "waiting": 10,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T16:54:36.386308+08:00",
+      "session": "afternoon",
+      "department": "神經內科",
+      "doctor": "謝向堯",
+      "current_number": 18,
+      "waiting": 7,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T16:54:36.928555+08:00",
+      "session": "afternoon",
+      "department": "腸胃肝膽內科",
+      "doctor": "張錦權",
+      "current_number": 22,
+      "waiting": 4,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-25T16:54:40.615434+08:00",
+      "session": "afternoon",
+      "department": "眼科",
+      "doctor": "陳泓橋",
+      "current_number": 56,
+      "waiting": 9,
       "status": "看診中"
     }
   ]
