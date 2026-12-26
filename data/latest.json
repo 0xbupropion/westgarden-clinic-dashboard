@@ -1,113 +1,40 @@
 {
-  "generated_at": "2026-12-26T13:13:03.007679+08:00",
+  "generated_at": "2026-12-26T14:39:17.000763+08:00",
   "date": "2026-12-26",
   "weekday": 6,
-  "session": "morning",
-  "session_label": "上午",
+  "session": "afternoon",
+  "session_label": "下午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-26T13:12:44+08:00",
-  "records": [
-    {
-      "captured_at": "2026-12-26T13:12:06.700642+08:00",
-      "date": "2026-12-26",
-      "weekday": 6,
-      "session": "morning",
-      "department": "骨科",
-      "doctor": "張偉德",
-      "current_number": 51,
-      "status": "看診中",
-      "waiting": 5,
-      "source_time": "2026-12-26T13:12:07+08:00"
-    },
-    {
-      "captured_at": "2026-12-26T13:12:43.658396+08:00",
-      "date": "2026-12-26",
-      "weekday": 6,
-      "session": "morning",
-      "department": "心臟內科",
-      "doctor": "李偉成",
-      "current_number": 58,
-      "status": "看診中",
-      "waiting": 15,
-      "source_time": "2026-12-26T13:12:44+08:00"
-    },
-    {
-      "captured_at": "2026-12-26T13:12:08.758697+08:00",
-      "date": "2026-12-26",
-      "weekday": 6,
-      "session": "morning",
-      "department": "神經內科",
-      "doctor": "賴思佳",
-      "current_number": 50,
-      "status": "看診中",
-      "waiting": 5,
-      "source_time": "2026-12-26T13:12:09+08:00"
-    },
-    {
-      "captured_at": "2026-12-26T13:12:36.586809+08:00",
-      "date": "2026-12-26",
-      "weekday": 6,
-      "session": "morning",
-      "department": "腎臟內科",
-      "doctor": "鄭美美",
-      "current_number": 62,
-      "status": "看診中",
-      "waiting": 11,
-      "source_time": "2026-12-26T13:12:37+08:00"
-    },
-    {
-      "captured_at": "2026-12-26T13:12:16.703419+08:00",
-      "date": "2026-12-26",
-      "weekday": 6,
-      "session": "morning",
-      "department": "腸胃肝膽內科",
-      "doctor": "葉勇呈",
-      "current_number": 55,
-      "status": "看診中",
-      "waiting": 10,
-      "source_time": "2026-12-26T13:12:17+08:00"
-    },
-    {
-      "captured_at": "2026-12-26T13:12:19.330066+08:00",
-      "date": "2026-12-26",
-      "weekday": 6,
-      "session": "morning",
-      "department": "皮膚科",
-      "doctor": "王敦正",
-      "current_number": 102,
-      "status": "看診中",
-      "waiting": 23,
-      "source_time": "2026-12-26T13:12:20+08:00"
-    }
-  ],
+  "source_data_time": null,
+  "records": [],
   "department_status": [
     {
       "department": "一般外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 5
+      "attempts": 1
     },
     {
       "department": "神經外科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "泌尿科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "骨科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "大腸直腸外科",
@@ -121,7 +48,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "胸腔內科",
@@ -133,37 +60,37 @@
     {
       "department": "心臟內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 7
+      "attempts": 1
     },
     {
       "department": "家醫科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "神經內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "腎臟內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 6
+      "attempts": 1
     },
     {
       "department": "腸胃肝膽內科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "過敏免疫風濕科",
@@ -177,35 +104,35 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 4
+      "attempts": 1
     },
     {
       "department": "小兒科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 6
+      "attempts": 1
     },
     {
       "department": "婦產科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 8
+      "attempts": 1
     },
     {
       "department": "皮膚科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "department": "耳鼻喉科",
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 2
+      "attempts": 1
     },
     {
       "department": "眼科",
@@ -226,7 +153,7 @@
       "ok": true,
       "record_count": 0,
       "error": null,
-      "attempts": 10
+      "attempts": 1
     }
   ],
   "captcha_suspected": false,
