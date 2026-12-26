@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T14:39:17.000763+08:00",
+  "generated_at": "2026-12-26T22:07:31.098245+08:00",
   "date": "2026-12-26",
   "weekday": 6,
-  "session": "afternoon",
-  "session_label": "下午",
+  "session": "evening",
+  "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
   "source_data_time": null,
   "records": [],
