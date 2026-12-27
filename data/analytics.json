@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T20:03:17.378460+08:00",
+  "generated_at": "2026-12-28T01:05:18.374147+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-26",
@@ -5505,39 +5505,6 @@
   ],
   "forecast_next_7_days": [
     {
-      "date": "2026-12-28",
-      "weekday": 1,
-      "session": "morning",
-      "session_label": "上午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 559.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-28",
-      "weekday": 1,
-      "session": "afternoon",
-      "session_label": "下午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 483.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-28",
-      "weekday": 1,
-      "session": "evening",
-      "session_label": "夜診",
-      "estimated_peak_total": null,
-      "avg_peak_total": 486.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
       "date": "2026-12-29",
       "weekday": 2,
       "session": "morning",
@@ -5732,6 +5699,39 @@
       "estimated_peak_total": null,
       "avg_peak_total": null,
       "sample_days": 0,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": 1,
+      "session": "morning",
+      "session_label": "上午",
+      "estimated_peak_total": null,
+      "avg_peak_total": 559.0,
+      "sample_days": 1,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": 1,
+      "session": "afternoon",
+      "session_label": "下午",
+      "estimated_peak_total": null,
+      "avg_peak_total": 483.0,
+      "sample_days": 1,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": 1,
+      "session": "evening",
+      "session_label": "夜診",
+      "estimated_peak_total": null,
+      "avg_peak_total": 486.0,
+      "sample_days": 1,
       "insufficient": true,
       "status": "insufficient"
     }
