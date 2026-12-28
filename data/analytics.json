@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-28T13:12:00.294013+08:00",
+  "generated_at": "2026-12-28T13:57:55.063503+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-28",
-    "record_count": 880,
+    "record_count": 881,
     "day_count": 10,
     "from": "2026-12-17",
     "to": "2026-12-28",
@@ -4012,6 +4012,25 @@
     {
       "date": "2026-12-28",
       "weekday": 1,
+      "session": "afternoon",
+      "session_label": "下午",
+      "department": "一般外科",
+      "doctor": "張謙若",
+      "sample_count": 1,
+      "first_seen": "2026-12-28T13:57:21.814946+08:00",
+      "last_seen": "2026-12-28T13:57:21.814946+08:00",
+      "max_current": 1,
+      "max_waiting": 10,
+      "peak_estimated_total": 11,
+      "last_current": 1,
+      "last_waiting": 10,
+      "last_status": "看診中",
+      "speed_per_hour": null,
+      "estimated_end_time": null
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": 1,
       "session": "morning",
       "session_label": "上午",
       "department": "一般外科",
@@ -4638,6 +4657,15 @@
       "current_number": 52,
       "waiting": 4,
       "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-28T13:57:21.814946+08:00",
+      "session": "afternoon",
+      "department": "一般外科",
+      "doctor": "張謙若",
+      "current_number": 1,
+      "waiting": 10,
+      "status": "看診中"
     }
   ],
   "doctor_stats": [
@@ -5024,11 +5052,11 @@
     {
       "doctor": "張謙若",
       "department": "一般外科",
-      "session_count": 6,
-      "avg_peak_estimated_total": 20.0,
-      "median_peak_estimated_total": 20.5,
+      "session_count": 7,
+      "avg_peak_estimated_total": 18.71,
+      "median_peak_estimated_total": 18,
       "max_peak_estimated_total": 31,
-      "avg_max_waiting": 8.17,
+      "avg_max_waiting": 8.43,
       "avg_speed_per_hour": 4.78
     },
     {
@@ -5147,11 +5175,11 @@
       "weekday": 1,
       "session": "afternoon",
       "session_label": "下午",
-      "avg_daily_peak_total_sum": 483.0,
-      "median_daily_peak_total_sum": 483.0,
-      "avg_peak_total": 483.0,
-      "median_peak_total": 483.0,
-      "sample_days": 1
+      "avg_daily_peak_total_sum": 247.0,
+      "median_daily_peak_total_sum": 247.0,
+      "avg_peak_total": 247.0,
+      "median_peak_total": 247.0,
+      "sample_days": 2
     },
     {
       "weekday": 1,
@@ -5577,13 +5605,13 @@
       "hour": 13,
       "minute": 45,
       "label": "13:45",
-      "avg_waiting_total": 35.0,
-      "sample_buckets": 1,
-      "sample_days": 1,
+      "avg_waiting_total": 22.5,
+      "sample_buckets": 2,
+      "sample_days": 2,
       "avg_progress_per_doctor_15min": 6.09,
       "avg_speed_per_15min": 6.09,
       "sample_intervals": 1,
-      "sample_count": 1
+      "sample_count": 2
     },
     {
       "hour": 14,
@@ -6054,12 +6082,12 @@
     },
     {
       "hour": 13,
-      "avg_waiting_total": 39.71,
-      "sample_buckets": 7,
+      "avg_waiting_total": 36.0,
+      "sample_buckets": 8,
       "sample_days": 5,
       "avg_progress_per_doctor_hour": null,
       "avg_speed_per_hour": null,
-      "sample_count": 7
+      "sample_count": 8
     },
     {
       "hour": 14,
@@ -6358,11 +6386,11 @@
       "weekday": 1,
       "session": "afternoon",
       "session_label": "下午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 483.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
+      "estimated_peak_total": 247.0,
+      "avg_peak_total": 247.0,
+      "sample_days": 2,
+      "insufficient": false,
+      "status": "ok"
     },
     {
       "date": "2027-01-04",
