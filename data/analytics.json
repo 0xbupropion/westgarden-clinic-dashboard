@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-28T03:37:38.704528+08:00",
+  "generated_at": "2026-12-28T08:57:36.921616+08:00",
   "data_range": {
     "start_date": "2026-12-17",
-    "end_date": "2026-12-26",
-    "record_count": 842,
-    "day_count": 9,
+    "end_date": "2026-12-28",
+    "record_count": 843,
+    "day_count": 10,
     "from": "2026-12-17",
-    "to": "2026-12-26",
-    "days": 9
+    "to": "2026-12-28",
+    "days": 10
   },
   "definitions": {
     "peak_estimated_total": "估計指標：max(current_number+waiting)，非總掛號數（來源無總掛號/最後一號）",
@@ -4008,10 +4008,39 @@
       "last_status": "看診中",
       "speed_per_hour": 12.9,
       "estimated_end_time": "2026-12-26T13:35:22.049479+08:00"
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": 1,
+      "session": "morning",
+      "session_label": "上午",
+      "department": "腸胃肝膽內科",
+      "doctor": "陳炳憲",
+      "sample_count": 1,
+      "first_seen": "2026-12-28T08:56:46.030611+08:00",
+      "last_seen": "2026-12-28T08:56:46.030611+08:00",
+      "max_current": 1,
+      "max_waiting": 36,
+      "peak_estimated_total": 37,
+      "last_current": 1,
+      "last_waiting": 36,
+      "last_status": "看診中",
+      "speed_per_hour": null,
+      "estimated_end_time": null
     }
   ],
   "daily_sessions_note": "僅最近120天（控制檔案體積）；完整歷史在 data/snapshots/，doctor_stats/熱力圖/預估以完整保留期計算",
-  "today_series": [],
+  "today_series": [
+    {
+      "captured_at": "2026-12-28T08:56:46.030611+08:00",
+      "session": "morning",
+      "department": "腸胃肝膽內科",
+      "doctor": "陳炳憲",
+      "current_number": 1,
+      "waiting": 36,
+      "status": "看診中"
+    }
+  ],
   "doctor_stats": [
     {
       "doctor": "黃蓮奇",
@@ -4124,16 +4153,6 @@
       "avg_speed_per_hour": 14.73
     },
     {
-      "doctor": "陳炳憲",
-      "department": "腸胃肝膽內科",
-      "session_count": 1,
-      "avg_peak_estimated_total": 58.0,
-      "median_peak_estimated_total": 58,
-      "max_peak_estimated_total": 58,
-      "avg_max_waiting": 13.0,
-      "avg_speed_per_hour": null
-    },
-    {
       "doctor": "丁義芳",
       "department": "耳鼻喉科",
       "session_count": 3,
@@ -4232,6 +4251,16 @@
       "max_peak_estimated_total": 53,
       "avg_max_waiting": 28.67,
       "avg_speed_per_hour": 11.44
+    },
+    {
+      "doctor": "陳炳憲",
+      "department": "腸胃肝膽內科",
+      "session_count": 2,
+      "avg_peak_estimated_total": 47.5,
+      "median_peak_estimated_total": 47.5,
+      "max_peak_estimated_total": 58,
+      "avg_max_waiting": 24.5,
+      "avg_speed_per_hour": null
     },
     {
       "doctor": "王郁菁",
@@ -4509,11 +4538,11 @@
       "weekday": 1,
       "session": "morning",
       "session_label": "上午",
-      "avg_daily_peak_total_sum": 559.0,
-      "median_daily_peak_total_sum": 559.0,
-      "avg_peak_total": 559.0,
-      "median_peak_total": 559.0,
-      "sample_days": 1
+      "avg_daily_peak_total_sum": 298.0,
+      "median_daily_peak_total_sum": 298.0,
+      "avg_peak_total": 298.0,
+      "median_peak_total": 298.0,
+      "sample_days": 2
     },
     {
       "weekday": 1,
@@ -4721,13 +4750,13 @@
       "hour": 8,
       "minute": 45,
       "label": "08:45",
-      "avg_waiting_total": 40.6,
-      "sample_buckets": 5,
-      "sample_days": 5,
+      "avg_waiting_total": 39.83,
+      "sample_buckets": 6,
+      "sample_days": 6,
       "avg_progress_per_doctor_15min": null,
       "avg_speed_per_15min": null,
       "sample_intervals": 0,
-      "sample_count": 5
+      "sample_count": 6
     },
     {
       "hour": 9,
@@ -5369,12 +5398,12 @@
   "hourly": [
     {
       "hour": 8,
-      "avg_waiting_total": 40.6,
-      "sample_buckets": 5,
-      "sample_days": 5,
+      "avg_waiting_total": 39.83,
+      "sample_buckets": 6,
+      "sample_days": 6,
       "avg_progress_per_doctor_hour": null,
       "avg_speed_per_hour": null,
-      "sample_count": 5
+      "sample_count": 6
     },
     {
       "hour": 9,
@@ -5707,11 +5736,11 @@
       "weekday": 1,
       "session": "morning",
       "session_label": "上午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 559.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
+      "estimated_peak_total": 298.0,
+      "avg_peak_total": 298.0,
+      "sample_days": 2,
+      "insufficient": false,
+      "status": "ok"
     },
     {
       "date": "2027-01-04",
