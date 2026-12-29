@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:55:35.270040+08:00",
+  "generated_at": "2026-12-30T02:16:20.512707+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-29",
@@ -4904,161 +4904,7 @@
     }
   ],
   "daily_sessions_note": "僅最近120天（控制檔案體積）；完整歷史在 data/snapshots/，doctor_stats/熱力圖/預估以完整保留期計算",
-  "today_series": [
-    {
-      "captured_at": "2026-12-29T15:40:13.779227+08:00",
-      "session": "afternoon",
-      "department": "泌尿科",
-      "doctor": "周淇業",
-      "current_number": 18,
-      "waiting": 4,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:14.460798+08:00",
-      "session": "afternoon",
-      "department": "心血管外科",
-      "doctor": "蔡子禾",
-      "current_number": 7,
-      "waiting": 1,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:14.842834+08:00",
-      "session": "afternoon",
-      "department": "骨科",
-      "doctor": "張偉德",
-      "current_number": 26,
-      "waiting": 20,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:14.960402+08:00",
-      "session": "afternoon",
-      "department": "大腸直腸外科",
-      "doctor": "方彥博",
-      "current_number": 5,
-      "waiting": 1,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:15.650536+08:00",
-      "session": "afternoon",
-      "department": "神經內科",
-      "doctor": "賴思佳",
-      "current_number": 7,
-      "waiting": 20,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:15.961042+08:00",
-      "session": "afternoon",
-      "department": "心臟內科",
-      "doctor": "李偉成",
-      "current_number": 51,
-      "waiting": 16,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:16.516576+08:00",
-      "session": "afternoon",
-      "department": "腸胃肝膽內科",
-      "doctor": "陳聰林",
-      "current_number": 27,
-      "waiting": 6,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:17.905135+08:00",
-      "session": "afternoon",
-      "department": "耳鼻喉科",
-      "doctor": "丁義芳",
-      "current_number": 37,
-      "waiting": 31,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:18.340590+08:00",
-      "session": "afternoon",
-      "department": "眼科",
-      "doctor": "高玲玉",
-      "current_number": 8,
-      "waiting": 10,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:34.737834+08:00",
-      "session": "afternoon",
-      "department": "泌尿科",
-      "doctor": "周淇業",
-      "current_number": 18,
-      "waiting": 3,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:35.795348+08:00",
-      "session": "afternoon",
-      "department": "骨科",
-      "doctor": "張偉德",
-      "current_number": 28,
-      "waiting": 18,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:36.169212+08:00",
-      "session": "afternoon",
-      "department": "心血管外科",
-      "doctor": "蔡子禾",
-      "current_number": 7,
-      "waiting": 1,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:36.679537+08:00",
-      "session": "afternoon",
-      "department": "心臟內科",
-      "doctor": "李偉成",
-      "current_number": 51,
-      "waiting": 12,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:37.191651+08:00",
-      "session": "afternoon",
-      "department": "神經內科",
-      "doctor": "賴思佳",
-      "current_number": 27,
-      "waiting": 18,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:37.915581+08:00",
-      "session": "afternoon",
-      "department": "腸胃肝膽內科",
-      "doctor": "陳聰林",
-      "current_number": 27,
-      "waiting": 6,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:39.299820+08:00",
-      "session": "afternoon",
-      "department": "耳鼻喉科",
-      "doctor": "丁義芳",
-      "current_number": 40,
-      "waiting": 29,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:39.416174+08:00",
-      "session": "afternoon",
-      "department": "眼科",
-      "doctor": "高玲玉",
-      "current_number": 11,
-      "waiting": 9,
-      "status": "看診中"
-    }
-  ],
+  "today_series": [],
   "doctor_stats": [
     {
       "doctor": "黃蓮奇",
@@ -6576,39 +6422,6 @@
   ],
   "forecast_next_7_days": [
     {
-      "date": "2026-12-30",
-      "weekday": 3,
-      "session": "morning",
-      "session_label": "上午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 673.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-30",
-      "weekday": 3,
-      "session": "afternoon",
-      "session_label": "下午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 404.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-30",
-      "weekday": 3,
-      "session": "evening",
-      "session_label": "夜診",
-      "estimated_peak_total": null,
-      "avg_peak_total": 394.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
       "date": "2026-12-31",
       "weekday": 4,
       "session": "morning",
@@ -6802,6 +6615,39 @@
       "session_label": "夜診",
       "estimated_peak_total": null,
       "avg_peak_total": 598.0,
+      "sample_days": 1,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": 3,
+      "session": "morning",
+      "session_label": "上午",
+      "estimated_peak_total": null,
+      "avg_peak_total": 673.0,
+      "sample_days": 1,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": 3,
+      "session": "afternoon",
+      "session_label": "下午",
+      "estimated_peak_total": null,
+      "avg_peak_total": 404.0,
+      "sample_days": 1,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": 3,
+      "session": "evening",
+      "session_label": "夜診",
+      "estimated_peak_total": null,
+      "avg_peak_total": 394.0,
       "sample_days": 1,
       "insufficient": true,
       "status": "insufficient"
