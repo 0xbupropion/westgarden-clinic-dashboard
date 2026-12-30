@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:07:40.809246+08:00",
+  "generated_at": "2026-12-31T01:58:10.019834+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-30",
@@ -5075,170 +5075,7 @@
     }
   ],
   "daily_sessions_note": "僅最近120天（控制檔案體積）；完整歷史在 data/snapshots/，doctor_stats/熱力圖/預估以完整保留期計算",
-  "today_series": [
-    {
-      "captured_at": "2026-12-30T15:17:07.701494+08:00",
-      "session": "afternoon",
-      "department": "泌尿科",
-      "doctor": "張宇鳴",
-      "current_number": 13,
-      "waiting": 19,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:08.825845+08:00",
-      "session": "afternoon",
-      "department": "骨科",
-      "doctor": "張偉德",
-      "current_number": 24,
-      "waiting": 31,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:08.949420+08:00",
-      "session": "afternoon",
-      "department": "大腸直腸外科",
-      "doctor": "方彥博",
-      "current_number": 6,
-      "waiting": 3,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:09.967375+08:00",
-      "session": "afternoon",
-      "department": "神經內科",
-      "doctor": "李詩應",
-      "current_number": 37,
-      "waiting": 10,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:10.075528+08:00",
-      "session": "afternoon",
-      "department": "心臟內科",
-      "doctor": "陳忠佑",
-      "current_number": 37,
-      "waiting": 11,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:10.202263+08:00",
-      "session": "afternoon",
-      "department": "家醫科",
-      "doctor": "馬世明",
-      "current_number": 21,
-      "waiting": 31,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:11.259204+08:00",
-      "session": "afternoon",
-      "department": "腸胃肝膽內科",
-      "doctor": "陳宏昇",
-      "current_number": 44,
-      "waiting": 23,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:11.778869+08:00",
-      "session": "afternoon",
-      "department": "婦產科",
-      "doctor": "王郁菁",
-      "current_number": 22,
-      "waiting": 21,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:17:13.137451+08:00",
-      "session": "afternoon",
-      "department": "復健科",
-      "doctor": "徐伯誠",
-      "current_number": 31,
-      "waiting": 12,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:54.738955+08:00",
-      "session": "afternoon",
-      "department": "泌尿科",
-      "doctor": "張宇鳴",
-      "current_number": 19,
-      "waiting": 13,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:55.362444+08:00",
-      "session": "afternoon",
-      "department": "大腸直腸外科",
-      "doctor": "方彥博",
-      "current_number": 7,
-      "waiting": 2,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:55.807524+08:00",
-      "session": "afternoon",
-      "department": "骨科",
-      "doctor": "張偉德",
-      "current_number": 27,
-      "waiting": 28,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:56.298803+08:00",
-      "session": "afternoon",
-      "department": "心臟內科",
-      "doctor": "陳忠佑",
-      "current_number": 37,
-      "waiting": 11,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:56.987306+08:00",
-      "session": "afternoon",
-      "department": "家醫科",
-      "doctor": "馬世明",
-      "current_number": 26,
-      "waiting": 28,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:57.118811+08:00",
-      "session": "afternoon",
-      "department": "神經內科",
-      "doctor": "李詩應",
-      "current_number": 37,
-      "waiting": 7,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:57.556112+08:00",
-      "session": "afternoon",
-      "department": "腸胃肝膽內科",
-      "doctor": "陳宏昇",
-      "current_number": 45,
-      "waiting": 19,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:58.180945+08:00",
-      "session": "afternoon",
-      "department": "婦產科",
-      "doctor": "王郁菁",
-      "current_number": 38,
-      "waiting": 16,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-30T15:43:58.929034+08:00",
-      "session": "afternoon",
-      "department": "復健科",
-      "doctor": "徐伯誠",
-      "current_number": 35,
-      "waiting": 11,
-      "status": "看診中"
-    }
-  ],
+  "today_series": [],
   "doctor_stats": [
     {
       "doctor": "黃蓮奇",
@@ -6756,39 +6593,6 @@
   ],
   "forecast_next_7_days": [
     {
-      "date": "2026-12-31",
-      "weekday": 4,
-      "session": "morning",
-      "session_label": "上午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 330.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-31",
-      "weekday": 4,
-      "session": "afternoon",
-      "session_label": "下午",
-      "estimated_peak_total": null,
-      "avg_peak_total": 625.0,
-      "sample_days": 1,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2026-12-31",
-      "weekday": 4,
-      "session": "evening",
-      "session_label": "夜診",
-      "estimated_peak_total": 536.5,
-      "avg_peak_total": 536.5,
-      "sample_days": 2,
-      "insufficient": false,
-      "status": "ok"
-    },
-    {
       "date": "2027-01-01",
       "weekday": 5,
       "session": "morning",
@@ -6985,6 +6789,39 @@
       "sample_days": 1,
       "insufficient": true,
       "status": "insufficient"
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": 4,
+      "session": "morning",
+      "session_label": "上午",
+      "estimated_peak_total": null,
+      "avg_peak_total": 330.0,
+      "sample_days": 1,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": 4,
+      "session": "afternoon",
+      "session_label": "下午",
+      "estimated_peak_total": null,
+      "avg_peak_total": 625.0,
+      "sample_days": 1,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": 4,
+      "session": "evening",
+      "session_label": "夜診",
+      "estimated_peak_total": 536.5,
+      "avg_peak_total": 536.5,
+      "sample_days": 2,
+      "insufficient": false,
+      "status": "ok"
     }
   ],
   "limitations": [
