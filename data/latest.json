@@ -1,107 +1,119 @@
 {
-  "generated_at": "2026-12-29T15:57:39.799827+08:00",
-  "date": "2026-12-29",
-  "weekday": 2,
+  "generated_at": "2026-12-30T15:17:13.390152+08:00",
+  "date": "2026-12-30",
+  "weekday": 3,
   "session": "afternoon",
   "session_label": "下午",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
-  "source_data_time": "2026-12-29T15:57:39+08:00",
+  "source_data_time": "2026-12-30T15:17:13+08:00",
   "records": [
     {
-      "captured_at": "2026-12-29T15:57:34.737834+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:07.701494+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
       "department": "泌尿科",
-      "doctor": "周淇業",
-      "current_number": 18,
+      "doctor": "張宇鳴",
+      "current_number": 13,
       "status": "看診中",
-      "waiting": 3,
-      "source_time": "2026-12-29T15:57:34+08:00"
+      "waiting": 19,
+      "source_time": "2026-12-30T15:17:07+08:00"
     },
     {
-      "captured_at": "2026-12-29T15:57:35.795348+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:08.825845+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
       "department": "骨科",
       "doctor": "張偉德",
-      "current_number": 28,
+      "current_number": 24,
       "status": "看診中",
-      "waiting": 18,
-      "source_time": "2026-12-29T15:57:35+08:00"
+      "waiting": 31,
+      "source_time": "2026-12-30T15:17:08+08:00"
     },
     {
-      "captured_at": "2026-12-29T15:57:36.169212+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:08.949420+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
-      "department": "心血管外科",
-      "doctor": "蔡子禾",
-      "current_number": 7,
+      "department": "大腸直腸外科",
+      "doctor": "方彥博",
+      "current_number": 6,
       "status": "看診中",
-      "waiting": 1,
-      "source_time": "2026-12-29T15:57:36+08:00"
+      "waiting": 3,
+      "source_time": "2026-12-30T15:17:08+08:00"
     },
     {
-      "captured_at": "2026-12-29T15:57:36.679537+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:10.075528+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
       "department": "心臟內科",
-      "doctor": "李偉成",
-      "current_number": 51,
+      "doctor": "陳忠佑",
+      "current_number": 37,
       "status": "看診中",
-      "waiting": 12,
-      "source_time": "2026-12-29T15:57:36+08:00"
+      "waiting": 11,
+      "source_time": "2026-12-30T15:17:09+08:00"
     },
     {
-      "captured_at": "2026-12-29T15:57:37.191651+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:10.202263+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
+      "session": "afternoon",
+      "department": "家醫科",
+      "doctor": "馬世明",
+      "current_number": 21,
+      "status": "看診中",
+      "waiting": 31,
+      "source_time": "2026-12-30T15:17:10+08:00"
+    },
+    {
+      "captured_at": "2026-12-30T15:17:09.967375+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
       "department": "神經內科",
-      "doctor": "賴思佳",
-      "current_number": 27,
+      "doctor": "李詩應",
+      "current_number": 37,
       "status": "看診中",
-      "waiting": 18,
-      "source_time": "2026-12-29T15:57:37+08:00"
+      "waiting": 10,
+      "source_time": "2026-12-30T15:17:09+08:00"
     },
     {
-      "captured_at": "2026-12-29T15:57:37.915581+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:11.259204+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
       "department": "腸胃肝膽內科",
-      "doctor": "陳聰林",
-      "current_number": 27,
+      "doctor": "陳宏昇",
+      "current_number": 44,
       "status": "看診中",
-      "waiting": 6,
-      "source_time": "2026-12-29T15:57:37+08:00"
+      "waiting": 23,
+      "source_time": "2026-12-30T15:17:11+08:00"
     },
     {
-      "captured_at": "2026-12-29T15:57:39.299820+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:11.778869+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
-      "department": "耳鼻喉科",
-      "doctor": "丁義芳",
-      "current_number": 40,
+      "department": "婦產科",
+      "doctor": "王郁菁",
+      "current_number": 22,
       "status": "看診中",
-      "waiting": 29,
-      "source_time": "2026-12-29T15:57:39+08:00"
+      "waiting": 21,
+      "source_time": "2026-12-30T15:17:11+08:00"
     },
     {
-      "captured_at": "2026-12-29T15:57:39.416174+08:00",
-      "date": "2026-12-29",
-      "weekday": 2,
+      "captured_at": "2026-12-30T15:17:13.137451+08:00",
+      "date": "2026-12-30",
+      "weekday": 3,
       "session": "afternoon",
-      "department": "眼科",
-      "doctor": "高玲玉",
-      "current_number": 11,
+      "department": "復健科",
+      "doctor": "徐伯誠",
+      "current_number": 31,
       "status": "看診中",
-      "waiting": 9,
-      "source_time": "2026-12-29T15:57:39+08:00"
+      "waiting": 12,
+      "source_time": "2026-12-30T15:17:13+08:00"
     }
   ],
   "department_status": [
@@ -136,14 +148,14 @@
     {
       "department": "大腸直腸外科",
       "ok": true,
-      "record_count": 0,
+      "record_count": 1,
       "error": null,
       "attempts": 1
     },
     {
       "department": "心血管外科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
       "attempts": 1
     },
@@ -164,7 +176,7 @@
     {
       "department": "家醫科",
       "ok": true,
-      "record_count": 0,
+      "record_count": 1,
       "error": null,
       "attempts": 1
     },
@@ -213,7 +225,7 @@
     {
       "department": "婦產科",
       "ok": true,
-      "record_count": 0,
+      "record_count": 1,
       "error": null,
       "attempts": 1
     },
@@ -227,21 +239,21 @@
     {
       "department": "耳鼻喉科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
       "attempts": 1
     },
     {
       "department": "眼科",
       "ok": true,
-      "record_count": 1,
+      "record_count": 0,
       "error": null,
       "attempts": 1
     },
     {
       "department": "復健科",
       "ok": true,
-      "record_count": 0,
+      "record_count": 1,
       "error": null,
       "attempts": 1
     },
@@ -1960,8 +1972,8 @@
     ],
     "closures": [
       {
-        "date": "2026-12-29",
-        "session": "afternoon",
+        "date": "2026-12-30",
+        "session": "evening",
         "department": "婦產科",
         "doctor": "邱筱宸",
         "room": "17診"
@@ -1969,13 +1981,6 @@
       {
         "date": "2026-12-30",
         "session": "morning",
-        "department": "婦產科",
-        "doctor": "邱筱宸",
-        "room": "17診"
-      },
-      {
-        "date": "2026-12-30",
-        "session": "evening",
         "department": "婦產科",
         "doctor": "邱筱宸",
         "room": "17診"
@@ -1989,10 +1994,10 @@
       },
       {
         "date": "2026-12-31",
-        "session": "evening",
-        "department": "復健科",
-        "doctor": "徐伯誠",
-        "room": "28診"
+        "session": "afternoon",
+        "department": "婦產科",
+        "doctor": "邱筱宸",
+        "room": "17診"
       },
       {
         "date": "2026-12-31",
@@ -2003,10 +2008,10 @@
       },
       {
         "date": "2026-12-31",
-        "session": "afternoon",
-        "department": "婦產科",
-        "doctor": "邱筱宸",
-        "room": "17診"
+        "session": "evening",
+        "department": "復健科",
+        "doctor": "徐伯誠",
+        "room": "28診"
       },
       {
         "date": "2027-01-02",
@@ -2031,6 +2036,13 @@
       },
       {
         "date": "2027-01-04",
+        "session": "morning",
+        "department": "胸腔外科",
+        "doctor": "黃建勝",
+        "room": "15診"
+      },
+      {
+        "date": "2027-01-04",
         "session": "evening",
         "department": "牙科",
         "doctor": "包軒華",
@@ -2039,23 +2051,16 @@
       {
         "date": "2027-01-04",
         "session": "afternoon",
-        "department": "過敏免疫風濕科",
+        "department": "小兒科",
         "doctor": "吳維峰",
-        "room": "08診"
-      },
-      {
-        "date": "2027-01-04",
-        "session": "morning",
-        "department": "胸腔外科",
-        "doctor": "黃建勝",
-        "room": "15診"
+        "room": "31診"
       },
       {
         "date": "2027-01-04",
         "session": "afternoon",
-        "department": "小兒科",
+        "department": "過敏免疫風濕科",
         "doctor": "吳維峰",
-        "room": "31診"
+        "room": "08診"
       },
       {
         "date": "2027-01-05",
@@ -2080,13 +2085,6 @@
       },
       {
         "date": "2027-01-06",
-        "session": "morning",
-        "department": "體檢",
-        "doctor": "林智文",
-        "room": "52診"
-      },
-      {
-        "date": "2027-01-06",
         "session": "evening",
         "department": "婦產科",
         "doctor": "邱筱宸",
@@ -2094,10 +2092,24 @@
       },
       {
         "date": "2027-01-06",
+        "session": "morning",
+        "department": "體檢",
+        "doctor": "林智文",
+        "room": "52診"
+      },
+      {
+        "date": "2027-01-06",
         "session": "afternoon",
         "department": "家醫科",
         "doctor": "馬世明",
         "room": "12診"
+      },
+      {
+        "date": "2027-01-07",
+        "session": "evening",
+        "department": "婦產科",
+        "doctor": "王郁菁",
+        "room": "17診"
       },
       {
         "date": "2027-01-07",
@@ -2119,13 +2131,6 @@
         "department": "家醫科",
         "doctor": "馬世明",
         "room": "12診"
-      },
-      {
-        "date": "2027-01-07",
-        "session": "evening",
-        "department": "婦產科",
-        "doctor": "王郁菁",
-        "room": "17診"
       },
       {
         "date": "2027-01-09",
@@ -2151,16 +2156,16 @@
       {
         "date": "2027-01-11",
         "session": "evening",
-        "department": "牙科",
-        "doctor": "包軒華",
-        "room": "27診"
+        "department": "眼科",
+        "doctor": "陳泓橋",
+        "room": "06診"
       },
       {
         "date": "2027-01-11",
         "session": "evening",
-        "department": "眼科",
-        "doctor": "陳泓橋",
-        "room": "06診"
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-01-12",
@@ -2186,13 +2191,6 @@
       {
         "date": "2027-01-14",
         "session": "evening",
-        "department": "婦產科",
-        "doctor": "王郁菁",
-        "room": "17診"
-      },
-      {
-        "date": "2027-01-14",
-        "session": "afternoon",
         "department": "牙科",
         "doctor": "包軒華",
         "room": "27診"
@@ -2200,6 +2198,13 @@
       {
         "date": "2027-01-14",
         "session": "evening",
+        "department": "婦產科",
+        "doctor": "王郁菁",
+        "room": "17診"
+      },
+      {
+        "date": "2027-01-14",
+        "session": "afternoon",
         "department": "牙科",
         "doctor": "包軒華",
         "room": "27診"
@@ -2220,20 +2225,6 @@
       },
       {
         "date": "2027-01-18",
-        "session": "evening",
-        "department": "牙科",
-        "doctor": "包軒華",
-        "room": "27診"
-      },
-      {
-        "date": "2027-01-18",
-        "session": "evening",
-        "department": "婦產科",
-        "doctor": "王郁菁",
-        "room": "17診"
-      },
-      {
-        "date": "2027-01-18",
         "session": "afternoon",
         "department": "神經外科",
         "doctor": "任森利",
@@ -2245,6 +2236,27 @@
         "department": "胸腔外科",
         "doctor": "黃建勝",
         "room": "15診"
+      },
+      {
+        "date": "2027-01-18",
+        "session": "evening",
+        "department": "婦產科",
+        "doctor": "王郁菁",
+        "room": "17診"
+      },
+      {
+        "date": "2027-01-18",
+        "session": "evening",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-01-18",
+        "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-01-19",
@@ -2263,16 +2275,16 @@
       {
         "date": "2027-01-21",
         "session": "evening",
-        "department": "骨科",
-        "doctor": "張偉德",
-        "room": "05診"
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-01-21",
         "session": "evening",
-        "department": "牙科",
-        "doctor": "包軒華",
-        "room": "27診"
+        "department": "骨科",
+        "doctor": "張偉德",
+        "room": "05診"
       },
       {
         "date": "2027-01-23",
@@ -2280,20 +2292,6 @@
         "department": "復健科",
         "doctor": "徐伯誠",
         "room": "28診"
-      },
-      {
-        "date": "2027-01-25",
-        "session": "evening",
-        "department": "家醫科",
-        "doctor": "林智文",
-        "room": "12診"
-      },
-      {
-        "date": "2027-01-25",
-        "session": "morning",
-        "department": "胸腔外科",
-        "doctor": "黃建勝",
-        "room": "15診"
       },
       {
         "date": "2027-01-25",
@@ -2310,15 +2308,15 @@
         "room": "06診"
       },
       {
-        "date": "2027-01-26",
-        "session": "morning",
-        "department": "泌尿科",
-        "doctor": "張宇鳴",
-        "room": "04診"
+        "date": "2027-01-25",
+        "session": "evening",
+        "department": "家醫科",
+        "doctor": "林智文",
+        "room": "12診"
       },
       {
-        "date": "2027-01-27",
-        "session": "afternoon",
+        "date": "2027-01-26",
+        "session": "morning",
         "department": "泌尿科",
         "doctor": "張宇鳴",
         "room": "04診"
@@ -2331,11 +2329,11 @@
         "room": "52診"
       },
       {
-        "date": "2027-01-28",
-        "session": "evening",
-        "department": "復健科",
-        "doctor": "徐伯誠",
-        "room": "28診"
+        "date": "2027-01-27",
+        "session": "afternoon",
+        "department": "泌尿科",
+        "doctor": "張宇鳴",
+        "room": "04診"
       },
       {
         "date": "2027-01-28",
@@ -2343,6 +2341,13 @@
         "department": "牙科",
         "doctor": "包軒華",
         "room": "27診"
+      },
+      {
+        "date": "2027-01-28",
+        "session": "evening",
+        "department": "復健科",
+        "doctor": "徐伯誠",
+        "room": "28診"
       },
       {
         "date": "2027-01-29",
@@ -2360,6 +2365,27 @@
       },
       {
         "date": "2027-02-01",
+        "session": "morning",
+        "department": "胸腔外科",
+        "doctor": "黃建勝",
+        "room": "15診"
+      },
+      {
+        "date": "2027-02-01",
+        "session": "morning",
+        "department": "泌尿科",
+        "doctor": "陳淳",
+        "room": "11診"
+      },
+      {
+        "date": "2027-02-01",
+        "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-01",
         "session": "afternoon",
         "department": "眼科",
         "doctor": "高玲玉",
@@ -2367,10 +2393,24 @@
       },
       {
         "date": "2027-02-02",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-02",
         "session": "afternoon",
         "department": "眼科",
         "doctor": "高玲玉",
         "room": "06診"
+      },
+      {
+        "date": "2027-02-03",
+        "session": "morning",
+        "department": "心臟內科",
+        "doctor": "黃蓮奇",
+        "room": "01診"
       },
       {
         "date": "2027-02-03",
@@ -2382,20 +2422,48 @@
       {
         "date": "2027-02-03",
         "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-03",
+        "session": "morning",
         "department": "一般外科",
         "doctor": "陳廣天",
         "room": "10診"
       },
       {
-        "date": "2027-02-03",
-        "session": "morning",
-        "department": "心臟內科",
-        "doctor": "黃蓮奇",
-        "room": "01診"
+        "date": "2027-02-04",
+        "session": "afternoon",
+        "department": "大腸直腸外科",
+        "doctor": "姜正愷",
+        "room": "09診"
       },
       {
         "date": "2027-02-04",
         "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-04",
+        "session": "evening",
+        "department": "新陳代謝科",
+        "doctor": "郭志豪",
+        "room": "21診"
+      },
+      {
+        "date": "2027-02-04",
+        "session": "afternoon",
+        "department": "胸腔內科",
+        "doctor": "林佑容",
+        "room": "14診"
+      },
+      {
+        "date": "2027-02-04",
+        "session": "morning",
         "department": "牙科",
         "doctor": "包軒華",
         "room": "27診"
@@ -2416,101 +2484,24 @@
       },
       {
         "date": "2027-02-04",
-        "session": "afternoon",
-        "department": "大腸直腸外科",
-        "doctor": "姜正愷",
-        "room": "09診"
+        "session": "morning",
+        "department": "泌尿科",
+        "doctor": "陳淳",
+        "room": "11診"
       },
       {
-        "date": "2027-02-04",
+        "date": "2027-02-09",
         "session": "afternoon",
-        "department": "胸腔內科",
-        "doctor": "林佑容",
-        "room": "14診"
-      },
-      {
-        "date": "2027-02-04",
-        "session": "evening",
-        "department": "新陳代謝科",
-        "doctor": "郭志豪",
-        "room": "21診"
+        "department": "皮膚科",
+        "doctor": "王敦正",
+        "room": "16診"
       },
       {
         "date": "2027-02-09",
         "session": "afternoon",
         "department": "腸胃肝膽內科",
-        "doctor": "陳炳憲",
-        "room": "23診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "afternoon",
-        "department": "神經內科",
-        "doctor": "賴思佳",
-        "room": "03診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "evening",
-        "department": "腸胃肝膽內科",
-        "doctor": "張錦權",
+        "doctor": "陳聰林",
         "room": "15診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "morning",
-        "department": "神經內科",
-        "doctor": "李詩應",
-        "room": "02診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "evening",
-        "department": "新陳代謝科",
-        "doctor": "郭志豪",
-        "room": "21診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "evening",
-        "department": "神經內科",
-        "doctor": "賴思佳",
-        "room": "03診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "morning",
-        "department": "皮膚科",
-        "doctor": "王敦正",
-        "room": "16診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "evening",
-        "department": "眼科",
-        "doctor": "陳泓橋",
-        "room": "06診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "evening",
-        "department": "復健科",
-        "doctor": "徐伯誠",
-        "room": "28診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "afternoon",
-        "department": "眼科",
-        "doctor": "高玲玉",
-        "room": "06診"
-      },
-      {
-        "date": "2027-02-09",
-        "session": "afternoon",
-        "department": "皮膚科",
-        "doctor": "王敦正",
-        "room": "16診"
       },
       {
         "date": "2027-02-09",
@@ -2525,6 +2516,62 @@
         "department": "耳鼻喉科",
         "doctor": "丁義芳",
         "room": "13診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "evening",
+        "department": "眼科",
+        "doctor": "陳泓橋",
+        "room": "06診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "evening",
+        "department": "骨科",
+        "doctor": "周文彬",
+        "room": "05診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "morning",
+        "department": "骨科",
+        "doctor": "魏志定",
+        "room": "10診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "evening",
+        "department": "新陳代謝科",
+        "doctor": "郭志豪",
+        "room": "21診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "morning",
+        "department": "神經內科",
+        "doctor": "李詩應",
+        "room": "02診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "evening",
+        "department": "神經內科",
+        "doctor": "賴思佳",
+        "room": "03診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "morning",
+        "department": "皮膚科",
+        "doctor": "王敦正",
+        "room": "16診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "afternoon",
+        "department": "神經內科",
+        "doctor": "賴思佳",
+        "room": "03診"
       },
       {
         "date": "2027-02-09",
@@ -2542,30 +2589,37 @@
       },
       {
         "date": "2027-02-09",
+        "session": "afternoon",
+        "department": "腸胃肝膽內科",
+        "doctor": "陳炳憲",
+        "room": "23診"
+      },
+      {
+        "date": "2027-02-09",
         "session": "evening",
-        "department": "骨科",
-        "doctor": "周文彬",
-        "room": "05診"
+        "department": "復健科",
+        "doctor": "徐伯誠",
+        "room": "28診"
+      },
+      {
+        "date": "2027-02-09",
+        "session": "afternoon",
+        "department": "眼科",
+        "doctor": "高玲玉",
+        "room": "06診"
       },
       {
         "date": "2027-02-09",
         "session": "morning",
-        "department": "骨科",
-        "doctor": "魏志定",
-        "room": "10診"
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
-        "date": "2027-02-10",
+        "date": "2027-02-09",
         "session": "evening",
         "department": "腸胃肝膽內科",
-        "doctor": "陳宏昇",
-        "room": "23診"
-      },
-      {
-        "date": "2027-02-10",
-        "session": "afternoon",
-        "department": "腸胃肝膽內科",
-        "doctor": "陳宏昇",
+        "doctor": "張錦權",
         "room": "15診"
       },
       {
@@ -2598,10 +2652,31 @@
       },
       {
         "date": "2027-02-10",
+        "session": "afternoon",
+        "department": "腸胃肝膽內科",
+        "doctor": "陳宏昇",
+        "room": "15診"
+      },
+      {
+        "date": "2027-02-10",
+        "session": "evening",
+        "department": "腸胃肝膽內科",
+        "doctor": "陳宏昇",
+        "room": "23診"
+      },
+      {
+        "date": "2027-02-10",
         "session": "morning",
-        "department": "眼科",
-        "doctor": "陳泓橋",
-        "room": "06診"
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-10",
+        "session": "morning",
+        "department": "皮膚科",
+        "doctor": "王敦正",
+        "room": "16診"
       },
       {
         "date": "2027-02-10",
@@ -2613,9 +2688,9 @@
       {
         "date": "2027-02-10",
         "session": "morning",
-        "department": "皮膚科",
-        "doctor": "王敦正",
-        "room": "16診"
+        "department": "眼科",
+        "doctor": "陳泓橋",
+        "room": "06診"
       },
       {
         "date": "2027-02-11",
@@ -2626,7 +2701,21 @@
       },
       {
         "date": "2027-02-11",
+        "session": "morning",
+        "department": "神經內科",
+        "doctor": "李詩應",
+        "room": "02診"
+      },
+      {
+        "date": "2027-02-11",
         "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-11",
+        "session": "morning",
         "department": "牙科",
         "doctor": "包軒華",
         "room": "27診"
@@ -2639,11 +2728,11 @@
         "room": "28診"
       },
       {
-        "date": "2027-02-11",
+        "date": "2027-02-12",
         "session": "morning",
-        "department": "神經內科",
-        "doctor": "李詩應",
-        "room": "02診"
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-02-12",
@@ -2655,16 +2744,16 @@
       {
         "date": "2027-02-13",
         "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-13",
+        "session": "morning",
         "department": "耳鼻喉科",
         "doctor": "丁義芳",
         "room": "13診"
-      },
-      {
-        "date": "2027-02-15",
-        "session": "morning",
-        "department": "胸腔外科",
-        "doctor": "黃建勝",
-        "room": "15診"
       },
       {
         "date": "2027-02-15",
@@ -2676,9 +2765,30 @@
       {
         "date": "2027-02-15",
         "session": "morning",
+        "department": "胸腔外科",
+        "doctor": "黃建勝",
+        "room": "15診"
+      },
+      {
+        "date": "2027-02-15",
+        "session": "morning",
         "department": "泌尿科",
         "doctor": "孫建偉",
         "room": "04診"
+      },
+      {
+        "date": "2027-02-15",
+        "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-16",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-02-16",
@@ -2689,21 +2799,49 @@
       },
       {
         "date": "2027-02-17",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-17",
         "session": "afternoon",
         "department": "心臟內科",
         "doctor": "陳忠佑",
         "room": "01診"
       },
       {
-        "date": "2027-02-19",
+        "date": "2027-02-18",
         "session": "afternoon",
-        "department": "心臟內科",
-        "doctor": "陳忠佑",
-        "room": "01診"
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-18",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-19",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-02-19",
         "session": "evening",
+        "department": "心臟內科",
+        "doctor": "陳忠佑",
+        "room": "01診"
+      },
+      {
+        "date": "2027-02-19",
+        "session": "afternoon",
         "department": "心臟內科",
         "doctor": "陳忠佑",
         "room": "01診"
@@ -2716,11 +2854,39 @@
         "room": "06診"
       },
       {
+        "date": "2027-02-22",
+        "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-23",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-24",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
         "date": "2027-02-25",
         "session": "afternoon",
         "department": "胸腔內科",
         "doctor": "林佑容",
         "room": "14診"
+      },
+      {
+        "date": "2027-02-25",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-02-25",
@@ -2735,6 +2901,13 @@
         "department": "復健科",
         "doctor": "徐伯誠",
         "room": "28診"
+      },
+      {
+        "date": "2027-02-26",
+        "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-02-26",
@@ -2753,37 +2926,16 @@
       {
         "date": "2027-02-27",
         "session": "morning",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
+        "date": "2027-02-27",
+        "session": "morning",
         "department": "復健科",
         "doctor": "徐伯誠",
         "room": "28診"
-      },
-      {
-        "date": "2027-03-01",
-        "session": "afternoon",
-        "department": "過敏免疫風濕科",
-        "doctor": "吳維峰",
-        "room": "08診"
-      },
-      {
-        "date": "2027-03-01",
-        "session": "afternoon",
-        "department": "小兒科",
-        "doctor": "吳維峰",
-        "room": "31診"
-      },
-      {
-        "date": "2027-03-01",
-        "session": "morning",
-        "department": "一般外科",
-        "doctor": "陳廣天",
-        "room": "10診"
-      },
-      {
-        "date": "2027-03-01",
-        "session": "morning",
-        "department": "胸腔內科",
-        "doctor": "林佑容",
-        "room": "14診"
       },
       {
         "date": "2027-03-01",
@@ -2805,6 +2957,34 @@
         "department": "神經內科",
         "doctor": "李詩應",
         "room": "02診"
+      },
+      {
+        "date": "2027-03-01",
+        "session": "morning",
+        "department": "胸腔內科",
+        "doctor": "林佑容",
+        "room": "14診"
+      },
+      {
+        "date": "2027-03-01",
+        "session": "morning",
+        "department": "一般外科",
+        "doctor": "陳廣天",
+        "room": "10診"
+      },
+      {
+        "date": "2027-03-01",
+        "session": "afternoon",
+        "department": "小兒科",
+        "doctor": "吳維峰",
+        "room": "31診"
+      },
+      {
+        "date": "2027-03-01",
+        "session": "afternoon",
+        "department": "過敏免疫風濕科",
+        "doctor": "吳維峰",
+        "room": "08診"
       },
       {
         "date": "2027-03-02",
@@ -2829,28 +3009,21 @@
       },
       {
         "date": "2027-03-11",
-        "session": "evening",
-        "department": "復健科",
-        "doctor": "徐伯誠",
-        "room": "28診"
-      },
-      {
-        "date": "2027-03-11",
         "session": "afternoon",
         "department": "牙科",
         "doctor": "包軒華",
         "room": "27診"
       },
       {
-        "date": "2027-03-12",
-        "session": "afternoon",
-        "department": "小兒科",
-        "doctor": "張傳芳",
-        "room": "08診"
+        "date": "2027-03-11",
+        "session": "evening",
+        "department": "復健科",
+        "doctor": "徐伯誠",
+        "room": "28診"
       },
       {
-        "date": "2027-03-13",
-        "session": "morning",
+        "date": "2027-03-12",
+        "session": "afternoon",
         "department": "小兒科",
         "doctor": "張傳芳",
         "room": "08診"
@@ -2863,11 +3036,11 @@
         "room": "13診"
       },
       {
-        "date": "2027-03-15",
+        "date": "2027-03-13",
         "session": "morning",
-        "department": "胸腔內科",
-        "doctor": "LTBI專案",
-        "room": "38診"
+        "department": "小兒科",
+        "doctor": "張傳芳",
+        "room": "08診"
       },
       {
         "date": "2027-03-15",
@@ -2875,6 +3048,13 @@
         "department": "家醫科",
         "doctor": "林智文",
         "room": "12診"
+      },
+      {
+        "date": "2027-03-15",
+        "session": "morning",
+        "department": "胸腔內科",
+        "doctor": "LTBI專案",
+        "room": "38診"
       },
       {
         "date": "2027-03-18",
@@ -2907,27 +3087,27 @@
       {
         "date": "2027-03-25",
         "session": "afternoon",
-        "department": "牙科",
-        "doctor": "包軒華",
-        "room": "27診"
-      },
-      {
-        "date": "2027-03-25",
-        "session": "afternoon",
         "department": "腸胃肝膽內科",
         "doctor": "鄭琮譯",
         "room": "23診"
       },
       {
+        "date": "2027-03-25",
+        "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
+      },
+      {
         "date": "2027-03-26",
-        "session": "evening",
+        "session": "morning",
         "department": "腸胃肝膽內科",
         "doctor": "鄭琮譯",
         "room": "15診"
       },
       {
         "date": "2027-03-26",
-        "session": "morning",
+        "session": "evening",
         "department": "腸胃肝膽內科",
         "doctor": "鄭琮譯",
         "room": "15診"
@@ -2941,17 +3121,17 @@
       },
       {
         "date": "2027-04-08",
-        "session": "afternoon",
-        "department": "牙科",
-        "doctor": "包軒華",
-        "room": "27診"
-      },
-      {
-        "date": "2027-04-08",
         "session": "evening",
         "department": "復健科",
         "doctor": "徐伯誠",
         "room": "28診"
+      },
+      {
+        "date": "2027-04-08",
+        "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-04-19",
@@ -2962,17 +3142,17 @@
       },
       {
         "date": "2027-04-22",
-        "session": "afternoon",
-        "department": "牙科",
-        "doctor": "包軒華",
-        "room": "27診"
-      },
-      {
-        "date": "2027-04-22",
         "session": "evening",
         "department": "復健科",
         "doctor": "徐伯誠",
         "room": "28診"
+      },
+      {
+        "date": "2027-04-22",
+        "session": "afternoon",
+        "department": "牙科",
+        "doctor": "包軒華",
+        "room": "27診"
       },
       {
         "date": "2027-04-24",
@@ -3006,166 +3186,94 @@
     "timetable_attempted_at": "2026-12-24T22:10:17.321668+08:00",
     "timetable_fetched_at": "2026-12-24T22:10:17.321668+08:00",
     "timetable_failed_departments": [],
-    "closures_attempted_at": "2026-12-29T15:40:18.956851+08:00",
+    "closures_attempted_at": "2026-12-30T15:17:13.390152+08:00",
     "errors": [],
     "source_urls": {
       "timetable": "https://www.westgarden.com.tw/timetable/",
       "closures": "https://www.westgarden.com.tw/停診公告/"
     },
-    "closures_fetched_at": "2026-12-29T15:40:18.956851+08:00"
+    "closures_fetched_at": "2026-12-30T15:17:13.390152+08:00"
   },
   "today_series": [
     {
-      "captured_at": "2026-12-29T15:40:13.779227+08:00",
+      "captured_at": "2026-12-30T15:17:07.701494+08:00",
       "session": "afternoon",
       "department": "泌尿科",
-      "doctor": "周淇業",
-      "current_number": 18,
-      "waiting": 4,
+      "doctor": "張宇鳴",
+      "current_number": 13,
+      "waiting": 19,
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-29T15:40:14.842834+08:00",
+      "captured_at": "2026-12-30T15:17:08.825845+08:00",
       "session": "afternoon",
       "department": "骨科",
       "doctor": "張偉德",
-      "current_number": 26,
-      "waiting": 20,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:14.960402+08:00",
-      "session": "afternoon",
-      "department": "大腸直腸外科",
-      "doctor": "方彥博",
-      "current_number": 5,
-      "waiting": 1,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:14.460798+08:00",
-      "session": "afternoon",
-      "department": "心血管外科",
-      "doctor": "蔡子禾",
-      "current_number": 7,
-      "waiting": 1,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:15.961042+08:00",
-      "session": "afternoon",
-      "department": "心臟內科",
-      "doctor": "李偉成",
-      "current_number": 51,
-      "waiting": 16,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:15.650536+08:00",
-      "session": "afternoon",
-      "department": "神經內科",
-      "doctor": "賴思佳",
-      "current_number": 7,
-      "waiting": 20,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:16.516576+08:00",
-      "session": "afternoon",
-      "department": "腸胃肝膽內科",
-      "doctor": "陳聰林",
-      "current_number": 27,
-      "waiting": 6,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:40:17.905135+08:00",
-      "session": "afternoon",
-      "department": "耳鼻喉科",
-      "doctor": "丁義芳",
-      "current_number": 37,
+      "current_number": 24,
       "waiting": 31,
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-29T15:40:18.340590+08:00",
+      "captured_at": "2026-12-30T15:17:08.949420+08:00",
       "session": "afternoon",
-      "department": "眼科",
-      "doctor": "高玲玉",
-      "current_number": 8,
-      "waiting": 10,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:34.737834+08:00",
-      "session": "afternoon",
-      "department": "泌尿科",
-      "doctor": "周淇業",
-      "current_number": 18,
+      "department": "大腸直腸外科",
+      "doctor": "方彥博",
+      "current_number": 6,
       "waiting": 3,
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-29T15:57:35.795348+08:00",
-      "session": "afternoon",
-      "department": "骨科",
-      "doctor": "張偉德",
-      "current_number": 28,
-      "waiting": 18,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:36.169212+08:00",
-      "session": "afternoon",
-      "department": "心血管外科",
-      "doctor": "蔡子禾",
-      "current_number": 7,
-      "waiting": 1,
-      "status": "看診中"
-    },
-    {
-      "captured_at": "2026-12-29T15:57:36.679537+08:00",
+      "captured_at": "2026-12-30T15:17:10.075528+08:00",
       "session": "afternoon",
       "department": "心臟內科",
-      "doctor": "李偉成",
-      "current_number": 51,
-      "waiting": 12,
+      "doctor": "陳忠佑",
+      "current_number": 37,
+      "waiting": 11,
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-29T15:57:37.191651+08:00",
+      "captured_at": "2026-12-30T15:17:10.202263+08:00",
+      "session": "afternoon",
+      "department": "家醫科",
+      "doctor": "馬世明",
+      "current_number": 21,
+      "waiting": 31,
+      "status": "看診中"
+    },
+    {
+      "captured_at": "2026-12-30T15:17:09.967375+08:00",
       "session": "afternoon",
       "department": "神經內科",
-      "doctor": "賴思佳",
-      "current_number": 27,
-      "waiting": 18,
+      "doctor": "李詩應",
+      "current_number": 37,
+      "waiting": 10,
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-29T15:57:37.915581+08:00",
+      "captured_at": "2026-12-30T15:17:11.259204+08:00",
       "session": "afternoon",
       "department": "腸胃肝膽內科",
-      "doctor": "陳聰林",
-      "current_number": 27,
-      "waiting": 6,
+      "doctor": "陳宏昇",
+      "current_number": 44,
+      "waiting": 23,
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-29T15:57:39.299820+08:00",
+      "captured_at": "2026-12-30T15:17:11.778869+08:00",
       "session": "afternoon",
-      "department": "耳鼻喉科",
-      "doctor": "丁義芳",
-      "current_number": 40,
-      "waiting": 29,
+      "department": "婦產科",
+      "doctor": "王郁菁",
+      "current_number": 22,
+      "waiting": 21,
       "status": "看診中"
     },
     {
-      "captured_at": "2026-12-29T15:57:39.416174+08:00",
+      "captured_at": "2026-12-30T15:17:13.137451+08:00",
       "session": "afternoon",
-      "department": "眼科",
-      "doctor": "高玲玉",
-      "current_number": 11,
-      "waiting": 9,
+      "department": "復健科",
+      "doctor": "徐伯誠",
+      "current_number": 31,
+      "waiting": 12,
       "status": "看診中"
     }
   ]
