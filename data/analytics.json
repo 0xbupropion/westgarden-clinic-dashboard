@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:55:57.234082+08:00",
+  "generated_at": "2027-01-02T02:28:42.296674+08:00",
   "data_range": {
     "start_date": "2026-12-17",
     "end_date": "2026-12-31",
@@ -6859,39 +6859,6 @@
   ],
   "forecast_next_7_days": [
     {
-      "date": "2027-01-02",
-      "weekday": 6,
-      "session": "morning",
-      "session_label": "上午",
-      "estimated_peak_total": 779.0,
-      "avg_peak_total": 779.0,
-      "sample_days": 2,
-      "insufficient": false,
-      "status": "ok"
-    },
-    {
-      "date": "2027-01-02",
-      "weekday": 6,
-      "session": "afternoon",
-      "session_label": "下午",
-      "estimated_peak_total": null,
-      "avg_peak_total": null,
-      "sample_days": 0,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
-      "date": "2027-01-02",
-      "weekday": 6,
-      "session": "evening",
-      "session_label": "夜診",
-      "estimated_peak_total": null,
-      "avg_peak_total": null,
-      "sample_days": 0,
-      "insufficient": true,
-      "status": "insufficient"
-    },
-    {
       "date": "2027-01-03",
       "weekday": 7,
       "session": "morning",
@@ -7088,6 +7055,39 @@
       "sample_days": 2,
       "insufficient": false,
       "status": "ok"
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": 6,
+      "session": "morning",
+      "session_label": "上午",
+      "estimated_peak_total": 779.0,
+      "avg_peak_total": 779.0,
+      "sample_days": 2,
+      "insufficient": false,
+      "status": "ok"
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": 6,
+      "session": "afternoon",
+      "session_label": "下午",
+      "estimated_peak_total": null,
+      "avg_peak_total": null,
+      "sample_days": 0,
+      "insufficient": true,
+      "status": "insufficient"
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": 6,
+      "session": "evening",
+      "session_label": "夜診",
+      "estimated_peak_total": null,
+      "avg_peak_total": null,
+      "sample_days": 0,
+      "insufficient": true,
+      "status": "insufficient"
     }
   ],
   "limitations": [
