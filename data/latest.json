@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T15:07:47.407037+08:00",
+  "generated_at": "2027-01-02T22:48:44.280995+08:00",
   "date": "2027-01-02",
   "weekday": 6,
-  "session": "afternoon",
-  "session_label": "下午",
+  "session": "evening",
+  "session_label": "夜診",
   "source_url": "https://www.westgarden.com.tw/query-schedule/",
   "source_data_time": null,
   "records": [],
